@@ -1,0 +1,343 @@
+{
+  "method": "Remove zero-area boxes; clip positive box corners to [0,1].",
+  "files": [
+    {
+      "label": "test/labels/AoF07743.txt",
+      "sha256_before": "e3020310338dce770ef45046ecc01044bff06b6c6e10c6c7c227a718e4b6e3f9",
+      "sha256_after": "d1b077d903dc33bf514c9f526ffae277fd2640de6f9d26388d4117e269f0a868",
+      "changes": [
+        {
+          "line": 3,
+          "before": "0 0.6171875 0.4986111111111111 0.0 0.0",
+          "after": null,
+          "action": "removed_zero_area_box"
+        }
+      ]
+    },
+    {
+      "label": "test/labels/AoF07774.txt",
+      "sha256_before": "6810a14f5d5e88a05b030b72246af215105f275603eb307fc8656aced4df1f4e",
+      "sha256_after": "0099cc48223c4f66c48caf9596a27813faec171dbb7094b3afb4ad73496beb0c",
+      "changes": [
+        {
+          "line": 3,
+          "before": "0 0.443359375 0.3666666666666667 0.00078125 0.0",
+          "after": null,
+          "action": "removed_zero_area_box"
+        }
+      ]
+    },
+    {
+      "label": "test/labels/AoF08348.txt",
+      "sha256_before": "ef8a5d05eb2134581a57f9e12c165d0c94f72ab679d560a40bdbffd151aa2c6a",
+      "sha256_after": "9e333db35326dc0eb5d35059b4c1ce2c92c2ca550d4d6057bdadaac4be670854",
+      "changes": [
+        {
+          "line": 2,
+          "before": "0 0.9875 0.24166666666666667 0.0 0.0",
+          "after": null,
+          "action": "removed_zero_area_box"
+        }
+      ]
+    },
+    {
+      "label": "test/labels/WEB10669.txt",
+      "sha256_before": "c2121d18e6af44e4898f2115e6cd8c8899b1c5fbd7342f548942be00df54d2a0",
+      "sha256_after": "01e17bc523af856f0a6c99b4302ecd566b18c786934f7f849ccbafeb01562d2b",
+      "changes": [
+        {
+          "line": 5,
+          "before": "0 0.6000000000000001 0.26666666666666666 0.0 0.0",
+          "after": null,
+          "action": "removed_zero_area_box"
+        }
+      ]
+    },
+    {
+      "label": "test/labels/WEB10769.txt",
+      "sha256_before": "a9727c8285a6163aff1ad3365beb9c2e819457c9289addefd69efeebebf294a2",
+      "sha256_after": "c4e6a33bcff045947c6414137749bff945b960581e148df72b5db7866effafe9",
+      "changes": [
+        {
+          "line": 2,
+          "before": "0 0.50546875 0.3625 1.0296875 0.7083333333333334",
+          "after": "0 0.5 0.3625 1 0.7083333333",
+          "action": "clipped_to_image_bounds"
+        }
+      ]
+    },
+    {
+      "label": "test/labels/WEB10770.txt",
+      "sha256_before": "73b503cb34dd8285db7a84e8cfb8a2230e058d0daf423e6adbd251b5af998ce9",
+      "sha256_after": "8bb5c4e63928c1290f63fddb99b4ebf7e646e990d80f5ca2f235bca1bdd4ff2d",
+      "changes": [
+        {
+          "line": 2,
+          "before": "0 0.50703125 0.3625 1.0078125 0.7138888888888889",
+          "after": "0 0.5015625 0.3625 0.996875 0.7138888889",
+          "action": "clipped_to_image_bounds"
+        }
+      ]
+    },
+    {
+      "label": "test/labels/WEB10775.txt",
+      "sha256_before": "221d350070930777d5ebc1745bade08bdfba5659234051ccf086b363f7ef332d",
+      "sha256_after": "0472c2d0521ae9e9071022dcf6dcbb55413a27bc201082e8af516e4b91a1b795",
+      "changes": [
+        {
+          "line": 3,
+          "before": "0 0.496875 0.27083333333333337 1.015625 0.5750000000000001",
+          "after": "0 0.5 0.2791666667 1 0.5583333333",
+          "action": "clipped_to_image_bounds"
+        }
+      ]
+    },
+    {
+      "label": "test/labels/WEB10821.txt",
+      "sha256_before": "6208780af26559c9726a6ed1e0c55ea37dcedfb94b43300c450f6bdf0e0a0e5a",
+      "sha256_after": "dd3f398486700d15f48113db875407cd78729a536fb300511eabb84c7d208b3f",
+      "changes": [
+        {
+          "line": 3,
+          "before": "0 0.49843750000000003 0.3388888888888889 1.0093750000000001 0.6166666666666667",
+          "after": "0 0.5 0.3388888889 1 0.6166666667",
+          "action": "clipped_to_image_bounds"
+        }
+      ]
+    },
+    {
+      "label": "test/labels/WEB11090.txt",
+      "sha256_before": "3a024ab5288f75122adabd0acd76029f890027a50db2d665862782f5b86e268a",
+      "sha256_after": "8f29fc533a716e28d24d6ee60f809fdeaebf45ee5b555821102c4926973ae53c",
+      "changes": [
+        {
+          "line": 1,
+          "before": "0 0.5437500000000001 0.5013888888888889 0.5375 1.0027777777777778",
+          "after": "0 0.54375 0.5 0.5375 1",
+          "action": "clipped_to_image_bounds"
+        }
+      ]
+    },
+    {
+      "label": "test/labels/WEB11598.txt",
+      "sha256_before": "5613a2e59e95333ad0b7eb8c229e4ce59ec2ac42c705cea5a3c7dfebbf3b6d41",
+      "sha256_after": "9096d19bd4358089348b8709b8ed4515f69258ac90105ea0d1bb7498a6d91266",
+      "changes": [
+        {
+          "line": 1,
+          "before": "0 0.49921875000000004 0.4013888888888889 1.0359375 0.8138888888888889",
+          "after": "0 0.5 0.4041666667 1 0.8083333333",
+          "action": "clipped_to_image_bounds"
+        }
+      ]
+    },
+    {
+      "label": "test/labels/WEB11600.txt",
+      "sha256_before": "01b33026f0f50246d00cb94b51feca2df7cd4372ed6139aea754a0d4bf7dbbe9",
+      "sha256_after": "28dbc9a53e8f16aff74783b800bd219b99b44bac89bdb2016b7dc609999f06aa",
+      "changes": [
+        {
+          "line": 1,
+          "before": "0 0.496875 0.4222222222222222 1.0562500000000001 0.8388888888888889",
+          "after": "0 0.5 0.4222222222 1 0.8388888889",
+          "action": "clipped_to_image_bounds"
+        }
+      ]
+    },
+    {
+      "label": "test/labels/WEB11606.txt",
+      "sha256_before": "56f888195ebdcf1a0e95eba6135744262abb59ead833d3284251c7a1e194b429",
+      "sha256_after": "0bb8d8ee5220c206554701bd310e4b9be62b93d9e286d4cde216fd24f1647bd9",
+      "changes": [
+        {
+          "line": 1,
+          "before": "0 0.2578125 0.4986111111111111 0.50625 1.0027777777777778",
+          "after": "0 0.2578125 0.5 0.50625 1",
+          "action": "clipped_to_image_bounds"
+        }
+      ]
+    },
+    {
+      "label": "train/labels/AoF05470.txt",
+      "sha256_before": "a454a52480f25c48322f4c92dd47d3330ca9de0c5518706aaaf2af7644f663a1",
+      "sha256_after": "736ca8a0a8674c9e6b35a73cfbd0f8ff9e6826c049562718390a40fb7b40a300",
+      "changes": [
+        {
+          "line": 2,
+          "before": "0 0.55859375 0.4666666666666667 0.0 0.0",
+          "after": null,
+          "action": "removed_zero_area_box"
+        }
+      ]
+    },
+    {
+      "label": "train/labels/AoF06155.txt",
+      "sha256_before": "b75d9372c42e7484fae669e2a746ae180bc0913fa4997c53151cbe25ba0b8097",
+      "sha256_after": "c78a2a78cd409b15edb10ab8be832a8becb7a55236d2967e66ce01744391f4c7",
+      "changes": [
+        {
+          "line": 2,
+          "before": "0 0.8125 0.3375 0.0 0.0",
+          "after": null,
+          "action": "removed_zero_area_box"
+        }
+      ]
+    },
+    {
+      "label": "train/labels/AoF06348.txt",
+      "sha256_before": "a529f2933ca1488886f029263c8f4f65540897fac611d7c8ffd1a1447be1e9b9",
+      "sha256_after": "593ce2a357f1e8e3e0abb6c4a972e8abedf5c40fcc67ef90ecdb319cd4f8b0d3",
+      "changes": [
+        {
+          "line": 2,
+          "before": "0 0.753125 0.25833333333333336 0.0 0.0",
+          "after": null,
+          "action": "removed_zero_area_box"
+        }
+      ]
+    },
+    {
+      "label": "train/labels/AoF06439.txt",
+      "sha256_before": "576823fe8ee3bbb7e7e9bc70d2aad2c3ad9755e418ce89b0c0b895d6da3cd803",
+      "sha256_after": "b10493cbff5fd357cc67da837d60ece56e180020e2eb3b3eb221946f3d326a5e",
+      "changes": [
+        {
+          "line": 2,
+          "before": "0 0.7125 0.275 0.0 0.0",
+          "after": null,
+          "action": "removed_zero_area_box"
+        }
+      ]
+    },
+    {
+      "label": "train/labels/AoF06456.txt",
+      "sha256_before": "10384bf3b00c0d5c8f657b2d767627792103ef255bf5da9c218e5c5c3c8909fa",
+      "sha256_after": "56b342ad523a166ef1938034e639f40223eca9b5cd9c7a7064a9f4e77df4b00f",
+      "changes": [
+        {
+          "line": 2,
+          "before": "0 0.14765625000000002 0.4375 0.0 0.0",
+          "after": null,
+          "action": "removed_zero_area_box"
+        }
+      ]
+    },
+    {
+      "label": "train/labels/PublicDataset00056.txt",
+      "sha256_before": "e21c6930a2356e52e686e63635dbe50757ce6c3874368bd7b2a4eb5359c01536",
+      "sha256_after": "52b0140769a33b56932614793944e55a1943059a179fd4dddc5aeb5bf09a4798",
+      "changes": [
+        {
+          "line": 5,
+          "before": "1 0.3296875 0.8152777777777778 0.0 0.002777777777777778",
+          "after": null,
+          "action": "removed_zero_area_box"
+        }
+      ]
+    },
+    {
+      "label": "train/labels/WEB04243.txt",
+      "sha256_before": "33406f4b630ec8a37d596e4f270c140df267714f3bb48a567815ef3cd668d9ec",
+      "sha256_after": "4027e44946dcce8627c2623537ccf402a70f753de551bd4020c0a85ee68d10af",
+      "changes": [
+        {
+          "line": 5,
+          "before": "1 0.2685546875 0.41666666666666663 0.0 0.0",
+          "after": null,
+          "action": "removed_zero_area_box"
+        }
+      ]
+    },
+    {
+      "label": "train/labels/WEB04527.txt",
+      "sha256_before": "badcc26f4f8bf851af5e5927390fc40608c61b18dd5388a4a1495836c11e1709",
+      "sha256_after": "555fb62d06f8b0836142d4e4e4b2b6e0a3537d3e4db7f5832fd52059c569ec4c",
+      "changes": [
+        {
+          "line": 2,
+          "before": "1 0.553 0.7330960854092526 0.0 0.0",
+          "after": null,
+          "action": "removed_zero_area_box"
+        }
+      ]
+    },
+    {
+      "label": "train/labels/WEB04742.txt",
+      "sha256_before": "5513c5a89f8aebfdd031c85d186ce60c63687dd3877bd154b018c8083dd62bec",
+      "sha256_after": "8eca097a6817b273757588883111a7a7666bfa6f985ebf356e7a7ace15d664a5",
+      "changes": [
+        {
+          "line": 5,
+          "before": "1 0.3875 0.4916666666666667 0.0 0.0",
+          "after": null,
+          "action": "removed_zero_area_box"
+        }
+      ]
+    },
+    {
+      "label": "train/labels/WEB04849.txt",
+      "sha256_before": "2346e93b83a63b9a73ba5d03bd9cc952d3ac904e4d5bac974ddc690a1d67a1c2",
+      "sha256_after": "4ae902f720934f0a63d6fb793fbc478695dd8ee403534b317b092ab9e4269276",
+      "changes": [
+        {
+          "line": 5,
+          "before": "1 0.1484375 0.4222222222222222 0.0 0.0",
+          "after": null,
+          "action": "removed_zero_area_box"
+        }
+      ]
+    },
+    {
+      "label": "train/labels/WEB05882.txt",
+      "sha256_before": "8cd5d56194e14722ee3a88bddc37a03648f33fd63193d31812881c4540840656",
+      "sha256_after": "89886aa9aeff8101dc00af6c2da00a8d69eb3d9fc7400e81d88b6257c8a0ce46",
+      "changes": [
+        {
+          "line": 7,
+          "before": "1 0.65625 0.7055555555555556 0.0 0.0",
+          "after": null,
+          "action": "removed_zero_area_box"
+        }
+      ]
+    },
+    {
+      "label": "train/labels/WEB06900.txt",
+      "sha256_before": "279e2378b64f55122b46df96f00a81c3368e4acd0e572bac0c926ece95471922",
+      "sha256_after": "6c95f819104f3d013502e036f52e3e17dbd22ffb39bb32e2e6bf9ede0fb2fa53",
+      "changes": [
+        {
+          "line": 8,
+          "before": "1 0.8539062500000001 0.23333333333333334 0.0 0.0",
+          "after": null,
+          "action": "removed_zero_area_box"
+        }
+      ]
+    },
+    {
+      "label": "train/labels/WEB07998.txt",
+      "sha256_before": "39052286dd118f8cb89833038a5dca8ee1682686a7a9009d0901dbb043bed2f0",
+      "sha256_after": "ec0a27ace489efd24e5a739db1c6372fb8a1212f6431998a266209b5861e5398",
+      "changes": [
+        {
+          "line": 2,
+          "before": "0 0.6468750000000001 0.4715909090909091 0.0 0.0",
+          "after": null,
+          "action": "removed_zero_area_box"
+        }
+      ]
+    },
+    {
+      "label": "train/labels/WEB08540.txt",
+      "sha256_before": "e8fe7e986ce3bdc27d6876dac14b111cb2d227bbc32a907d661b1771ac9a54f7",
+      "sha256_after": "a174aa13d26c7ad47690e6260594f1bccaebe095d19585d6574829afbe4dd733",
+      "changes": [
+        {
+          "line": 2,
+          "before": "0 0.05871559633027523 0.017291066282420747 0.0 0.0",
+          "after": null,
+          "action": "removed_zero_area_box"
+        }
+      ]
+    }
+  ]
+}

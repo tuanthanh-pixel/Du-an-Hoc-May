@@ -1,0 +1,225 @@
+{
+  "method": "OpenCV pHash, 64-bit; near match Hamming <= 8",
+  "results": {
+    "train_vs_val": {
+      "pair_count": 0,
+      "left_images_with_match": 0,
+      "right_images_with_match": 0,
+      "examples": []
+    },
+    "train_vs_test": {
+      "pair_count": 187318,
+      "left_images_with_match": 6784,
+      "right_images_with_match": 1979,
+      "examples": [
+        {
+          "left": "AoF05653.jpg",
+          "right": "AoF08124.jpg",
+          "hamming": 6
+        },
+        {
+          "left": "AoF05653.jpg",
+          "right": "AoF08125.jpg",
+          "hamming": 6
+        },
+        {
+          "left": "AoF05653.jpg",
+          "right": "AoF08127.jpg",
+          "hamming": 7
+        },
+        {
+          "left": "WEB01565.jpg",
+          "right": "WEB09864.jpg",
+          "hamming": 3
+        },
+        {
+          "left": "WEB01565.jpg",
+          "right": "WEB09865.jpg",
+          "hamming": 8
+        },
+        {
+          "left": "WEB01565.jpg",
+          "right": "WEB09866.jpg",
+          "hamming": 3
+        },
+        {
+          "left": "WEB01565.jpg",
+          "right": "WEB09867.jpg",
+          "hamming": 6
+        },
+        {
+          "left": "WEB01565.jpg",
+          "right": "WEB09868.jpg",
+          "hamming": 7
+        },
+        {
+          "left": "WEB01565.jpg",
+          "right": "WEB09869.jpg",
+          "hamming": 7
+        },
+        {
+          "left": "WEB01565.jpg",
+          "right": "WEB09870.jpg",
+          "hamming": 7
+        },
+        {
+          "left": "WEB01565.jpg",
+          "right": "WEB09871.jpg",
+          "hamming": 6
+        },
+        {
+          "left": "WEB01565.jpg",
+          "right": "WEB09872.jpg",
+          "hamming": 6
+        },
+        {
+          "left": "WEB01565.jpg",
+          "right": "WEB09873.jpg",
+          "hamming": 6
+        },
+        {
+          "left": "WEB01565.jpg",
+          "right": "WEB09874.jpg",
+          "hamming": 8
+        },
+        {
+          "left": "AoF04653.jpg",
+          "right": "AoF07879.jpg",
+          "hamming": 2
+        },
+        {
+          "left": "AoF04653.jpg",
+          "right": "AoF07883.jpg",
+          "hamming": 6
+        },
+        {
+          "left": "AoF04653.jpg",
+          "right": "AoF07886.jpg",
+          "hamming": 1
+        },
+        {
+          "left": "AoF04653.jpg",
+          "right": "AoF07887.jpg",
+          "hamming": 5
+        },
+        {
+          "left": "AoF04653.jpg",
+          "right": "AoF07890.jpg",
+          "hamming": 6
+        },
+        {
+          "left": "AoF04653.jpg",
+          "right": "AoF07891.jpg",
+          "hamming": 6
+        }
+      ]
+    },
+    "val_vs_test": {
+      "pair_count": 7788,
+      "left_images_with_match": 1036,
+      "right_images_with_match": 385,
+      "examples": [
+        {
+          "left": "AoF05871.jpg",
+          "right": "AoF07450.jpg",
+          "hamming": 8
+        },
+        {
+          "left": "AoF05871.jpg",
+          "right": "AoF07451.jpg",
+          "hamming": 8
+        },
+        {
+          "left": "AoF05871.jpg",
+          "right": "AoF07452.jpg",
+          "hamming": 8
+        },
+        {
+          "left": "AoF05871.jpg",
+          "right": "AoF07463.jpg",
+          "hamming": 8
+        },
+        {
+          "left": "AoF05871.jpg",
+          "right": "AoF07485.jpg",
+          "hamming": 8
+        },
+        {
+          "left": "AoF05871.jpg",
+          "right": "AoF08171.jpg",
+          "hamming": 1
+        },
+        {
+          "left": "PublicDataset00037.jpg",
+          "right": "PublicDataset01060.jpg",
+          "hamming": 2
+        },
+        {
+          "left": "PublicDataset00037.jpg",
+          "right": "PublicDataset01061.jpg",
+          "hamming": 2
+        },
+        {
+          "left": "PublicDataset00037.jpg",
+          "right": "PublicDataset01062.jpg",
+          "hamming": 2
+        },
+        {
+          "left": "PublicDataset00037.jpg",
+          "right": "PublicDataset01063.jpg",
+          "hamming": 2
+        },
+        {
+          "left": "PublicDataset00037.jpg",
+          "right": "PublicDataset01064.jpg",
+          "hamming": 3
+        },
+        {
+          "left": "PublicDataset00037.jpg",
+          "right": "PublicDataset01065.jpg",
+          "hamming": 2
+        },
+        {
+          "left": "PublicDataset00037.jpg",
+          "right": "PublicDataset01066.jpg",
+          "hamming": 5
+        },
+        {
+          "left": "PublicDataset00037.jpg",
+          "right": "PublicDataset01067.jpg",
+          "hamming": 4
+        },
+        {
+          "left": "PublicDataset00037.jpg",
+          "right": "PublicDataset01068.jpg",
+          "hamming": 2
+        },
+        {
+          "left": "PublicDataset00037.jpg",
+          "right": "PublicDataset01069.jpg",
+          "hamming": 2
+        },
+        {
+          "left": "PublicDataset00037.jpg",
+          "right": "PublicDataset01079.jpg",
+          "hamming": 6
+        },
+        {
+          "left": "PublicDataset00037.jpg",
+          "right": "PublicDataset01081.jpg",
+          "hamming": 3
+        },
+        {
+          "left": "PublicDataset00037.jpg",
+          "right": "PublicDataset01082.jpg",
+          "hamming": 6
+        },
+        {
+          "left": "PublicDataset00037.jpg",
+          "right": "PublicDataset01083.jpg",
+          "hamming": 5
+        }
+      ]
+    }
+  }
+}

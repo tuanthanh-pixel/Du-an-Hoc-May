@@ -221,3 +221,23 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Du an Hoc May - du lieu va ket qua huan luyen
+# Dataset (D-Fire...) rat lon, khong dua vao git
+data/*
+!data/.gitkeep
+
+# Model weights va ket qua train (Ultralytics)
+runs/
+weights/
+*.pt
+*.pth
+*.onnx
+*.engine
+*.ckpt
+*.safetensors
+wandb/
+
+# Output tam
+outputs/
+checkpoints/
