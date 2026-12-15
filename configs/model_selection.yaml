@@ -1,0 +1,24 @@
+# Step 4: selected model families. These are experiment specifications, not
+# training hyperparameters; see docs/model-selection.md before implementation.
+task: object_detection
+classes:
+  0: smoke
+  1: fire
+
+baseline:
+  architecture: YOLO11n
+  pretrained_weights: yolo11n.pt
+  uncertainty: none
+  purpose: reference detection quality, speed, and calibration
+
+proposed:
+  architecture: YOLO11n
+  pretrained_weights: yolo11n.pt
+  uncertainty_method: evidential_deep_learning
+  uncertainty_scope: matched_detection_classification
+  box_regression: unchanged
+  objectness: unchanged
+  evidence_activation: softplus
+  dirichlet_prior: unit
+  uncertainty_score: vacuity
+  purpose: compare class uncertainty while keeping localization and objectness comparable

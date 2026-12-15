@@ -1,0 +1,25 @@
+{
+  "status": "interrupted_before_first_epoch_completed",
+  "started_at": "2026-12-15T06:44:00Z",
+  "finished_at": "2026-12-15T06:48:00Z",
+  "architecture": "YOLO11n standard baseline, no uncertainty or EDL",
+  "weights": "yolo11n.pt (Ultralytics pretrained COCO weights)",
+  "ultralytics_version": "8.4.239",
+  "torch_version": "2.6.0+cpu",
+  "device": "CPU, Intel Core i7-9750H 2.60GHz; CUDA unavailable",
+  "dataset": {
+    "config": "data.yaml",
+    "train_images": 13947,
+    "validation_images": 3274,
+    "official_test_used": false
+  },
+  "planned_epochs": 100,
+  "planned_image_size": 640,
+  "seed": 3407,
+  "observed_progress": "About 5 of 872 batches in epoch 1; approximately 12 seconds per batch.",
+  "reason_stopped": "The measured CPU throughput made the configured 100-epoch run impractical in this environment.",
+  "metrics": null,
+  "checkpoint": null,
+  "run_directory": "runs/baseline/yolo11n",
+  "note": "This incomplete attempt is not a baseline result and must not be used in comparisons."
+}
