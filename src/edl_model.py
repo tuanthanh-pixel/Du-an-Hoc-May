@@ -146,9 +146,9 @@ class EDLDetectionLoss(v8DetectionLoss):
         )
         edl_cls_loss = (positive_per_anchor * positive_quality).sum() / target_scores_sum
 
-        background_mask = ~fg_mask
-        negative_bce = self.bce(raw_logits, torch.zeros_like(raw_logits)).sum(dim=-1)
-        background_cls_loss = (negative_bce * background_mask).sum() / target_scores_sum
+        # Softplus evidence has a vanishing gradient at low logits, so the EDL term alone cannot raise a
+        # suppressed positive anchor. Keep YOLO's BCE on every anchor (quality target on positives, 0 elsewhere).
+        background_cls_loss = self.bce(raw_logits, target_scores.to(dtype)).sum() / target_scores_sum
 
         box_loss, dfl_loss = self.bbox_loss(
             pred_distri,
@@ -226,6 +226,12 @@ class EDLDetectionTrainer(DetectionTrainer):
         if weights:
             model.load(weights)
         return model
+
+    def get_validator(self):
+        """Validate with the EDL-aware NMS split; the stock validator reads the extras as classes."""
+        return EDLDetectionValidator(
+            self.test_loader, save_dir=self.save_dir, args=copy.copy(self.args), _callbacks=self.callbacks
+        )
 
     @staticmethod
     def _update_edl_epoch(trainer) -> None:

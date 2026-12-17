@@ -120,10 +120,15 @@ def main() -> None:
             "Ultralytics is not installed in this environment. Install project dependencies first."
         ) from exc
 
+    # Ultralytics 8.4.239 accepts a YAML path here, not a dict.
+    project.mkdir(parents=True, exist_ok=True)
+    resolved_yaml = project / f"{args.name}_data.yaml"
+    resolved_yaml.write_text(yaml.safe_dump(data, allow_unicode=True, sort_keys=False), encoding="utf-8")
+
     started_utc = datetime.now(timezone.utc).isoformat()
     model = EDLYOLO(str(weights))
     result = model.val(
-        data=data,
+        data=str(resolved_yaml),
         split="test",
         imgsz=args.imgsz,
         batch=args.batch,
