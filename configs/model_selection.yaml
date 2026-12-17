@@ -17,7 +17,8 @@ proposed:
   uncertainty_method: evidential_deep_learning
   uncertainty_scope: matched_detection_classification
   box_regression: unchanged
-  objectness: unchanged
+  background_suppression: negative_bce_on_unmatched_anchors
+  nms_class_score: evidential_belief_mass
   evidence_activation: softplus
   dirichlet_prior: unit
   uncertainty_score: vacuity

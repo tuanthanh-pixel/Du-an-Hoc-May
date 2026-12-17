@@ -7,15 +7,17 @@ Chọn **YOLO11n** làm kiến trúc chung cho hai nhánh thí nghiệm, khởi 
 | Nhánh | Cấu hình | Mục đích |
 |---|---|---|
 | Baseline | YOLO11n tiêu chuẩn | Mốc so sánh chất lượng phát hiện, tốc độ và độ hiệu chuẩn |
-| Đề xuất | YOLO11n với EDL ở nhánh phân loại lớp của các detection dương đã ghép với ground truth | Ước lượng bất định lớp; giữ nguyên hồi quy hộp và objectness |
+| Đề xuất | YOLO11n với EDL ở nhánh phân loại lớp của các detection dương đã ghép với ground truth | Ước lượng bất định lớp; giữ nguyên hồi quy hộp và BCE âm để triệt dự đoán nền |
 
 Danh sách lớp lấy từ `data.yaml`: `0=smoke`, `1=fire`. Đặc tả máy đọc được nằm trong `configs/model_selection.yaml`.
 
 ## Phạm vi EDL
 
-Với mỗi detection dương, nhánh phân loại đề xuất xuất evidence không âm qua Softplus. Cộng prior Dirichlet đơn vị để tạo tham số `alpha`; xác suất lớp là `alpha / sum(alpha)` và vacuity (độ bất định) là `K / sum(alpha)`, với `K=2`. Hồi quy bounding box tiếp tục dùng loss YOLO hiện tại. Objectness cũng giữ loss hiện tại để không trộn quyết định có/không có đối tượng với độ bất định của lớp.
+Với mỗi detection dương, nhánh phân loại đề xuất xuất evidence không âm qua Softplus. Cộng prior Dirichlet đơn vị để tạo tham số `alpha`; xác suất lớp hậu nghiệm là `alpha / sum(alpha)` và vacuity (độ bất định) là `K / sum(alpha)`, với `K=2`. Belief mass `evidence / sum(alpha)` được dùng làm điểm lớp đưa vào NMS; khi evidence gần 0, vacuity tiến gần 1 và belief mass tiến gần 0. NMS giữ vacuity và xác suất lớp hậu nghiệm như dữ liệu phụ để báo cáo uncertainty theo từng detection.
 
-EDL chưa được tích hợp vào mã Ultralytics. Đây là quyết định kiến trúc cho bước 4, không phải tuyên bố rằng mô hình đã huấn luyện hay đã có chỉ số uncertainty hợp lệ. Khi triển khai, cần xử lý loss EDL trên các anchor/điểm dương được gán nhãn, bỏ qua mẫu không có positive cho loss phân loại, và kiểm tra riêng forward, backward, validation, NMS, checkpoint và export. Không chỉnh trực tiếp `site-packages`.
+YOLO11 Detect không có nhánh objectness riêng. Vì thế loss đề xuất dùng EDL expected-MSE + KL annealing trên các anchor dương, và giữ BCE âm trên anchor chưa ghép để tiếp tục triệt dự đoán nền. Hồi quy bounding box và DFL dùng loss YOLO hiện tại.
+
+EDL được tích hợp trong mã dự án tại `src/edl_model.py`; script huấn luyện thử nghiệm là `src/train_edl.py`. Các giá trị đầu tiên trong `configs/edl_train.yaml` là cấu hình pilot, chưa được xác nhận tối ưu. Khi sử dụng, cần chạy kiểm tra forward, loss/backward, validation, NMS, checkpoint và dự đoán uncertainty. Không chỉnh trực tiếp `site-packages`.
 
 ## Lý do chọn
 
@@ -26,9 +28,9 @@ EDL chưa được tích hợp vào mã Ultralytics. Đây là quyết định k
 
 ## Điều kiện trước khi huấn luyện
 
-1. Cài đặt/tích hợp EDL ngoài `site-packages` và ghi lại phiên bản Ultralytics/PyTorch thực tế.
-2. Chạy kiểm tra kỹ thuật theo từng phần: forward, loss/backward, validation, NMS và lưu/đọc checkpoint; thử export nếu cần triển khai ONNX.
+1. Cài đặt đúng phiên bản Ultralytics/PyTorch và ghi nhận môi trường.
+2. Chạy unit tests, sau đó smoke test model thật: forward, loss/backward (kể cả batch không có positive), validation, NMS, dự đoán kèm vacuity và lưu/đọc checkpoint; thử export nếu cần triển khai ONNX.
 3. Dùng cùng split, seed, kích thước ảnh và pipeline đánh giá cho hai nhánh. Không dùng test để chọn cấu hình.
 4. Báo cáo mAP@50, mAP@50:95, precision, recall, latency/FPS và calibration/uncertainty trên validation; chỉ đánh giá cuối sau khi xử lý rò rỉ near-duplicate đã ghi trong `reports/eda/eda.md`.
 
-Các giá trị epoch, batch, optimizer, loss weight/KL schedule, kích thước ảnh cuối và ngưỡng cảnh báo chưa được chốt ở bước này.
+Cấu hình pilot hiện dùng tối đa 100 epoch, batch tự chọn, KL weight 1.0 anneal trong 50 epoch và ảnh 640; đây là điểm khởi đầu để khảo sát, chưa phải siêu tham số đã được chọn bằng validation. Tiếp tục chọn epoch, batch, optimizer, KL schedule, kích thước ảnh và ngưỡng cảnh báo dựa trên validation.

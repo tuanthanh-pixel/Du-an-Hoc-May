@@ -9,6 +9,7 @@
 - **Rủi ro:** Thay đổi detection head hoặc loss để xuất thêm uncertainty có thể ảnh hưởng kích thước tensor, giải mã dự đoán, NMS, validation, metric và xuất ONNX. Chi tiết phụ thuộc phiên bản Ultralytics và cách tích hợp.
 - **Hướng xử lý:** Không sửa trực tiếp mã trong `site-packages`. Phát triển phần mở rộng trong mã dự án hoặc một nhánh riêng, ghi lại phiên bản thư viện và các thay đổi. Kiểm tra lần lượt forward, loss, validation, NMS và xuất/chạy ONNX trước khi huấn luyện đầy đủ.
 - **Lưu ý:** Softplus thường được dùng để biến evidence thành giá trị không âm trong một số cách xây dựng EDL; không thể chỉ thay Sigmoid bằng Softplus rồi mặc định có mô hình EDL hợp lệ. Cần xác định loss, cách tính uncertainty và đường xử lý dự đoán cho phù hợp. Giữ nguyên nhánh hồi quy hộp là một phương án thử nghiệm, không phải yêu cầu bắt buộc.
+- **Đặc điểm YOLO11:** Detect không có objectness riêng. Phần mở rộng trong dự án giữ BCE âm cho anchor nền, áp dụng EDL trên anchor dương, dùng belief mass làm điểm lớp cho NMS và giữ vacuity/xác suất lớp hậu nghiệm làm dữ liệu phụ. Cần kiểm chứng hành vi này trên checkpoint thật trước khi diễn giải như cải thiện giảm báo động giả.
 
 ## 2. Ảnh hưởng của EDL và KL Divergence đến chất lượng phát hiện
 
