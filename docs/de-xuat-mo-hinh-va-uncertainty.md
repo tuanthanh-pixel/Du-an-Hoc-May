@@ -1,0 +1,113 @@
+# Đề xuất chọn mô hình YOLO và kỹ thuật Uncertainty-aware Learning
+
+Cập nhật: 2026-12-18. Tài liệu này so sánh các lựa chọn dựa trên kết quả của nhóm ([training-baseline.md](training-baseline.md), [training-edl.md](training-edl.md)) và các bài báo/dự án công khai, rồi đề xuất phương án và kế hoạch thí nghiệm. Đây là đề xuất cần nhóm thống nhất; các kết luận "tối ưu" phải được xác nhận trên validation của nhóm, không suy ra từ số liệu bài báo.
+
+## Kết luận ngắn
+
+- **Mô hình:** giữ họ **YOLO11**. Ứng viên chính là YOLO11n; sàng lọc thêm YOLO11n ở 960 px và YOLO11s ở 640 px trên validation. YOLO26 chỉ dùng làm mốc so sánh tốc độ/độ chính xác, không làm nền cho uncertainty, vì YOLO26 bỏ DFL và dùng head one-to-one.
+- **Uncertainty:** thay Dirichlet 2 lớp hiện tại bằng một tổ hợp một lượt suy luận:
+  1. **EDL Beta theo từng lớp** (evidence ủng hộ/phản đối riêng cho smoke và fire) để độ bất định lớp không còn trùng với confidence;
+  2. **Độ bất định vị trí từ phân phối DFL** mà YOLO11 đã có sẵn (độ "nhọn"/entropy của phân phối từng cạnh hộp);
+  3. **Tầng quyết định cảnh báo** hiệu chỉnh trên validation (temperature scaling + ngưỡng chọn bằng conformal risk control) thay cho việc chọn tay T1/T2.
+- **MC-Dropout** (có trong lộ trình) giữ làm phương pháp đối chứng cho độ bất định mô hình, không làm phương pháp chính vì tốn N lượt suy luận.
+- **Thước đo quyết định:** độ bất định chỉ có giá trị nếu giảm báo động giả **hơn hẳn việc chỉ nâng ngưỡng confidence** ở cùng recall. Mọi phương án phải được so với mốc này.
+
+## 1. Hiện trạng của nhóm
+
+| Mô hình | Val mAP@50 | Val mAP@50:95 | Test mAP@50 | Test mAP@50:95 | Ghi chú |
+|---|---:|---:|---:|---:|---|
+| YOLO11n baseline | 0,717 | 0,402 | 0,764 | 0,438 | Test trên CPU |
+| YOLO11n + EDL (Dirichlet, K=2) | 0,717 | 0,401 | 0,765 | 0,441 | AUROC vacuity 0,951, ECE 0,454 |
+
+Vấn đề chính của EDL hiện tại: với 2 lớp, `vacuity = 1 − confidence − belief lớp còn lại`, và loss đẩy belief lớp còn lại về 0. Trên mô hình thử, tương quan vacuity với `1 − confidence` là 0,9997. Nếu kết quả này lặp lại trên checkpoint thật, bộ lọc kép "Confidence > T1 và Uncertainty < T2" chỉ tương đương một ngưỡng confidence. Bài NeurIPS 2024 của Shen và cộng sự cũng chỉ ra độ bất định "epistemic" học bằng EDL không giảm dần khi có thêm dữ liệu, nên không nên diễn giải vacuity như độ bất định mô hình.
+
+## 2. Chọn phiên bản YOLO
+
+### Kết quả công bố liên quan
+
+| Nguồn | Dữ liệu / split | Kết quả (mAP@50 / mAP@50:95) |
+|---|---|---|
+| Alkhammash, *Fire* 2025 | D-Fire, split riêng (15.498/1.723/4.306), 416 px, 100 epoch | YOLO11n 0,78 / 0,458; YOLO11x 0,78 / 0,47 |
+| Alkhammash, *Fire* 2025 | Smoke and Fire (11.667 ảnh), 100 epoch | YOLO11n 0,860 > YOLOv10n 0,837 > YOLOv9t 0,829 |
+| IIETA 2025 (YOLOv12n + CLAHE) | D-Fire, chia ngẫu nhiên 80:20 | YOLOv10n 0,771; YOLO11n 0,780 / 0,458; YOLOv12n 0,801 / 0,476 |
+| YOLO-FireAD (arXiv 2505.20884) | Bộ fire_detection của Paddle | YOLOv12n 0,661 / 0,352; YOLO11n 0,643 / 0,336; YOLOv8n 0,642 / 0,328; YOLOv10n 0,600 / 0,315 |
+| Ultralytics docs | COCO, 640 px | YOLO11n 39,5 (2,6M tham số, 6,5 GFLOPs); YOLO11s 47,0 (9,4M, 21,6); YOLO26n 40,9 (2,4M, 5,5); YOLO26s 48,6 (9,5M, 20,9) |
+
+Nhận xét:
+
+- Các bài trên D-Fire dùng split khác nhau; split ngẫu nhiên giữ ảnh gần trùng ở cả train và test nên số liệu thường cao hơn. Không so trực tiếp với kết quả của nhóm.
+- Trên dữ liệu khói/lửa, YOLOv12n hơn YOLO11n khoảng 1–2 điểm mAP@50 ở hai bài; YOLOv10n kém nhất ổn định. Chênh lệch này nhỏ hơn biến động do split/seed.
+- Tăng kích thước mô hình giúp ít trên D-Fire: YOLO11x (56,9M tham số) bằng YOLO11n về mAP@50 và chỉ hơn 0,012 mAP@50:95. Với khói nhỏ ở xa, độ phân giải đầu vào nhiều khả năng quan trọng hơn kích thước mô hình (giả thuyết cần đo).
+
+### Ràng buộc kỹ thuật của nhóm
+
+- GPU RTX 3050 Laptop 4 GB: YOLO11n 640 px mất khoảng 2,7 phút/epoch. Ước tính YOLO11s 640 px hoặc YOLO11n 960 px mất khoảng 2–3 lần, tức 8–13 giờ cho 100 epoch (chưa đo).
+- Mã EDL hiện tại và hướng uncertainty vị trí dưới đây cần head Detect chuẩn có DFL. Kiểm tra trên Ultralytics 8.4.239: YOLO11n/s và YOLO12n có `reg_max = 16` (có DFL), head chuẩn; YOLO26n/s có `reg_max = 1` (không DFL) và head one-to-one.
+
+### Đề xuất
+
+| Vai trò | Mô hình | Lý do |
+|---|---|---|
+| Nền chính | YOLO11n, 640 px | Đã có pipeline, kết quả và mã EDL chạy được; nhanh nhất để lặp thí nghiệm |
+| Sàng lọc độ phân giải | YOLO11n, 960 px | Nhắm khói nhỏ ở xa, mục tiêu "phát hiện sớm" |
+| Sàng lọc kích thước | YOLO11s, 640 px | Kiểm tra lợi ích của mô hình lớn hơn trên đúng split của nhóm |
+| Mốc tham khảo (không gắn uncertainty) | YOLO26n, 640 px | Phiên bản mới nhất, có STAL cho vật thể nhỏ; chỉ để báo cáo YOLO11 có bị tụt hậu không |
+| Tùy chọn nếu còn thời gian | YOLOv12n | Hơn YOLO11n 1–2 điểm trong tài liệu, cùng kiểu head nên gắn được uncertainty; train chậm hơn |
+
+Quy tắc chọn: lấy mô hình nhỏ nhất có val mAP@50:95 cách mô hình tốt nhất không quá 0,01, ưu tiên recall lớp fire, và đạt tốc độ thời gian thực trên GPU của nhóm.
+
+## 3. Chọn kỹ thuật Uncertainty-aware Learning
+
+### So sánh các hướng
+
+| Kỹ thuật | Loại bất định | Chi phí suy luận | Bằng chứng | Phù hợp với đề tài |
+|---|---|---|---|---|
+| EDL Dirichlet K=2 (hiện tại) | Lớp | 1 lượt | Nhóm: vacuity ≈ 1 − confidence | Thấp: không thêm thông tin cho bộ lọc kép |
+| EDL Beta theo từng lớp (Ev-YOLO, 2026) | Lớp, tách khỏi xác suất | 1 lượt, thêm vài kênh | YOLOv8n/KITTI: ECE 0,0335 → 0,0051; mAP@50 giảm 90,95 → 86,30 | Cao, nhưng phải kiểm soát mất mAP |
+| Bất định vị trí: Gaussian YOLO, DFL/GFLV2, EDL trên bin DFL | Vị trí hộp | 1 lượt, gần như miễn phí | Gaussian YOLOv3: +3,09/+3,5 mAP, giảm FP; GFLV2: độ nhọn phân phối tương quan IoU, +~2 AP; Ev-YOLO: AUROC vị trí 79 → 94 | Cao: khói có biên mờ; YOLO11 đã có phân phối DFL |
+| MC-Dropout / DropBlock | Mô hình (epistemic) | N lượt | DropBlock: mAP tăng nhẹ, Brier giảm nhẹ; Feng et al.: không đáng chi phí | Trung bình: làm đối chứng |
+| Deep ensemble | Mô hình | M mô hình | Feng et al.: mAP +0,6, FPS 22 → 3,4–6,1 | Thấp với GPU 4 GB |
+| Hậu xử lý có học (arXiv 2510.10108, D-Fire) | Kết hợp confidence + đặc trưng ảnh | +7–9 ms/ảnh | YOLOv8n: P 0,712 → 0,845; R 0,674 → 0,82; mAP@50 0,625 → 0,651 | Trung bình: hiệu quả nhưng ít "learning" trong detector |
+| Hiệu chỉnh + conformal risk control | Hiệu chỉnh điểm, đảm bảo recall | Không đáng kể | CRC đạt recall mục tiêu 90% trên YOLOv5m sau fine-tune | Cao cho tầng quyết định cảnh báo |
+
+### Phương án đề xuất: "EDL-Beta + bất định vị trí + quyết định có hiệu chỉnh"
+
+1. **Đầu phân loại EDL Beta theo từng lớp.** Mỗi lớp có hai logit, evidence ủng hộ `e⁺` và phản đối `e⁻` (softplus), `α = e⁺ + 1`, `β = e⁻ + 1`. Xác suất `p = α/(α+β)`; bất định `u = 2/(α+β)`. Vì `p` và `u` là hai bậc tự do riêng, một detection có thể có xác suất cao mà vẫn bất định cao, đúng tình huống "mây trắng giống khói" trong lộ trình. Giữ BCE/nhãn chất lượng và assigner sigmoid như bản sửa hiện tại để không mất mAP; giữ trọng số KL nhỏ (Ev-YOLO phải giới hạn KL của nhánh vị trí ở 0,1 vì với trọng số đầy đủ quá trình train bị sập).
+2. **Bất định vị trí từ DFL.** YOLO11 dự đoán phân phối 16 bin cho mỗi cạnh hộp. Đo entropy hoặc độ nhọn (top-k, như GFLV2) của 4 phân phối; có thể đọc ngay trên checkpoint hiện có mà không cần train lại. Biến thể mạnh hơn là EDL trên bin DFL như Ev-YOLO.
+3. **Tầng quyết định cảnh báo.** Trên một phần validation: hiệu chỉnh xác suất (temperature scaling), rồi chọn ngưỡng confidence/uncertainty bằng conformal risk control để đảm bảo recall mục tiêu (ví dụ ≥ 90% với fire) và báo tỷ lệ báo động giả trên ảnh âm tính. D-Fire có 9.838 ảnh không có khói/lửa, phù hợp để đo báo động giả ở mức ảnh.
+4. **Đối chứng:** MC-Dropout trên head (N = 5–10) để có độ bất định mô hình thật sự, kèm FPS đo trên RTX 3050.
+
+Phương án này giữ một lượt suy luận, khớp mục tiêu thời gian thực, và trả lời trực tiếp câu hỏi của đề tài: độ bất định có giảm báo động giả hơn việc chỉ dùng confidence không.
+
+## 4. Kế hoạch thí nghiệm
+
+Mọi lựa chọn dựa trên validation. Tập test (sau khi lọc ảnh gần trùng) chỉ dùng một lần ở cuối cho mô hình đã chốt và baseline.
+
+| Bước | Việc | Train lại? | Thời gian ước tính |
+|---|---|---|---|
+| E0 | Trên validation, với checkpoint hiện có: AUROC/AUPR phân biệt TP/FP của `1 − confidence` (baseline, EDL), vacuity, entropy DFL; báo động giả mức ảnh ở recall 90% | Không | Dưới 30 phút |
+| E1 | YOLO11n + EDL Beta theo từng lớp (giữ BCE/assigner sigmoid) | Có | ~4 giờ |
+| E2 | Sàng lọc YOLO11n 960 px, YOLO11s 640 px, YOLO26n 640 px (baseline thường) | Có | 8–13 giờ mỗi run (ước tính) |
+| E3 | Gắn phương án tốt nhất của E1 vào mô hình chọn ở E2 (nếu khác YOLO11n 640) | Có | Tùy E2 |
+| E4 | Hiệu chỉnh + chọn ngưỡng conformal trên một nửa validation, kiểm tra trên nửa còn lại; MC-Dropout đối chứng | Không | Vài giờ |
+| E5 | Lọc test gần trùng theo `reports/eda/eda.md`; đánh giá một lần baseline và phương án chốt trên cùng GPU; đo FPS toàn pipeline | Không | ~1 giờ |
+
+Thước đo báo cáo: mAP@50, mAP@50:95, recall fire, ECE, AUROC/AUPR TP–FP so với `1 − confidence`, tỷ lệ báo động giả mức ảnh ở recall cố định, FPS. Nếu có thời gian, thêm seed hoặc khoảng tin cậy bootstrap cho các chênh lệch nhỏ.
+
+Điểm dừng: nếu E0 cho thấy entropy DFL không hơn `1 − confidence`, và E1 cũng không hơn, thì kết luận trung thực của đề tài là độ bất định một lượt không giúp giảm báo động giả trên D-Fire so với chỉnh ngưỡng confidence; khi đó đóng góp chính chuyển sang tầng quyết định có hiệu chỉnh/conformal.
+
+## Nguồn
+
+- E. H. Alkhammash, "A Comparative Analysis of YOLOv9, YOLOv10, YOLOv11 for Smoke and Fire Detection", *Fire* 8(1):26, 2025 — https://www.mdpi.com/2571-6255/8/1/26
+- "Improving Early Fire and Smoke Detection with YOLOv12N via Histogram-Based Contrast Enhancement", IIETA — https://iieta.org/node/22964
+- "YOLO-FireAD", arXiv 2505.20884 — https://arxiv.org/pdf/2505.20884
+- Ultralytics YOLO26 — https://docs.ultralytics.com/models/yolo26/ ; YOLO11 — https://docs.ultralytics.com/models/yolo11/
+- "Uncertainty-Aware Post-Detection Framework for Enhanced Fire and Smoke Detection in Compact Deep Learning Models", arXiv 2510.10108 — https://arxiv.org/abs/2510.10108
+- "Ev-YOLO: Uncertainty-Aware Object Detection via a Unified Evidential Formulation", arXiv 2609.24668 — https://arxiv.org/pdf/2609.24668
+- Shen et al., "Are Uncertainty Quantification Capabilities of Evidential Deep Learning a Mirage?", NeurIPS 2024 — https://arxiv.org/abs/2402.06160
+- Feng et al., "A Review and Comparative Study on Probabilistic Object Detection in Autonomous Driving", arXiv 2011.10671 — https://arxiv.org/abs/2011.10671
+- Choi et al., "Gaussian YOLOv3", ICCV 2019 — https://arxiv.org/abs/1904.04620
+- Li et al., "Generalized Focal Loss V2", CVPR 2021 — https://arxiv.org/abs/2011.12885
+- "Monte Carlo DropBlock for Modelling Uncertainty in Object Detection", arXiv 2108.03614 — https://arxiv.org/abs/2108.03614
+- Andéol et al., "Confident Object Detection via Conformal Prediction and Conformal Risk Control", arXiv 2304.06052 — https://arxiv.org/abs/2304.06052
+- "Learning to Calibrate for Reliable Visual Fire Detection", arXiv 2502.09872 — https://arxiv.org/abs/2502.09872
