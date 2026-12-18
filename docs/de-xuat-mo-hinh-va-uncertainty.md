@@ -5,12 +5,9 @@ Cập nhật: 2026-12-18. Tài liệu này so sánh các lựa chọn dựa trê
 ## Kết luận ngắn
 
 - **Mô hình:** giữ họ **YOLO11**. Ứng viên chính là YOLO11n; sàng lọc thêm YOLO11n ở 960 px và YOLO11s ở 640 px trên validation. YOLO26 chỉ dùng làm mốc so sánh tốc độ/độ chính xác, không làm nền cho uncertainty, vì YOLO26 bỏ DFL và dùng head one-to-one.
-- **Uncertainty:** thay Dirichlet 2 lớp hiện tại bằng một tổ hợp một lượt suy luận:
-  1. **EDL Beta theo từng lớp** (evidence ủng hộ/phản đối riêng cho smoke và fire) để độ bất định lớp không còn trùng với confidence;
-  2. **Độ bất định vị trí từ phân phối DFL** mà YOLO11 đã có sẵn (độ "nhọn"/entropy của phân phối từng cạnh hộp);
-  3. **Tầng quyết định cảnh báo** hiệu chỉnh trên validation (temperature scaling + ngưỡng chọn bằng conformal risk control) thay cho việc chọn tay T1/T2.
-- **MC-Dropout** (có trong lộ trình) giữ làm phương pháp đối chứng cho độ bất định mô hình, không làm phương pháp chính vì tốn N lượt suy luận.
-- **Kết quả E0 (mục 4):** trên validation, vacuity của EDL hiện tại trùng hoàn toàn với confidence và entropy DFL gần như không thêm thông tin; bộ lọc kép không giảm báo động giả. Bước tiếp theo là E1 (EDL Beta) với tiêu chí thành công đặt trước.
+- **Uncertainty:** triển khai theo giai đoạn. E0 không cho thấy vacuity Dirichlet hay entropy DFL giảm báo động giả ngoài confidence. E1 là một pilot với nhánh Beta riêng theo từng lớp; chỉ giữ nếu D-Fire validation xác nhận lợi ích. Tầng hiệu chỉnh/ngưỡng cảnh báo là hướng dự phòng nếu E1 không đạt.
+- **MC-Dropout** giữ làm đối chứng cho bất định mô hình dưới thay đổi miền, không làm phương pháp chính trước khi E1 được đánh giá.
+- **Kết quả E0 (mục 4):** vacuity gần như trùng với confidence và entropy DFL gần như không thêm thông tin; bộ lọc kép không giảm báo động giả.
 - **Thước đo quyết định:** độ bất định chỉ có giá trị nếu giảm báo động giả **hơn hẳn việc chỉ nâng ngưỡng confidence** ở cùng recall. Mọi phương án phải được so với mốc này.
 
 ## 1. Hiện trạng của nhóm
@@ -125,6 +122,17 @@ Hệ quả cho kế hoạch:
 - Thử trên dữ liệu tổng hợp (20 epoch, cùng seed, CPU): mAP@50 / mAP@50:95 = 0,302 / 0,185 (baseline 0,297 / 0,174). Tương quan với `1 − confidence`: `u` 0,43, `1 − p` 0,40 (bản Dirichlet: 1,000). AUROC FP/TP trong từng khoảng confidence: `1 − p` 0,613, `u` 0,568 (bản Dirichlet 0,553). Bộ dữ liệu tổng hợp quá ít ảnh âm tính để đánh giá báo động giả.
 - Đã thử ngắt và chạy tiếp qua `src/run_edl.py --variant beta`: nhánh evidence được giữ nguyên khi nạp lại `last.pt`.
 
+### Đánh giá mức độ phù hợp và phạm vi triển khai (2026-12-18)
+
+Hướng uncertainty-aware phù hợp với mục tiêu nghiên cứu của dự án, nhưng các thành phần cần được kiểm chứng tuần tự thay vì ghép cùng lúc. E0 cho thấy Dirichlet-vacuity và entropy DFL chưa giảm báo động giả ngoài confidence trên validation.
+
+- **E1 là pilot tiếp theo, chưa phải mô hình đã được xác nhận.** Code giữ nguyên nhánh phân loại BCE, sigmoid cho assigner và NMS, đồng thời thêm nhánh `cv4` Beta riêng để dự đoán evidence ủng hộ/phản đối. Cách tách này phù hợp hơn với hai nhãn độc lập smoke/fire và tránh thay uncertainty vào điểm detection chính. Kết quả hiện có chỉ là dữ liệu tổng hợp; cần đánh giá trên D-Fire validation trước khi kết luận.
+- **Tạm hoãn uncertainty từ DFL/Gaussian.** E0 cho thấy entropy DFL gần như không thêm giá trị cho bài toán lọc báo động ở cùng recall. Chỉ quay lại hướng localization uncertainty nếu có mục tiêu và chỉ số riêng về độ chính xác vị trí hộp.
+- **Chọn tiêu chí theo ứng dụng cảnh báo.** Báo cáo recall lớp fire, FPR trên ảnh âm tính ở recall mục tiêu (đặc biệt 0,9), mAP và độ trễ. Chỉ coi Beta có ích nếu giảm FPR so với confidence-only một cách ổn định, không làm giảm đáng kể khả năng phát hiện.
+- **Tách dữ liệu theo nguồn/cảnh trước khi hiệu chỉnh.** Chọn ngưỡng và conformal risk control cần tập calibration riêng, tách khỏi train và test; gom ảnh gần trùng hoặc cùng nguồn vào cùng một nhóm để hạn chế rò rỉ. Chỉ dùng test sạch một lần sau khi chốt mô hình. Bảo đảm conformal chỉ được nêu trong phạm vi giả định exchangeability của tập calibration và dữ liệu triển khai.
+- **Giới hạn kết luận về miền dữ liệu.** D-Fire là tập ảnh tĩnh thu thập từ nhiều nguồn, không tự đánh giá được báo động theo thời gian trong video giám sát cháy rừng. Nếu hướng tới triển khai video, cần thêm tập video theo camera/cảnh và báo cáo số báo động giả trên đơn vị thời gian.
+- **Để MC-Dropout ở vai trò đối chứng sau.** Chỉ ưu tiên nếu câu hỏi tiếp theo là bất định mô hình dưới thay đổi miền; nó không phải cách trực tiếp sửa ECE hoặc chứng minh giảm báo động giả trên phân phối hiện tại.
+
 ## 5. Kế hoạch thí nghiệm
 
 Mọi lựa chọn dựa trên validation. Tập test (sau khi lọc ảnh gần trùng) chỉ dùng một lần ở cuối cho mô hình đã chốt và baseline.
@@ -135,7 +143,7 @@ Mọi lựa chọn dựa trên validation. Tập test (sau khi lọc ảnh gần
 | E1 | YOLO11n + nhánh evidence Beta theo từng lớp: `src/edl_beta.py`, `configs/edl_beta_train.yaml`, chạy `CHAY_EDL_BETA.bat` (tự chạy phân tích E0 cho cả 3 mô hình khi train xong) | Có | ~4 giờ |
 | E2 | Sàng lọc YOLO11n 960 px, YOLO11s 640 px, YOLO26n 640 px (baseline thường) | Có | 8–13 giờ mỗi run (ước tính) |
 | E3 | Gắn phương án tốt nhất của E1 vào mô hình chọn ở E2 (nếu khác YOLO11n 640) | Có | Tùy E2 |
-| E4 | Hiệu chỉnh + chọn ngưỡng conformal trên một nửa validation, kiểm tra trên nửa còn lại; MC-Dropout đối chứng | Không | Vài giờ |
+| E4 | Nếu E1 không đạt: thử hiệu chỉnh/ngưỡng cảnh báo bằng các fold validation tách theo nguồn/cảnh; giữ một fold calibration riêng và không tuyên bố bảo đảm conformal nếu chưa đáp ứng giả định exchangeability. MC-Dropout là thí nghiệm riêng cho thay đổi miền | Không | Vài giờ |
 | E5 | Lọc test gần trùng theo `reports/eda/eda.md`; đánh giá một lần baseline và phương án chốt trên cùng GPU; đo FPS toàn pipeline | Không | ~1 giờ |
 
 Thước đo báo cáo: mAP@50, mAP@50:95, recall fire, ECE, AUROC/AUPR TP–FP so với `1 − confidence`, tỷ lệ báo động giả mức ảnh ở recall cố định, FPS. Nếu có thời gian, thêm seed hoặc khoảng tin cậy bootstrap cho các chênh lệch nhỏ.
