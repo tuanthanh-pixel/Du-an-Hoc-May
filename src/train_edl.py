@@ -24,10 +24,17 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 os.environ.setdefault("YOLO_CONFIG_DIR", str(ROOT / "runs" / ".ultralytics"))
 
+from src.edl_beta import BetaEDLYOLO  # noqa: E402
 from src.edl_model import EDLYOLO  # noqa: E402
 
 
-CONFIG = ROOT / "configs" / "edl_train.yaml"
+CONFIGS = {"dirichlet": ROOT / "configs" / "edl_train.yaml", "beta": ROOT / "configs" / "edl_beta_train.yaml"}
+MODEL_CLASSES = {"dirichlet": EDLYOLO, "beta": BetaEDLYOLO}
+DESCRIPTIONS = {
+    "dirichlet": ("YOLO11n with evidential class branch", "Evidential Deep Learning (Dirichlet)", "vacuity = K / sum(alpha)"),
+    "beta": ("YOLO11n with a separate per-class Beta evidence branch", "Evidential Deep Learning (per-class Beta)",
+             "u = 2 / (alpha + beta) of the predicted class"),
+}
 
 
 def git_revision() -> str | None:
@@ -41,6 +48,7 @@ def git_revision() -> str | None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--variant", choices=sorted(CONFIGS), default="dirichlet")
     parser.add_argument("--epochs", type=int)
     parser.add_argument("--imgsz", type=int)
     parser.add_argument("--batch", type=int)
@@ -49,7 +57,7 @@ def main() -> None:
     parser.add_argument("--annealing-epochs", type=int)
     args = parser.parse_args()
 
-    config = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
+    config = yaml.safe_load(CONFIGS[args.variant].read_text(encoding="utf-8"))
     edl_config = config.pop("edl")
     model_name = config.pop("model")
     for key in ("epochs", "imgsz", "batch", "device"):
@@ -66,16 +74,17 @@ def main() -> None:
 
     from ultralytics import __version__ as ultralytics_version
 
-    model = EDLYOLO(model_name, edl_config=edl_config)
+    model = MODEL_CLASSES[args.variant](model_name, edl_config=edl_config)
     started_utc = datetime.now(timezone.utc).isoformat()
     model.train(**config)
 
     save_dir = Path(model.trainer.save_dir).resolve()
     metadata = {
         "started_utc": started_utc,
-        "architecture": "YOLO11n with evidential class branch",
-        "uncertainty_method": "Evidential Deep Learning (Dirichlet)",
-        "uncertainty_score": "vacuity = K / sum(alpha)",
+        "variant": args.variant,
+        "architecture": DESCRIPTIONS[args.variant][0],
+        "uncertainty_method": DESCRIPTIONS[args.variant][1],
+        "uncertainty_score": DESCRIPTIONS[args.variant][2],
         "ultralytics_version": ultralytics_version,
         "torch_version": torch.__version__,
         "python_version": platform.python_version(),

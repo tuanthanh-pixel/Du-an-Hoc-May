@@ -114,6 +114,7 @@ def main() -> None:
     try:
         from ultralytics import __version__ as ultralytics_version
         sys.path.insert(0, str(ROOT))
+        from src.edl_beta import BetaEDLYOLO, is_beta_checkpoint
         from src.edl_model import EDLYOLO
     except ImportError as exc:
         raise SystemExit(
@@ -126,7 +127,7 @@ def main() -> None:
     resolved_yaml.write_text(yaml.safe_dump(data, allow_unicode=True, sort_keys=False), encoding="utf-8")
 
     started_utc = datetime.now(timezone.utc).isoformat()
-    model = EDLYOLO(str(weights))
+    model = (BetaEDLYOLO if is_beta_checkpoint(weights) else EDLYOLO)(str(weights))
     result = model.val(
         data=str(resolved_yaml),
         split="test",

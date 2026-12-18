@@ -4,6 +4,7 @@
     python src/run_edl.py            # train thật, hoặc chạy tiếp nếu đang dở
     python src/run_edl.py --status   # chỉ cập nhật báo cáo
     python src/run_edl.py --test     # đánh giá test một lần, chỉ khi train xong và validation ổn
+    Thêm --variant beta để chạy biến thể E1 (nhánh evidence Beta, src/edl_beta.py); trạng thái và báo cáo tách riêng.
 
 Cấu hình, mô hình và metadata vẫn do src/train_edl.py và configs/edl_train.yaml quyết định.
 Trừ --test, chỉ dùng train/validation.
@@ -25,13 +26,20 @@ ROOT = Path(__file__).resolve().parents[1]
 os.chdir(ROOT)  # data.yaml dùng đường dẫn tương đối
 sys.path.insert(0, str(ROOT))
 os.environ.setdefault("YOLO_CONFIG_DIR", str(ROOT / "runs" / ".ultralytics"))
-REPORT = ROOT / "BAO_CAO_TIEN_DO_EDL.md"
-STATE = ROOT / "runs" / "training_state_edl_v3.json"
-TEST_NAME = "yolo11n_edl_test"
+_pre = argparse.ArgumentParser(add_help=False)
+_pre.add_argument("--variant", choices=("dirichlet", "beta"), default="dirichlet")
+VARIANT = _pre.parse_known_args()[0].variant
+BETA = VARIANT == "beta"
+REPORT = ROOT / ("BAO_CAO_TIEN_DO_EDL_BETA.md" if BETA else "BAO_CAO_TIEN_DO_EDL.md")
+STATE = ROOT / "runs" / ("training_state_edl_beta.json" if BETA else "training_state_edl_v3.json")
+TEST_NAME = "yolo11n_edl_beta_test" if BETA else "yolo11n_edl_test"
+LAUNCHER = "CHAY_EDL_BETA.bat" if BETA else "CHAY_EDL.bat"
 GUARD_EPOCH, GUARD_MAP50 = 3, 0.01  # baseline đạt mAP@50 = 0.34 ngay ở epoch 1
 M50, M95 = "metrics/mAP50(B)", "metrics/mAP50-95(B)"
 COLS = [("metrics/precision(B)", "Precision"), ("metrics/recall(B)", "Recall"), (M50, "mAP@50"), (M95, "mAP@50:95"),
         ("metrics/edl_posterior_class_ece_iou50", "ECE"), ("metrics/edl_vacuity_error_auroc_iou50", "AUROC vacuity")]
+if BETA:
+    COLS += [("metrics/edl_one_minus_p_error_auroc_iou50", "AUROC 1-p")]
 
 
 def now() -> str:
@@ -84,7 +92,7 @@ def write_report() -> None:
     if status == "đang chạy" and not alive(s.get("pid")):
         status = "bị ngắt giữa chừng"
     rows = read_rows(s.get("run"))
-    out = ["# Báo cáo tiến độ YOLO11n + EDL", "", f"- Cập nhật: {now()}", f"- Trạng thái: **{status}**",
+    out = [f"# Báo cáo tiến độ YOLO11n + EDL{' Beta (E1)' if BETA else ''}", "", f"- Cập nhật: {now()}", f"- Trạng thái: **{status}**",
            f"- Epoch đã xong: **{len(rows)}/{s.get('epochs', '?')}** (dừng sớm nếu 10 epoch liền không cải thiện)"]
     if s.get("run"):
         out += [f"- Batch: {s.get('batch')}, ảnh {s.get('imgsz')} px", f"- Thư mục run: `{s['run']}`"]
@@ -98,7 +106,7 @@ def write_report() -> None:
         out += [f"| {r['epoch']} | " + " | ".join(f"{float(r.get(k) or 'nan'):.4f}" for k, _ in COLS) + " |" for r in rows[-10:]]
     tips = {"hoàn thành": "Training đã xong. Xem validation ở trên; nếu ổn thì mở `CHAY_TEST_EDL.bat` để đánh giá test.",
             "đang chạy": "Đang chạy, không mở thêm lần nữa. Ctrl+C để dừng; chỉ mất epoch đang dở."}
-    out += ["", "## Làm gì tiếp", "", tips.get(status, "Mở `CHAY_EDL.bat` để chạy hoặc chạy tiếp."), "",
+    out += ["", "## Làm gì tiếp", "", tips.get(status, f"Mở `{LAUNCHER}` để chạy hoặc chạy tiếp."), "",
             "Số liệu trên là validation, không phải test.", ""]
     REPORT.write_text("\n".join(out), encoding="utf-8")
 
@@ -177,11 +185,19 @@ def cuda() -> bool:
     return torch.cuda.is_available()
 
 
+def base_class():
+    if BETA:
+        from src.edl_beta import BetaEDLYOLO
+        return BetaEDLYOLO
+    from src.edl_model import EDLYOLO
+    return EDLYOLO
+
+
 def mini(edl) -> None:
     """Chạy trọn train + validation + đánh giá cuối trên dữ liệu thật, ở thư mục riêng."""
-    model = edl.EDLYOLO("yolo11n.pt")
+    model = base_class()("yolo11n.pt")
     metrics = model.train(data=str(ROOT / "data.yaml"), epochs=1, fraction=0.01, imgsz=640, batch=8, workers=2, seed=3407,
-                          project=str(ROOT / "runs" / "smoke"), name="edl_mini", exist_ok=True, plots=True)
+                          project=str(ROOT / "runs" / "smoke"), name="edl_beta_mini" if BETA else "edl_mini", exist_ok=True, plots=True)
     summary = getattr(metrics, "edl_summary", None)
     if not isinstance(model.trainer.validator, edl.EDLDetectionValidator) or not summary:
         raise SystemExit("SMOKE TEST THẤT BẠI: validation không dùng EDLDetectionValidator.")
@@ -195,6 +211,7 @@ def main() -> None:
     ap.add_argument("--status", action="store_true")
     ap.add_argument("--mini", action="store_true")
     ap.add_argument("--test", action="store_true")
+    ap.add_argument("--variant", choices=("dirichlet", "beta"), default="dirichlet")
     args, passthrough = ap.parse_known_args()  # tham số còn lại chuyển cho train_edl.py
     if args.status:
         write_report()
@@ -208,7 +225,7 @@ def main() -> None:
         raise SystemExit(f"Training đang chạy rồi (PID {state['pid']}).")
     if state.get("status") == "hoàn thành" and not args.mini:
         write_report()
-        raise SystemExit("Lần train EDL này đã hoàn thành. Xem BAO_CAO_TIEN_DO_EDL.md.")
+        raise SystemExit(f"Lần train EDL này đã hoàn thành. Xem {REPORT.name}.")
 
     import src.edl_model as edl
     if args.mini:
@@ -219,7 +236,7 @@ def main() -> None:
     last = resumable(state.get("run"))
     print(f"Chạy tiếp từ {last}" if last else "Bắt đầu lần train mới", flush=True)
 
-    class ResumableEDLYOLO(edl.EDLYOLO):
+    class ResumableEDLYOLO(base_class()):
         def __init__(self, model, edl_config=None, **kwargs):
             super().__init__(str(last) if last else model, edl_config=edl_config, **kwargs)
             self.add_callback("on_train_start", on_start)
@@ -229,8 +246,8 @@ def main() -> None:
         def train(self, **config):
             return super().train(resume=True) if last else super().train(**config)
 
-    train_edl.EDLYOLO = ResumableEDLYOLO
-    sys.argv = ["train_edl.py", *passthrough]
+    train_edl.MODEL_CLASSES[VARIANT] = ResumableEDLYOLO
+    sys.argv = ["train_edl.py", "--variant", VARIANT, *passthrough]
     if os.name == "nt":  # giữ máy không tự ngủ; hết hiệu lực khi tiến trình thoát
         ctypes.windll.kernel32.SetThreadExecutionState(0x80000000 | 0x00000001)
     try:

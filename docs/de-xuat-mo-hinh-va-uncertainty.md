@@ -118,6 +118,13 @@ Hệ quả cho kế hoạch:
 - E1 (EDL Beta theo từng lớp) là phép thử cuối cho độ bất định một lượt, vì đây là phương án duy nhất trong danh sách có bậc tự do bất định tách khỏi xác suất. Tiêu chí thành công phải đặt trước khi train: trên validation, AUROC trong từng khoảng confidence ≥ 0,6 **và** FPR ở recall 0,9 thấp hơn bộ lọc chỉ confidence.
 - Nếu E1 không đạt, đóng góp chính của đề tài nên chuyển sang tầng quyết định có hiệu chỉnh (chọn điểm vận hành có đảm bảo recall bằng conformal risk control) và báo cáo kết quả âm tính về độ bất định một lượt; MC-Dropout dùng để kiểm tra độ bất định mô hình.
 
+### Thiết kế E1 và kiểm tra trước khi train (2026-12-18)
+
+- Nhánh phân loại YOLO giữ nguyên như baseline; thêm nhánh `cv4` song song, xuất evidence ủng hộ/phản đối cho từng lớp (phân phối Beta). Điểm NMS vẫn là sigmoid; mỗi detection có thêm `u = 2/(α+β)` và `p = α/(α+β)` của lớp dự đoán.
+- Loss evidence: BCE kỳ vọng dưới Beta + KL loại evidence sai (anneal 10 epoch), lấy trung bình riêng trên anchor dương (trọng số chất lượng) và anchor nền, để anchor nền không đẩy logit về cực âm như lần EDL đầu.
+- Thử trên dữ liệu tổng hợp (20 epoch, cùng seed, CPU): mAP@50 / mAP@50:95 = 0,302 / 0,185 (baseline 0,297 / 0,174). Tương quan với `1 − confidence`: `u` 0,43, `1 − p` 0,40 (bản Dirichlet: 1,000). AUROC FP/TP trong từng khoảng confidence: `1 − p` 0,613, `u` 0,568 (bản Dirichlet 0,553). Bộ dữ liệu tổng hợp quá ít ảnh âm tính để đánh giá báo động giả.
+- Đã thử ngắt và chạy tiếp qua `src/run_edl.py --variant beta`: nhánh evidence được giữ nguyên khi nạp lại `last.pt`.
+
 ## 5. Kế hoạch thí nghiệm
 
 Mọi lựa chọn dựa trên validation. Tập test (sau khi lọc ảnh gần trùng) chỉ dùng một lần ở cuối cho mô hình đã chốt và baseline.
@@ -125,7 +132,7 @@ Mọi lựa chọn dựa trên validation. Tập test (sau khi lọc ảnh gần
 | Bước | Việc | Train lại? | Thời gian ước tính |
 |---|---|---|---|
 | E0 | ✅ Đã làm 2026-12-18, xem mục 4 | Không | — |
-| E1 | YOLO11n + EDL Beta theo từng lớp (giữ BCE/assigner sigmoid) | Có | ~4 giờ |
+| E1 | YOLO11n + nhánh evidence Beta theo từng lớp: `src/edl_beta.py`, `configs/edl_beta_train.yaml`, chạy `CHAY_EDL_BETA.bat` (tự chạy phân tích E0 cho cả 3 mô hình khi train xong) | Có | ~4 giờ |
 | E2 | Sàng lọc YOLO11n 960 px, YOLO11s 640 px, YOLO26n 640 px (baseline thường) | Có | 8–13 giờ mỗi run (ước tính) |
 | E3 | Gắn phương án tốt nhất của E1 vào mô hình chọn ở E2 (nếu khác YOLO11n 640) | Có | Tùy E2 |
 | E4 | Hiệu chỉnh + chọn ngưỡng conformal trên một nửa validation, kiểm tra trên nửa còn lại; MC-Dropout đối chứng | Không | Vài giờ |

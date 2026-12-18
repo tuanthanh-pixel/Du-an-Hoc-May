@@ -12,7 +12,8 @@ Với mỗi checkpoint, chạy validation một lần, ghép detection với gro
      (đổi vai rồi lấy trung bình). So bộ lọc chỉ confidence với bộ lọc kép confidence + bất định.
 
 Điểm bất định:
-  - vacuity  : K / sum(alpha), chỉ có ở mô hình EDL
+  - vacuity  : K / sum(alpha), chỉ có ở mô hình EDL Dirichlet
+  - beta_u, beta_1-p: độ bất định 2/(alpha+beta) và 1 - p của lớp dự đoán, chỉ có ở mô hình EDL Beta (E1)
   - dfl_entropy: entropy chuẩn hóa của phân phối DFL 4 cạnh hộp, có ở mọi YOLO11 (độ bất định vị trí)
 Không đọc tập test.
 """
@@ -76,7 +77,7 @@ def load_model(weights: Path, device: torch.device):
     head = model.model[-1]
     if getattr(head, "reg_max", 1) <= 1:
         raise SystemExit(f"{weights}: mô hình không có DFL, không đo được dfl_entropy.")
-    return model, type(head).__name__ == "EDLDetect"
+    return model, {"EDLDetect": "dirichlet", "BetaEDLDetect": "beta"}.get(type(head).__name__)
 
 
 def iou_matrix(a: np.ndarray, b: np.ndarray) -> np.ndarray:
@@ -105,7 +106,7 @@ def match(det_xyxy, det_cls, det_conf, gt_xyxy, gt_cls) -> np.ndarray:
 def collect(weights: Path, items, imgsz: int, device: torch.device, batch: int) -> dict[str, np.ndarray]:
     model, is_edl = load_model(weights, device)
     nc = len(model.names)
-    out = {k: [] for k in ("img", "conf", "cls", "tp", "vacuity", "dfl_entropy")}
+    out = {k: [] for k in ("img", "conf", "cls", "tp", "vacuity", "beta_u", "beta_1-p", "dfl_entropy")}
     for start in range(0, len(items), batch):
         chunk = items[start:start + batch]
         tensors, metas = [], []
@@ -135,7 +136,12 @@ def collect(weights: Path, items, imgsz: int, device: torch.device, batch: int) 
             out["conf"].append(d[:, 4])
             out["cls"].append(d[:, 5].astype(int))
             out["tp"].append(tp)
-            out["vacuity"].append(d[:, 6] if is_edl else np.full(len(d), np.nan))  # cột sau x1,y1,x2,y2,conf,cls
+            cls_idx = d[:, 5].astype(int)
+            nan = np.full(len(d), np.nan)
+            out["vacuity"].append(d[:, 6] if is_edl == "dirichlet" else nan)  # cột sau x1,y1,x2,y2,conf,cls
+            rows = np.arange(len(d))
+            out["beta_u"].append(d[rows, 6 + cls_idx] if is_edl == "beta" else nan)
+            out["beta_1-p"].append(1 - d[rows, 6 + nc + cls_idx] if is_edl == "beta" else nan)
             out["dfl_entropy"].append(entropy[k, idx].cpu().numpy())
         print(f"\r{weights.parent.parent.name}: {min(start + batch, len(items))}/{len(items)} ảnh", end="", flush=True)
     print()
@@ -227,8 +233,11 @@ def alarm_eval(r, pos, target, use_unc, seed=3407):
 def analyze(name: str, r: dict, pos: np.ndarray) -> dict:
     fp = ~r["tp"]
     scores = {"1-confidence": 1 - r["conf"], "dfl_entropy": r["dfl_entropy"]}
-    if r["is_edl"]:
+    if r["is_edl"] == "dirichlet":
         scores["vacuity"] = r["vacuity"]
+    if r["is_edl"] == "beta":
+        scores["beta_u"] = r["beta_u"]
+        scores["beta_1-p"] = r["beta_1-p"]
     rep = {"detections": int(len(fp)), "tp": int(r["tp"].sum()), "fp": int(fp.sum()), "scores": {}}
     hi = r["conf"] >= 0.25
     for k, s in scores.items():
@@ -239,7 +248,7 @@ def analyze(name: str, r: dict, pos: np.ndarray) -> dict:
             "auroc_fp_within_conf_bins": None if k == "1-confidence" else binned_auroc(s, fp, r["conf"]),
         }
     rep["alarm"] = {}
-    for unc_name in [None, "dfl_entropy"] + (["vacuity"] if r["is_edl"] else []):
+    for unc_name in [None] + [k for k in scores if k != "1-confidence"]:
         rr = dict(r, unc=scores[unc_name] if unc_name else None)
         label = "confidence" if unc_name is None else f"confidence+{unc_name}"
         rep["alarm"][label] = {f"recall>={t}": alarm_eval(rr, pos, t, unc_name is not None) for t in TARGETS}
@@ -254,6 +263,8 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--baseline", default="runs/baseline/yolo11n/weights/best.pt")
     ap.add_argument("--edl", default="runs/proposed/yolo11n_edl-3/weights/best.pt")
+    ap.add_argument("--edl-beta", default="auto",
+                    help="best.pt của biến thể EDL Beta (E1); 'auto' lấy run đã hoàn thành trong runs/training_state_edl_beta.json")
     ap.add_argument("--data", default="data.yaml")
     ap.add_argument("--imgsz", type=int, default=640)
     ap.add_argument("--batch", type=int, default=16)
@@ -267,7 +278,16 @@ def main() -> None:
     print(f"Validation: {len(items)} ảnh, {pos.sum()} ảnh có khói/lửa, {(~pos).sum()} ảnh âm tính")
     report = {"split": "val", "images": len(items), "positive_images": int(pos.sum()),
               "negative_images": int((~pos).sum()), "imgsz": args.imgsz, "models": {}}
-    for name, w in (("baseline", args.baseline), ("edl", args.edl)):
+    if args.edl_beta == "auto":
+        state = Path("runs/training_state_edl_beta.json")
+        args.edl_beta = ""
+        if state.is_file():
+            s = json.loads(state.read_text(encoding="utf-8"))
+            if s.get("status") == "hoàn thành" and s.get("run"):
+                args.edl_beta = str(Path(s["run"]) / "weights" / "best.pt")
+    for name, w in (("baseline", args.baseline), ("edl", args.edl), ("edl_beta", args.edl_beta)):
+        if not w:
+            continue
         path = Path(w)
         if not path.is_file():
             print(f"Bỏ qua {name}: không thấy {path}")
