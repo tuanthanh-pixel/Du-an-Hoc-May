@@ -114,7 +114,6 @@ class EDLDetectionLoss(v8DetectionLoss):
 
         pred_distri = preds["boxes"].permute(0, 2, 1).contiguous()
         raw_logits = preds["scores"].permute(0, 2, 1).contiguous()
-        _, class_mean, _ = evidence_to_dirichlet(raw_logits)
         anchor_points, stride_tensor = self._make_anchors(preds["feats"])
 
         dtype = raw_logits.dtype
@@ -125,8 +124,10 @@ class EDLDetectionLoss(v8DetectionLoss):
         mask_gt = gt_bboxes.sum(2, keepdim=True).gt_(0.0)
 
         pred_bboxes = self.bbox_decode(anchor_points, pred_distri)
+        # Assign with sigmoid scores as baseline YOLO does. The Dirichlet mean stays near 1/K while evidence is
+        # small, which leaves the task-aligned assigner with almost no classification signal.
         _, target_bboxes, target_scores, fg_mask, _ = self.assigner(
-            class_mean.detach(),
+            raw_logits.detach().sigmoid(),
             (pred_bboxes.detach() * stride_tensor).type(gt_bboxes.dtype),
             anchor_points * stride_tensor,
             gt_labels,

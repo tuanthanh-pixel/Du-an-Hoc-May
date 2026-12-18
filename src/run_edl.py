@@ -26,7 +26,7 @@ os.chdir(ROOT)  # data.yaml dùng đường dẫn tương đối
 sys.path.insert(0, str(ROOT))
 os.environ.setdefault("YOLO_CONFIG_DIR", str(ROOT / "runs" / ".ultralytics"))
 REPORT = ROOT / "BAO_CAO_TIEN_DO_EDL.md"
-STATE = ROOT / "runs" / "training_state_edl_v2.json"
+STATE = ROOT / "runs" / "training_state_edl_v3.json"
 TEST_NAME = "yolo11n_edl_test"
 GUARD_EPOCH, GUARD_MAP50 = 3, 0.01  # baseline đạt mAP@50 = 0.34 ngay ở epoch 1
 M50, M95 = "metrics/mAP50(B)", "metrics/mAP50-95(B)"
