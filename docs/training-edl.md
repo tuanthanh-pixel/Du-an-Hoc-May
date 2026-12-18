@@ -6,7 +6,7 @@ Cập nhật: 2026-12-18. Tài liệu này ghi lại ba lần huấn luyện nh�
 
 - Run chốt là `runs/proposed/yolo11n_edl-3`, checkpoint `best.pt` ở epoch 81, mã nguồn tại commit `8d4970c` (nhánh `sua-loss-edl`).
 - Trên validation và test, YOLO11n + EDL **ngang baseline** về phát hiện: chênh lệch mAP dưới 0,004, nhỏ hơn mức có thể kết luận từ một seed.
-- Vacuity phân biệt detection đúng/sai tốt (AUROC 0,951 trên test), nhưng có bằng chứng ban đầu rằng vacuity gần như bằng `1 − confidence`. Cần kiểm tra trên checkpoint thật trước khi coi đây là đóng góp riêng của EDL (xem [Bước tiếp theo](#bước-tiếp-theo)).
+- AUROC vacuity 0,951 trên test **không phải đóng góp riêng của EDL**: kiểm tra trên validation (2026-12-18) cho thấy vacuity tương quan 1,000 với `1 − confidence` và không giảm báo động giả so với chỉ dùng confidence. Chi tiết trong [de-xuat-mo-hinh-va-uncertainty.md](de-xuat-mo-hinh-va-uncertainty.md), mục 4.
 - Xác suất lớp hậu nghiệm chưa được hiệu chuẩn: ECE 0,454.
 
 ## Cấu hình
@@ -93,7 +93,7 @@ python src/evaluate_test.py --weights runs/proposed/yolo11n_edl-3/weights/best.p
 
 Thứ tự ưu tiên; mọi lựa chọn dựa trên validation. Tập test đã dùng một lần cho cả hai mô hình, nên không dùng lại để chọn biến thể.
 
-1. **Kiểm tra vacuity có thêm thông tin ngoài confidence không (ưu tiên cao nhất).** Với `K = 2`, belief của hai lớp cộng vacuity luôn bằng 1, nên `vacuity = 1 − confidence − b_khác`. BCE và KL đều đẩy evidence của lớp còn lại về 0, khiến vacuity gần như là hàm của confidence. Trên mô hình EDL train bằng dữ liệu tổng hợp, tương quan giữa vacuity và `1 − confidence` là 0,9997 và `b_khác` trung bình 0,001. Cần đo trên validation với checkpoint thật: AUROC của vacuity, của `1 − confidence` (EDL) và của `1 − confidence` (baseline). Nếu ba giá trị gần bằng nhau thì AUROC 0,95 không phải đóng góp riêng của EDL, và bộ lọc kép "Confidence > T1 và Uncertainty < T2" ở Bước 6 tương đương một ngưỡng confidence.
+1. ✅ *Đã làm 2026-12-18: vacuity trùng confidence, không giảm báo động giả; xem [de-xuat-mo-hinh-va-uncertainty.md](de-xuat-mo-hinh-va-uncertainty.md), mục 4.* **Kiểm tra vacuity có thêm thông tin ngoài confidence không.** Với `K = 2`, belief của hai lớp cộng vacuity luôn bằng 1, nên `vacuity = 1 − confidence − b_khác`. BCE và KL đều đẩy evidence của lớp còn lại về 0, khiến vacuity gần như là hàm của confidence. Trên mô hình EDL train bằng dữ liệu tổng hợp, tương quan giữa vacuity và `1 − confidence` là 0,9997 và `b_khác` trung bình 0,001. Cần đo trên validation với checkpoint thật: AUROC của vacuity, của `1 − confidence` (EDL) và của `1 − confidence` (baseline). Nếu ba giá trị gần bằng nhau thì AUROC 0,95 không phải đóng góp riêng của EDL, và bộ lọc kép "Confidence > T1 và Uncertainty < T2" ở Bước 6 tương đương một ngưỡng confidence.
 2. **Nếu vacuity dư thừa:** cần thiết kế để độ bất định mang thông tin độc lập, ví dụ tách điểm phát hiện (sigmoid/BCE) khỏi nhánh evidence phân loại có logit riêng, hoặc so sánh với MC-Dropout trong lộ trình. Đây là thay đổi phương pháp, cần nhóm thống nhất trước khi train.
 3. **Hiệu chuẩn xác suất lớp (ECE 0,454).** Evidence trên detection hầu như nhỏ (vacuity trung bình 0,95), nên xác suất hậu nghiệm gần 0,5. Có thể thử hiệu chỉnh hậu kỳ (temperature/scale evidence) chỉ trên validation, không cần train lại; hoặc nêu rõ là hạn chế.
 4. **Tập test sạch.** Loại các ảnh test gần trùng train/validation như `reports/eda/eda.md` đã đề ra, đánh giá lại cả baseline và EDL trên cùng GPU. Quy trình lọc phải chốt trước khi xem kết quả.

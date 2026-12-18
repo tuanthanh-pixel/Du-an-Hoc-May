@@ -10,6 +10,7 @@ Cập nhật: 2026-12-18. Tài liệu này so sánh các lựa chọn dựa trê
   2. **Độ bất định vị trí từ phân phối DFL** mà YOLO11 đã có sẵn (độ "nhọn"/entropy của phân phối từng cạnh hộp);
   3. **Tầng quyết định cảnh báo** hiệu chỉnh trên validation (temperature scaling + ngưỡng chọn bằng conformal risk control) thay cho việc chọn tay T1/T2.
 - **MC-Dropout** (có trong lộ trình) giữ làm phương pháp đối chứng cho độ bất định mô hình, không làm phương pháp chính vì tốn N lượt suy luận.
+- **Kết quả E0 (mục 4):** trên validation, vacuity của EDL hiện tại trùng hoàn toàn với confidence và entropy DFL gần như không thêm thông tin; bộ lọc kép không giảm báo động giả. Bước tiếp theo là E1 (EDL Beta) với tiêu chí thành công đặt trước.
 - **Thước đo quyết định:** độ bất định chỉ có giá trị nếu giảm báo động giả **hơn hẳn việc chỉ nâng ngưỡng confidence** ở cùng recall. Mọi phương án phải được so với mốc này.
 
 ## 1. Hiện trạng của nhóm
@@ -79,13 +80,51 @@ Quy tắc chọn: lấy mô hình nhỏ nhất có val mAP@50:95 cách mô hình
 
 Phương án này giữ một lượt suy luận, khớp mục tiêu thời gian thực, và trả lời trực tiếp câu hỏi của đề tài: độ bất định có giảm báo động giả hơn việc chỉ dùng confidence không.
 
-## 4. Kế hoạch thí nghiệm
+## 4. Kết quả bước E0 (2026-12-18)
+
+Chạy `src/analyze_uncertainty.py` trên toàn bộ validation (3.274 ảnh: 1.942 có khói/lửa, 1.332 âm tính), 640 px, với `best.pt` của baseline và của EDL lần 3. Detection lấy ở ngưỡng confidence 0,001 như validator; TP là detection ghép được ground truth cùng lớp với IoU ≥ 0,5. Kết quả đầy đủ: `reports/edl/uncertainty_analysis_val.json`.
+
+**Phân biệt detection sai (FP) với đúng (TP), AUROC:**
+
+| Mô hình | Điểm | Tương quan với 1 − confidence | Tất cả detection | Detection có conf ≥ 0,25 | Trong từng khoảng confidence |
+|---|---|---:|---:|---:|---:|
+| Baseline | 1 − confidence | — | 0,961 | 0,812 | — |
+| Baseline | Entropy DFL | 0,254 | 0,757 | 0,553 | 0,525 |
+| EDL | 1 − confidence | — | 0,951 | 0,763 | — |
+| EDL | Entropy DFL | 0,263 | 0,734 | 0,550 | 0,537 |
+| EDL | Vacuity | **1,000** | 0,951 | 0,763 | 0,553 |
+
+**Báo động giả trên 1.332 ảnh âm tính ở recall mục tiêu** (ngưỡng chọn trên một nửa validation, đo trên nửa còn lại, trung bình 2 lượt):
+
+| Mô hình | Bộ lọc | Recall ≥ 0,8: FPR (recall đạt) | Recall ≥ 0,9: FPR (recall đạt) |
+|---|---|---:|---:|
+| Baseline | Confidence | 0,036 (0,820) | 0,145 (0,902) |
+| Baseline | Confidence + entropy DFL | 0,036 (0,812) | 0,145 (0,902) |
+| EDL | Confidence | 0,037 (0,809) | 0,140 (0,902) |
+| EDL | Confidence + entropy DFL | 0,037 (0,808) | 0,140 (0,902) |
+| EDL | Confidence + vacuity | 0,037 (0,809) | 0,140 (0,902) |
+
+Kết luận:
+
+- **Vacuity của EDL hiện tại trùng với confidence** (tương quan 1,000; AUROC giống hệt). AUROC vacuity 0,95 trong [training-edl.md](training-edl.md) chỉ là khả năng phân biệt của chính confidence, không phải đóng góp của EDL.
+- **Entropy DFL gần như không thêm thông tin:** trong cùng khoảng confidence, AUROC chỉ 0,52–0,54. Con số này còn chưa trừ phần biến thiên confidence bên trong mỗi khoảng, nên thông tin thật sự thêm vào có thể còn thấp hơn.
+- **Bộ lọc kép không giảm báo động giả:** ở cả hai mức recall, ngưỡng bất định tốt nhất là ngưỡng lỏng (không loại gì), nên FPR bằng đúng bộ lọc chỉ confidence.
+- **Baseline và EDL ngang nhau** về báo động giả (0,145 so với 0,140 ở recall 0,9).
+- **Điểm vận hành quan trọng hơn loại mô hình:** nâng recall từ 0,8 lên 0,9 làm báo động giả tăng khoảng 4 lần (0,036 lên khoảng 0,14, tức khoảng 190/1.332 ảnh âm tính).
+
+Hệ quả cho kế hoạch:
+
+- Giả thuyết "Confidence > T1 và Uncertainty < T2 giảm báo động giả" bị bác bỏ cho EDL Dirichlet và cho entropy DFL trên D-Fire.
+- E1 (EDL Beta theo từng lớp) là phép thử cuối cho độ bất định một lượt, vì đây là phương án duy nhất trong danh sách có bậc tự do bất định tách khỏi xác suất. Tiêu chí thành công phải đặt trước khi train: trên validation, AUROC trong từng khoảng confidence ≥ 0,6 **và** FPR ở recall 0,9 thấp hơn bộ lọc chỉ confidence.
+- Nếu E1 không đạt, đóng góp chính của đề tài nên chuyển sang tầng quyết định có hiệu chỉnh (chọn điểm vận hành có đảm bảo recall bằng conformal risk control) và báo cáo kết quả âm tính về độ bất định một lượt; MC-Dropout dùng để kiểm tra độ bất định mô hình.
+
+## 5. Kế hoạch thí nghiệm
 
 Mọi lựa chọn dựa trên validation. Tập test (sau khi lọc ảnh gần trùng) chỉ dùng một lần ở cuối cho mô hình đã chốt và baseline.
 
 | Bước | Việc | Train lại? | Thời gian ước tính |
 |---|---|---|---|
-| E0 | Trên validation, với checkpoint hiện có: AUROC/AUPR phân biệt TP/FP của `1 − confidence` (baseline, EDL), vacuity, entropy DFL; báo động giả mức ảnh ở recall 90% | Không | Dưới 30 phút |
+| E0 | ✅ Đã làm 2026-12-18, xem mục 4 | Không | — |
 | E1 | YOLO11n + EDL Beta theo từng lớp (giữ BCE/assigner sigmoid) | Có | ~4 giờ |
 | E2 | Sàng lọc YOLO11n 960 px, YOLO11s 640 px, YOLO26n 640 px (baseline thường) | Có | 8–13 giờ mỗi run (ước tính) |
 | E3 | Gắn phương án tốt nhất của E1 vào mô hình chọn ở E2 (nếu khác YOLO11n 640) | Có | Tùy E2 |
