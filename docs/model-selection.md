@@ -7,7 +7,7 @@ Chọn **YOLO11n** làm kiến trúc chung cho hai nhánh thí nghiệm, khởi 
 | Nhánh | Cấu hình | Mục đích |
 |---|---|---|
 | Baseline | YOLO11n tiêu chuẩn | Mốc so sánh chất lượng phát hiện, tốc độ và độ hiệu chuẩn |
-| Đề xuất | YOLO11n với EDL ở nhánh phân loại lớp của các detection dương đã ghép với ground truth | Ước lượng bất định lớp; giữ nguyên hồi quy hộp và BCE âm để triệt dự đoán nền |
+| Đề xuất | YOLO11n với EDL ở nhánh phân loại lớp của các detection dương đã ghép với ground truth | Ước lượng bất định lớp; giữ nguyên hồi quy hộp và BCE của YOLO để triệt dự đoán nền |
 
 Danh sách lớp lấy từ `data.yaml`: `0=smoke`, `1=fire`. Đặc tả máy đọc được nằm trong `configs/model_selection.yaml`.
 
@@ -15,7 +15,9 @@ Danh sách lớp lấy từ `data.yaml`: `0=smoke`, `1=fire`. Đặc tả máy �
 
 Với mỗi detection dương, nhánh phân loại đề xuất xuất evidence không âm qua Softplus. Cộng prior Dirichlet đơn vị để tạo tham số `alpha`; xác suất lớp hậu nghiệm là `alpha / sum(alpha)` và vacuity (độ bất định) là `K / sum(alpha)`, với `K=2`. Belief mass `evidence / sum(alpha)` được dùng làm điểm lớp đưa vào NMS; khi evidence gần 0, vacuity tiến gần 1 và belief mass tiến gần 0. NMS giữ vacuity và xác suất lớp hậu nghiệm như dữ liệu phụ để báo cáo uncertainty theo từng detection.
 
-YOLO11 Detect không có nhánh objectness riêng. Vì thế loss đề xuất dùng EDL expected-MSE + KL annealing trên các anchor dương, và giữ BCE âm trên anchor chưa ghép để tiếp tục triệt dự đoán nền. Hồi quy bounding box và DFL dùng loss YOLO hiện tại.
+YOLO11 Detect không có nhánh objectness riêng. Vì thế loss đề xuất dùng EDL expected-MSE + KL annealing trên các anchor dương, cộng BCE của YOLO trên mọi anchor với nhãn mềm là điểm chất lượng của assigner (0 ở anchor nền). Assigner nhận `sigmoid(logit)` như YOLO gốc. Hồi quy bounding box và DFL dùng loss YOLO hiện tại.
+
+*Cập nhật 2026-12-18:* bản pilot ban đầu chỉ dùng BCE âm trên anchor nền và đưa xác suất Dirichlet vào assigner; cả hai làm mô hình không học hoặc học kém. Lý do và bằng chứng nằm trong [training-edl.md](training-edl.md).
 
 EDL được tích hợp trong mã dự án tại `src/edl_model.py`; script huấn luyện thử nghiệm là `src/train_edl.py`. Các giá trị đầu tiên trong `configs/edl_train.yaml` là cấu hình pilot, chưa được xác nhận tối ưu. Khi sử dụng, cần chạy kiểm tra forward, loss/backward, validation, NMS, checkpoint và dự đoán uncertainty. Không chỉnh trực tiếp `site-packages`.
 

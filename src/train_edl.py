@@ -87,7 +87,7 @@ def main() -> None:
         "test_split_evaluated": False,
         "notes": [
             "Initial research pilot; tune only on validation.",
-            "YOLO11 has no separate objectness branch; unmatched anchors use negative BCE.",
+            "YOLO11 has no separate objectness branch; quality-target BCE is applied on every anchor and the assigner uses sigmoid scores.",
             "Detection confidence for NMS is evidential belief mass; posterior class probability and vacuity are retained as extras.",
         ],
     }

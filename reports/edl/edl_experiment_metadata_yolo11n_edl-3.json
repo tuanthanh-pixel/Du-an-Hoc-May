@@ -1,0 +1,40 @@
+{
+  "started_utc": "2026-12-18T05:39:03.229975+00:00",
+  "architecture": "YOLO11n with evidential class branch",
+  "uncertainty_method": "Evidential Deep Learning (Dirichlet)",
+  "uncertainty_score": "vacuity = K / sum(alpha)",
+  "ultralytics_version": "8.4.239",
+  "torch_version": "2.6.0+cu124",
+  "python_version": "3.13.17",
+  "cuda_available": true,
+  "cuda_version": "12.4",
+  "git_revision": "8d4970c0de1d1e153e35fac39cc5ab4cf90fef7e",
+  "edl_config": {
+    "kl_weight": 1.0,
+    "annealing_epochs": 50
+  },
+  "settings": {
+    "data": "D:\\Projects\\Du-an-Hoc-May\\data.yaml",
+    "epochs": 100,
+    "imgsz": 640,
+    "batch": -1,
+    "patience": 10,
+    "seed": 3407,
+    "deterministic": true,
+    "workers": 8,
+    "project": "D:\\Projects\\Du-an-Hoc-May\\runs\\proposed",
+    "name": "yolo11n_edl",
+    "exist_ok": false,
+    "save": true,
+    "save_period": 10,
+    "plots": true,
+    "verbose": true,
+    "device": "0"
+  },
+  "test_split_evaluated": false,
+  "notes": [
+    "Initial research pilot; tune only on validation.",
+    "YOLO11 has no separate objectness branch; unmatched anchors use negative BCE.",
+    "Detection confidence for NMS is evidential belief mass; posterior class probability and vacuity are retained as extras."
+  ]
+}

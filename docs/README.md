@@ -7,7 +7,7 @@ Thư mục này lưu mô tả đề tài, ghi chú kỹ thuật và các lỗi/�
 - [Đề tài học máy](de-tai-hoc-may.md): nội dung chuyển đổi từ tài liệu Word, gồm lộ trình, dữ liệu, mô hình và cách đánh giá.
 - [Chọn mô hình — bước 4](model-selection.md): quyết định baseline YOLO11n và phạm vi mô hình đề xuất YOLO + EDL.
 - [Huấn luyện baseline — bước 5](training-baseline.md): cấu hình lần chạy đầu, kết quả validation/test và cách chạy đánh giá trên máy khác.
-- Nhánh EDL đề xuất: huấn luyện bằng `python src/train_edl.py`, cấu hình pilot tại `configs/edl_train.yaml`; mã tích hợp nằm trong `src/edl_model.py`.
+- [Huấn luyện YOLO11n + EDL — bước 5–6](training-edl.md): ba lần huấn luyện, lỗi đã sửa, kết quả validation/test so với baseline và bước tiếp theo. Mã tích hợp nằm trong `src/edl_model.py`, cấu hình tại `configs/edl_train.yaml`.
 - [Ghi chú và lỗi cần tránh khi dùng AI](ghi-chu-ai.md): các vấn đề đã phát hiện và mẫu ghi nhận lỗi mới.
 - [Rủi ro kỹ thuật và cách kiểm chứng](cac-loi-co-the-gap-phai.md): rủi ro dự kiến khi tích hợp EDL, xử lý dữ liệu, huấn luyện và triển khai.
 

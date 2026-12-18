@@ -1,8 +1,8 @@
 """Project-local YOLO11 + evidential classification extension.
 
 The detection head emits class belief mass for NMS and carries vacuity plus
-Dirichlet-mean class probabilities as NMS extras. Background anchors retain a
-negative BCE term because YOLO11 has no separate objectness output.
+Dirichlet-mean class probabilities as NMS extras. YOLO11 has no separate objectness
+output, so YOLO's quality-target BCE is kept on every anchor alongside the EDL term.
 """
 from __future__ import annotations
 

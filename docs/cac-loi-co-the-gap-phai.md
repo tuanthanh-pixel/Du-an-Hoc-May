@@ -9,7 +9,7 @@
 - **Rủi ro:** Thay đổi detection head hoặc loss để xuất thêm uncertainty có thể ảnh hưởng kích thước tensor, giải mã dự đoán, NMS, validation, metric và xuất ONNX. Chi tiết phụ thuộc phiên bản Ultralytics và cách tích hợp.
 - **Hướng xử lý:** Không sửa trực tiếp mã trong `site-packages`. Phát triển phần mở rộng trong mã dự án hoặc một nhánh riêng, ghi lại phiên bản thư viện và các thay đổi. Kiểm tra lần lượt forward, loss, validation, NMS và xuất/chạy ONNX trước khi huấn luyện đầy đủ.
 - **Lưu ý:** Softplus thường được dùng để biến evidence thành giá trị không âm trong một số cách xây dựng EDL; không thể chỉ thay Sigmoid bằng Softplus rồi mặc định có mô hình EDL hợp lệ. Cần xác định loss, cách tính uncertainty và đường xử lý dự đoán cho phù hợp. Giữ nguyên nhánh hồi quy hộp là một phương án thử nghiệm, không phải yêu cầu bắt buộc.
-- **Đặc điểm YOLO11:** Detect không có objectness riêng. Phần mở rộng trong dự án giữ BCE âm cho anchor nền, áp dụng EDL trên anchor dương, dùng belief mass làm điểm lớp cho NMS và giữ vacuity/xác suất lớp hậu nghiệm làm dữ liệu phụ. Cần kiểm chứng hành vi này trên checkpoint thật trước khi diễn giải như cải thiện giảm báo động giả.
+- **Đặc điểm YOLO11:** Detect không có objectness riêng. Phần mở rộng trong dự án giữ BCE của YOLO (nhãn chất lượng) trên mọi anchor, áp dụng EDL trên anchor dương, dùng belief mass làm điểm lớp cho NMS và giữ vacuity/xác suất lớp hậu nghiệm làm dữ liệu phụ. Cần kiểm chứng hành vi này trên checkpoint thật trước khi diễn giải như cải thiện giảm báo động giả.
 
 ## 2. Ảnh hưởng của EDL và KL Divergence đến chất lượng phát hiện
 
@@ -43,4 +43,9 @@
 
 ## Ghi nhận lỗi đã xác nhận
 
-Hiện tài liệu này chưa ghi nhận lỗi kỹ thuật nào đã được tái hiện trong quá trình huấn luyện hoặc triển khai. Khi phát sinh, bổ sung ngày, môi trường/phiên bản, bước tái hiện, kết quả thực tế, cách sửa và cách kiểm chứng.
+Khi phát sinh lỗi mới, bổ sung ngày, môi trường/phiên bản, bước tái hiện, kết quả thực tế, cách sửa và cách kiểm chứng.
+
+- **2026-12-17 — Validator mặc định trong lúc train EDL (mục 1).** Thiếu `get_validator()` nên vacuity/xác suất hậu nghiệm bị đọc như lớp 2–4. Đã sửa; chi tiết trong [training-edl.md](training-edl.md).
+- **2026-12-17 — EDL không học, mAP = 0 sau 100 epoch (mục 1–2).** BCE chỉ trên anchor nền + đạo hàm softplus gần 0 ở logit thấp. Đã sửa bằng BCE với nhãn chất lượng trên mọi anchor.
+- **2026-12-18 — EDL kém baseline do assigner (mục 2).** Assigner nhận xác suất Dirichlet ≈ 0,5 khi evidence nhỏ. Đã sửa bằng `sigmoid(logit)`; run sau ngang baseline.
+- **2026-12-18 — Rủi ro rò rỉ test vẫn mở (mục 4).** Kết quả test hiện tại dùng toàn bộ tập test, gồm 1.979 ảnh gần trùng train.

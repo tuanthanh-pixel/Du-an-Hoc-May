@@ -60,7 +60,7 @@ Giới hạn dữ liệu: kiểm tra pHash hiện có xác nhận không rò r�
 - Metadata huấn luyện ban đầu có `official_test_evaluated: false` vì tại thời điểm run train kết thúc, test chưa được chạy. Đánh giá test ở trên là lần chạy riêng sau đó.
 - Có thể tái lập bước đánh giá bằng `src/evaluate_test.py`; các chỉ số CPU nêu trên đến từ lần chạy thủ công trước khi script này được thêm vào repository.
 - Metadata ghi nguồn dữ liệu là Kaggle `sayedgamal99/smoke-fire-detection-yolo`, được chia lại theo `reports/eda/validation_split.json`. Hãy giữ nguyên split này khi so sánh các mô hình tiếp theo.
-- Run thực tế được khởi chạy bằng script tiếp tục riêng `src/run_training.py`, hiện không có trong repository, thay vì `src/train_baseline.py`. Metadata được dựng lại sau run từ `training_state.json`, `args.yaml`, `results.csv` và log console. Vì vậy, run đã có checkpoint và chỉ số nhưng quy trình chưa thể tái lập hoàn toàn chỉ từ mã nguồn hiện tại.
+- Run thực tế được khởi chạy bằng script tiếp tục riêng `src/run_training.py` (đã đưa vào repository từ commit `b250d36`) thay vì `src/train_baseline.py`. Metadata được dựng lại sau run từ `training_state.json`, `args.yaml`, `results.csv` và log console. Vì vậy, run đã có checkpoint và chỉ số nhưng quy trình chưa thể tái lập hoàn toàn chỉ từ mã nguồn hiện tại.
 - `git_revision` trong metadata là `86d04e9ca6494e95e78313c568ffb9e94c07474e`; `started_utc` là thời điểm `args.yaml` được ghi, không nhất thiết là thời điểm bắt đầu tiến trình chính xác.
 
 Kiểm tra tính nhất quán của metadata huấn luyện với epoch tốt nhất trong CSV và sự hiện diện của checkpoint bằng:
@@ -72,6 +72,8 @@ python -m unittest discover -s tests -v
 Khi so sánh mô hình EDL, giữ nguyên split, seed, kích thước ảnh và giao thức đánh giá; dùng validation để chọn mô hình. Kết quả test đã ghi ở trên là của checkpoint baseline này, không dùng lại tập test để chọn biến thể tiếp theo.
 
 ## Chạy nhánh đề xuất YOLO11n + EDL
+
+Kết quả, các lỗi đã sửa và bước tiếp theo của nhánh EDL nằm trong [training-edl.md](training-edl.md). Run chốt là `runs/proposed/yolo11n_edl-3`; các lệnh dưới đây dùng `yolo11n_edl` làm ví dụ, cần thay bằng thư mục run thực tế.
 
 Mã tích hợp nằm trong `src/edl_model.py`; cấu hình pilot nằm trong `configs/edl_train.yaml`. Chạy trên máy có GPU, dataset và trọng số pretrained Ultralytics:
 
