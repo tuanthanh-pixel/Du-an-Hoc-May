@@ -189,7 +189,7 @@ Mọi lựa chọn dựa trên validation. Tập test (sau khi lọc ảnh gần
 |---|---|---|---|
 | E0 | ✅ Đã làm 2026-12-18, xem mục 4 | Không | — |
 | E1 | ✅ Đã chạy 2026-12-19, xem mục 4b. YOLO11n + nhánh evidence Beta theo từng lớp: `src/edl_beta.py`, `configs/edl_beta_train.yaml`, chạy `CHAY_EDL_BETA.bat` (tự chạy phân tích E0 cho cả 3 mô hình khi train xong) | Có | ~4 giờ |
-| E1b | Lặp lại baseline và E1 với 2 seed khác (ví dụ 0 và 1), cùng cấu hình; so FPR ở recall 0,8/0,9 bằng `src/analyze_uncertainty.py`. Chỉ giữ kết luận nếu E1 thấp hơn baseline ở mọi cặp seed | Có | ~4 giờ mỗi run, 4 run |
+| E1b | Lặp lại baseline và E1 với seed 0 và 1, cùng cấu hình (`src/run_seeds.py`, chạy `CHAY_E1B.bat`; kết quả trong `BAO_CAO_E1B.md`). So FPR chỉ dùng confidence ở recall 0,8/0,9 bằng `src/analyze_uncertainty.py`. Chỉ giữ kết luận nếu E1 thấp hơn baseline cùng seed ở cả hai mức recall, với mọi seed (gồm seed 3407 đã có) | Có | ~4,3 giờ mỗi run, 4 run (~17 giờ) |
 | E2 | Sàng lọc YOLO11n 960 px, YOLO11s 640 px, YOLO26n 640 px (baseline thường) | Có | 8–13 giờ mỗi run (ước tính) |
 | E3 | Gắn phương án tốt nhất của E1 vào mô hình chọn ở E2 (nếu khác YOLO11n 640) | Có | Tùy E2 |
 | E4 | Nếu E1 không đạt: thử hiệu chỉnh/ngưỡng cảnh báo bằng các fold validation tách theo nguồn/cảnh; giữ một fold calibration riêng và không tuyên bố bảo đảm conformal nếu chưa đáp ứng giả định exchangeability. MC-Dropout là thí nghiệm riêng cho thay đổi miền | Không | Vài giờ |
