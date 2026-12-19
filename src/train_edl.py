@@ -97,7 +97,9 @@ def main() -> None:
         "notes": [
             "Initial research pilot; tune only on validation.",
             "YOLO11 has no separate objectness branch; quality-target BCE is applied on every anchor and the assigner uses sigmoid scores.",
-            "Detection confidence for NMS is evidential belief mass; posterior class probability and vacuity are retained as extras.",
+            "Detection confidence for NMS is sigmoid(logit); per-class Beta u and p are retained as extras."
+            if args.variant == "beta"
+            else "Detection confidence for NMS is evidential belief mass; posterior class probability and vacuity are retained as extras.",
         ],
     }
     metadata_path = save_dir / "edl_experiment_metadata.json"

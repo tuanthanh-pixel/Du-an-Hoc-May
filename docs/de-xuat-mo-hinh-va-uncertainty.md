@@ -7,6 +7,7 @@ Cập nhật: 2026-12-18. Tài liệu này so sánh các lựa chọn dựa trê
 - **Mô hình:** giữ họ **YOLO11**. Ứng viên chính là YOLO11n; sàng lọc thêm YOLO11n ở 960 px và YOLO11s ở 640 px trên validation. YOLO26 chỉ dùng làm mốc so sánh tốc độ/độ chính xác, không làm nền cho uncertainty, vì YOLO26 bỏ DFL và dùng head one-to-one.
 - **Uncertainty:** triển khai theo giai đoạn. E0 không cho thấy vacuity Dirichlet hay entropy DFL giảm báo động giả ngoài confidence. E1 là một pilot với nhánh Beta riêng theo từng lớp; chỉ giữ nếu D-Fire validation xác nhận lợi ích. Tầng hiệu chỉnh/ngưỡng cảnh báo là hướng dự phòng nếu E1 không đạt.
 - **MC-Dropout** giữ làm đối chứng cho bất định mô hình dưới thay đổi miền, không làm phương pháp chính trước khi E1 được đánh giá.
+- **Kết quả E1 (mục 4b, 2026-12-19):** nhánh Beta **không đạt** tiêu chí đặt trước: `u` và `1 − p` gần như không thêm thông tin ngoài confidence (AUROC trong khoảng confidence 0,54). Tuy nhiên chính confidence của mô hình E1 cho ít báo động giả hơn baseline ở cùng recall (10,3% so với 14,5% ở recall 0,9) với mAP tương đương. Đây là quan sát ngoài giả thuyết, từ một seed, cần lặp lại trước khi kết luận.
 - **Kết quả E0 (mục 4):** vacuity gần như trùng với confidence và entropy DFL gần như không thêm thông tin; bộ lọc kép không giảm báo động giả.
 - **Thước đo quyết định:** độ bất định chỉ có giá trị nếu giảm báo động giả **hơn hẳn việc chỉ nâng ngưỡng confidence** ở cùng recall. Mọi phương án phải được so với mốc này.
 
@@ -115,6 +116,53 @@ Hệ quả cho kế hoạch:
 - E1 (EDL Beta theo từng lớp) là phép thử cuối cho độ bất định một lượt, vì đây là phương án duy nhất trong danh sách có bậc tự do bất định tách khỏi xác suất. Tiêu chí thành công phải đặt trước khi train: trên validation, AUROC trong từng khoảng confidence ≥ 0,6 **và** FPR ở recall 0,9 thấp hơn bộ lọc chỉ confidence.
 - Nếu E1 không đạt, đóng góp chính của đề tài nên chuyển sang tầng quyết định có hiệu chỉnh (chọn điểm vận hành có đảm bảo recall bằng conformal risk control) và báo cáo kết quả âm tính về độ bất định một lượt; MC-Dropout dùng để kiểm tra độ bất định mô hình.
 
+## 4b. Kết quả E1 trên D-Fire validation (2026-12-19)
+
+Run `runs/proposed/yolo11n_edl_beta`, code `9e3b56f`, cấu hình `configs/edl_beta_train.yaml` (seed 3407, 640 px, batch 10). Dừng sớm ở epoch 86, tốt nhất epoch 76, 4,3 giờ trên RTX 3050 Laptop. Phân tích bằng `src/analyze_uncertainty.py` trên 3.274 ảnh validation; số liệu gốc: `reports/edl/uncertainty_analysis_val_e1.json`.
+
+**Phát hiện (epoch tốt nhất):**
+
+| Mô hình | P | R | mAP@50 | mAP@50:95 |
+|---|---:|---:|---:|---:|
+| Baseline | 0,758 | 0,657 | 0,717 | 0,402 |
+| EDL Dirichlet (run 3) | 0,728 | 0,673 | 0,717 | 0,401 |
+| EDL Beta (E1) | 0,744 | 0,672 | 0,724 | 0,404 |
+
+So cùng epoch, mAP@50:95 của ba mô hình gần như trùng nhau (epoch 50: 0,392 / 0,393 / 0,393).
+
+**Điểm bất định của E1, phân biệt detection sai với đúng (AUROC):**
+
+| Điểm | Tương quan với 1 − confidence | Tất cả | conf ≥ 0,25 | Trong từng khoảng confidence |
+|---|---:|---:|---:|---:|
+| 1 − confidence | — | 0,957 | 0,810 | — |
+| `u` (Beta) | 0,507 | 0,949 | 0,749 | 0,542 |
+| `1 − p` (Beta) | 0,462 | 0,950 | 0,749 | 0,541 |
+| Entropy DFL | 0,249 | 0,744 | 0,546 | 0,535 |
+
+ECE của `p` là 0,641, kém hơn bản Dirichlet (0,454).
+
+**Báo động giả trên 1.332 ảnh âm tính** (ngưỡng chọn trên một nửa validation, đo trên nửa còn lại; trong ngoặc là FPR từng nửa):
+
+| Mô hình | Bộ lọc | Recall ≥ 0,8 | Recall ≥ 0,9 |
+|---|---|---:|---:|
+| Baseline | Confidence | 0,036 (0,039; 0,033) | 0,145 (0,132; 0,158) |
+| EDL Dirichlet | Confidence | 0,037 (0,026; 0,047) | 0,140 (0,149; 0,131) |
+| EDL Beta | Confidence | 0,020 (0,020; 0,021) | 0,103 (0,089; 0,117) |
+| EDL Beta | Confidence + `u` | 0,018 (0,016; 0,021) | 0,102 (0,089; 0,115) |
+| EDL Beta | Confidence + `1 − p` | 0,018 (0,016; 0,021) | 0,102 (0,089; 0,115) |
+
+Đối chiếu với tiêu chí đặt trước:
+
+- AUROC trong từng khoảng confidence ≥ 0,6: **không đạt** (0,54).
+- Bộ lọc kép giảm báo động giả so với chỉ dùng confidence của cùng mô hình: **không đạt có ý nghĩa** (0,102 so với 0,103 ở recall 0,9; ở recall 0,8 chênh khoảng 1–2 ảnh mỗi nửa).
+
+Quan sát ngoài giả thuyết: **confidence của mô hình E1** cho ít báo động giả hơn baseline ở cả hai nửa validation và cả hai mức recall (khoảng −45% ở recall 0,8, −29% ở recall 0,9), trong khi mAP gần như bằng nhau. Hai run baseline/EDL Dirichlet khác nhau chỉ 0,005 ở recall 0,9, nên chênh 0,04 của E1 lớn hơn mức dao động giữa hai run đó. Tuy vậy:
+
+- mỗi mô hình chỉ có một seed, và mỗi nửa validation chỉ có khoảng 666 ảnh âm tính (sai số chuẩn của FPR khoảng 0,013);
+- nguyên nhân chưa rõ; giả thuyết là loss evidence lấy trung bình trên anchor nền đóng vai trò giám sát phụ cho vùng nền, giúp confidence xếp hạng ảnh âm tính tốt hơn. Chưa có thí nghiệm kiểm chứng giả thuyết này.
+
+Kết luận tạm thời: **không dùng `u`/`p` làm bộ lọc cảnh báo**. Nếu hiệu ứng giảm báo động giả lặp lại với seed khác, đóng góp của E1 là "huấn luyện evidential phụ trợ cải thiện confidence cho cảnh báo mức ảnh", không phải "độ bất định giúp lọc báo động giả". Cách diễn giải này phải nói rõ trong báo cáo.
+
 ### Thiết kế E1 và kiểm tra trước khi train (2026-12-18)
 
 - Nhánh phân loại YOLO giữ nguyên như baseline; thêm nhánh `cv4` song song, xuất evidence ủng hộ/phản đối cho từng lớp (phân phối Beta). Điểm NMS vẫn là sigmoid; mỗi detection có thêm `u = 2/(α+β)` và `p = α/(α+β)` của lớp dự đoán.
@@ -140,7 +188,8 @@ Mọi lựa chọn dựa trên validation. Tập test (sau khi lọc ảnh gần
 | Bước | Việc | Train lại? | Thời gian ước tính |
 |---|---|---|---|
 | E0 | ✅ Đã làm 2026-12-18, xem mục 4 | Không | — |
-| E1 | YOLO11n + nhánh evidence Beta theo từng lớp: `src/edl_beta.py`, `configs/edl_beta_train.yaml`, chạy `CHAY_EDL_BETA.bat` (tự chạy phân tích E0 cho cả 3 mô hình khi train xong) | Có | ~4 giờ |
+| E1 | ✅ Đã chạy 2026-12-19, xem mục 4b. YOLO11n + nhánh evidence Beta theo từng lớp: `src/edl_beta.py`, `configs/edl_beta_train.yaml`, chạy `CHAY_EDL_BETA.bat` (tự chạy phân tích E0 cho cả 3 mô hình khi train xong) | Có | ~4 giờ |
+| E1b | Lặp lại baseline và E1 với 2 seed khác (ví dụ 0 và 1), cùng cấu hình; so FPR ở recall 0,8/0,9 bằng `src/analyze_uncertainty.py`. Chỉ giữ kết luận nếu E1 thấp hơn baseline ở mọi cặp seed | Có | ~4 giờ mỗi run, 4 run |
 | E2 | Sàng lọc YOLO11n 960 px, YOLO11s 640 px, YOLO26n 640 px (baseline thường) | Có | 8–13 giờ mỗi run (ước tính) |
 | E3 | Gắn phương án tốt nhất của E1 vào mô hình chọn ở E2 (nếu khác YOLO11n 640) | Có | Tùy E2 |
 | E4 | Nếu E1 không đạt: thử hiệu chỉnh/ngưỡng cảnh báo bằng các fold validation tách theo nguồn/cảnh; giữ một fold calibration riêng và không tuyên bố bảo đảm conformal nếu chưa đáp ứng giả định exchangeability. MC-Dropout là thí nghiệm riêng cho thay đổi miền | Không | Vài giờ |

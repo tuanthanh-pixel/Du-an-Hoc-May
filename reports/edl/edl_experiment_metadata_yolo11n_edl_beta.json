@@ -1,0 +1,43 @@
+{
+  "started_utc": "2026-12-18T11:50:30.267667+00:00",
+  "variant": "beta",
+  "architecture": "YOLO11n with a separate per-class Beta evidence branch",
+  "uncertainty_method": "Evidential Deep Learning (per-class Beta)",
+  "uncertainty_score": "u = 2 / (alpha + beta) of the predicted class",
+  "ultralytics_version": "8.4.239",
+  "torch_version": "2.6.0+cu124",
+  "python_version": "3.13.17",
+  "cuda_available": true,
+  "cuda_version": "12.4",
+  "git_revision": "9e3b56fc3b088a22a3ec6d5ad3bf428a3c8b76f4",
+  "edl_config": {
+    "kl_weight": 1.0,
+    "annealing_epochs": 10,
+    "evidence_weight": 1.0,
+    "background_weight": 1.0
+  },
+  "settings": {
+    "data": "D:\\Projects\\Du-an-Hoc-May\\data.yaml",
+    "epochs": 100,
+    "imgsz": 640,
+    "batch": -1,
+    "patience": 10,
+    "seed": 3407,
+    "deterministic": true,
+    "workers": 8,
+    "project": "D:\\Projects\\Du-an-Hoc-May\\runs\\proposed",
+    "name": "yolo11n_edl_beta",
+    "exist_ok": false,
+    "save": true,
+    "save_period": 10,
+    "plots": true,
+    "verbose": true,
+    "device": "0"
+  },
+  "test_split_evaluated": false,
+  "notes": [
+    "Initial research pilot; tune only on validation.",
+    "YOLO11 has no separate objectness branch; quality-target BCE is applied on every anchor and the assigner uses sigmoid scores.",
+    "Detection confidence for NMS is evidential belief mass; posterior class probability and vacuity are retained as extras."
+  ]
+}
