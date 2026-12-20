@@ -7,6 +7,7 @@ Cập nhật: 2026-12-18. Tài liệu này so sánh các lựa chọn dựa trê
 - **Mô hình:** giữ họ **YOLO11**. Ứng viên chính là YOLO11n; sàng lọc thêm YOLO11n ở 960 px và YOLO11s ở 640 px trên validation. YOLO26 chỉ dùng làm mốc so sánh tốc độ/độ chính xác, không làm nền cho uncertainty, vì YOLO26 bỏ DFL và dùng head one-to-one.
 - **Uncertainty:** triển khai theo giai đoạn. E0 không cho thấy vacuity Dirichlet hay entropy DFL giảm báo động giả ngoài confidence. E1 là một pilot với nhánh Beta riêng theo từng lớp; chỉ giữ nếu D-Fire validation xác nhận lợi ích. Tầng hiệu chỉnh/ngưỡng cảnh báo là hướng dự phòng nếu E1 không đạt.
 - **MC-Dropout** giữ làm đối chứng cho bất định mô hình dưới thay đổi miền, không làm phương pháp chính trước khi E1 được đánh giá.
+- **Kết quả E1b (mục 4c, 2026-12-20):** lặp lại với seed 0 và 1, E1 **đạt** tiêu chí đặt trước: ở cả 3 seed, confidence của E1 cho báo động giả thấp hơn baseline cùng seed ở recall 0,8 và 0,9 (trung bình 4,7% → 2,1% và 14,4% → 10,8%), mAP@50:95 ngang nhau (0,401–0,404). `u`/`1 − p` vẫn không thêm thông tin ngoài confidence. Cần thí nghiệm đối chứng để biết hiệu ứng đến từ loss evidential hay chỉ từ việc có thêm một nhánh giám sát phụ.
 - **Kết quả E1 (mục 4b, 2026-12-19):** nhánh Beta **không đạt** tiêu chí đặt trước: `u` và `1 − p` gần như không thêm thông tin ngoài confidence (AUROC trong khoảng confidence 0,54). Tuy nhiên chính confidence của mô hình E1 cho ít báo động giả hơn baseline ở cùng recall (10,3% so với 14,5% ở recall 0,9) với mAP tương đương. Đây là quan sát ngoài giả thuyết, từ một seed, cần lặp lại trước khi kết luận.
 - **Kết quả E0 (mục 4):** vacuity gần như trùng với confidence và entropy DFL gần như không thêm thông tin; bộ lọc kép không giảm báo động giả.
 - **Thước đo quyết định:** độ bất định chỉ có giá trị nếu giảm báo động giả **hơn hẳn việc chỉ nâng ngưỡng confidence** ở cùng recall. Mọi phương án phải được so với mốc này.
@@ -163,6 +164,37 @@ Quan sát ngoài giả thuyết: **confidence của mô hình E1** cho ít báo 
 
 Kết luận tạm thời: **không dùng `u`/`p` làm bộ lọc cảnh báo**. Nếu hiệu ứng giảm báo động giả lặp lại với seed khác, đóng góp của E1 là "huấn luyện evidential phụ trợ cải thiện confidence cho cảnh báo mức ảnh", không phải "độ bất định giúp lọc báo động giả". Cách diễn giải này phải nói rõ trong báo cáo.
 
+## 4c. Kết quả E1b: lặp lại với seed 0 và 1 (2026-12-20)
+
+Chạy bằng `src/run_seeds.py` (code `85e97ef`), cùng cấu hình như run gốc, chỉ đổi seed và tắt lưu checkpoint định kỳ. Bốn run mất 3,8–4,9 giờ mỗi run trên RTX 3050 Laptop. Phân tích bằng `src/analyze_uncertainty.py` trên validation, ngưỡng chọn trên một nửa và đo trên nửa còn lại như mục 4b. Số liệu gốc: `reports/edl/e1b/`.
+
+| Seed | Mô hình | Epoch (tốt nhất) | mAP@50 | mAP@50:95 | FPR @ recall 0,8 | FPR @ recall 0,9 |
+|---:|---|---:|---:|---:|---:|---:|
+| 3407 | Baseline | 86 (76) | 0,717 | 0,402 | 0,036 | 0,145 |
+| 3407 | E1 | 86 (76) | 0,724 | 0,404 | 0,020 | 0,103 |
+| 0 | Baseline | 86 (76) | 0,721 | 0,402 | 0,066 | 0,160 |
+| 0 | E1 | 100 (94) | 0,718 | 0,403 | 0,027 | 0,101 |
+| 1 | Baseline | 98 (88) | 0,714 | 0,401 | 0,037 | 0,128 |
+| 1 | E1 | 84 (74) | 0,720 | 0,403 | 0,017 | 0,119 |
+
+FPR là tỷ lệ ảnh âm tính (trong 1.332 ảnh validation) có ít nhất một detection vượt ngưỡng confidence, chỉ dùng confidence.
+
+| | Baseline: trung bình (khoảng) | E1: trung bình (khoảng) | Chênh theo từng seed |
+|---|---:|---:|---|
+| FPR @ recall 0,8 | 0,047 (0,036–0,066) | 0,021 (0,017–0,027) | −44%, −60%, −56% |
+| FPR @ recall 0,9 | 0,144 (0,128–0,160) | 0,108 (0,101–0,119) | −29%, −37%, −7% |
+
+Đối chiếu tiêu chí đặt trước: **đạt**. Ở cả 3 seed, E1 thấp hơn baseline cùng seed ở cả hai mức recall.
+
+Cách đọc kết quả:
+
+- Hướng tác động nhất quán ở cả 6 phép so sánh, mAP không đổi. Ở recall 0,8, mức giảm lớn và ổn định. Ở recall 0,9, mức giảm từ 7% đến 37%; seed 1 chỉ giảm 0,009 (khoảng 6 ảnh trên 666 ảnh âm tính mỗi nửa), nhỏ hơn sai số chuẩn của một nửa validation (≈ 0,013).
+- Chỉ có 3 cặp seed. Kiểm định dấu một phía cho 3/3 cặp có p = 0,125, nên đây là bằng chứng nhất quán nhưng chưa có ý nghĩa thống kê theo nghĩa chặt.
+- Bản thân baseline dao động khá lớn giữa các seed (FPR @ recall 0,8 từ 0,036 đến 0,066), nên không nên so E1 với một run baseline duy nhất.
+- `u` và `1 − p` vẫn không thêm thông tin ngoài confidence ở cả hai seed mới (AUROC trong khoảng confidence 0,54–0,57; bộ lọc kép giảm FPR không quá 0,006 so với chỉ dùng confidence).
+
+Điều chưa biết: hiệu ứng đến từ **loss evidential** (BCE kỳ vọng dưới Beta + KL) hay chỉ từ việc **thêm một nhánh giám sát phụ** trên cùng backbone. Nếu là vế sau, không nên gọi đây là đóng góp của Uncertainty-aware Learning. Thí nghiệm đối chứng E1c ở mục 5 trả lời câu hỏi này.
+
 ### Thiết kế E1 và kiểm tra trước khi train (2026-12-18)
 
 - Nhánh phân loại YOLO giữ nguyên như baseline; thêm nhánh `cv4` song song, xuất evidence ủng hộ/phản đối cho từng lớp (phân phối Beta). Điểm NMS vẫn là sigmoid; mỗi detection có thêm `u = 2/(α+β)` và `p = α/(α+β)` của lớp dự đoán.
@@ -189,11 +221,12 @@ Mọi lựa chọn dựa trên validation. Tập test (sau khi lọc ảnh gần
 |---|---|---|---|
 | E0 | ✅ Đã làm 2026-12-18, xem mục 4 | Không | — |
 | E1 | ✅ Đã chạy 2026-12-19, xem mục 4b. YOLO11n + nhánh evidence Beta theo từng lớp: `src/edl_beta.py`, `configs/edl_beta_train.yaml`, chạy `CHAY_EDL_BETA.bat` (tự chạy phân tích E0 cho cả 3 mô hình khi train xong) | Có | ~4 giờ |
-| E1b | Lặp lại baseline và E1 với seed 0 và 1, cùng cấu hình (`src/run_seeds.py`, chạy `CHAY_E1B.bat`; kết quả trong `BAO_CAO_E1B.md`). So FPR chỉ dùng confidence ở recall 0,8/0,9 bằng `src/analyze_uncertainty.py`. Chỉ giữ kết luận nếu E1 thấp hơn baseline cùng seed ở cả hai mức recall, với mọi seed (gồm seed 3407 đã có) | Có | ~4,3 giờ mỗi run, 4 run (~17 giờ) |
+| E1b | ✅ Đã chạy 2026-12-20, xem mục 4c: đạt. Lặp lại baseline và E1 với seed 0 và 1, cùng cấu hình (`src/run_seeds.py`, chạy `CHAY_E1B.bat`; kết quả trong `BAO_CAO_E1B.md`). So FPR chỉ dùng confidence ở recall 0,8/0,9 bằng `src/analyze_uncertainty.py`. Chỉ giữ kết luận nếu E1 thấp hơn baseline cùng seed ở cả hai mức recall, với mọi seed (gồm seed 3407 đã có) | Có | ~4,3 giờ mỗi run, 4 run (~17 giờ) |
+| E1c | Đối chứng: nhánh phụ cùng cấu trúc với E1 nhưng dùng BCE thường thay cho loss evidential (cùng trọng số anchor dương/nền), 3 seed. Nếu E1c giảm báo động giả như E1 thì hiệu ứng đến từ giám sát phụ, không phải EDL | Có | ~4,3 giờ mỗi run, 3 run |
 | E2 | Sàng lọc YOLO11n 960 px, YOLO11s 640 px, YOLO26n 640 px (baseline thường) | Có | 8–13 giờ mỗi run (ước tính) |
 | E3 | Gắn phương án tốt nhất của E1 vào mô hình chọn ở E2 (nếu khác YOLO11n 640) | Có | Tùy E2 |
 | E4 | Nếu E1 không đạt: thử hiệu chỉnh/ngưỡng cảnh báo bằng các fold validation tách theo nguồn/cảnh; giữ một fold calibration riêng và không tuyên bố bảo đảm conformal nếu chưa đáp ứng giả định exchangeability. MC-Dropout là thí nghiệm riêng cho thay đổi miền | Không | Vài giờ |
-| E5 | Lọc test gần trùng theo `reports/eda/eda.md`; đánh giá một lần baseline và phương án chốt trên cùng GPU; đo FPS toàn pipeline | Không | ~1 giờ |
+| E5 | Lọc test gần trùng theo `reports/eda/eda.md` (chốt quy tắc lọc trước khi chạy). Đánh giá một lần **cả 3 seed** của baseline và mô hình chốt trên cùng GPU, báo trung bình và khoảng, không chọn seed đẹp nhất. Ngưỡng cảnh báo chọn trên validation rồi áp nguyên lên test; báo mAP, recall và FPR mức ảnh. Đo FPS toàn pipeline | Không | ~1–2 giờ |
 
 Thước đo báo cáo: mAP@50, mAP@50:95, recall fire, ECE, AUROC/AUPR TP–FP so với `1 − confidence`, tỷ lệ báo động giả mức ảnh ở recall cố định, FPS. Nếu có thời gian, thêm seed hoặc khoảng tin cậy bootstrap cho các chênh lệch nhỏ.
 
