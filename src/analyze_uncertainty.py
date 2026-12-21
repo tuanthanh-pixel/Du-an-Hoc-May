@@ -14,6 +14,7 @@ Với mỗi checkpoint, chạy validation một lần, ghép detection với gro
 Điểm bất định:
   - vacuity  : K / sum(alpha), chỉ có ở mô hình EDL Dirichlet
   - beta_u, beta_1-p: độ bất định 2/(alpha+beta) và 1 - p của lớp dự đoán, chỉ có ở mô hình EDL Beta (E1)
+  - aux_u, aux_1-p: 4 p (1 - p) và 1 - p của nhánh phụ học bằng BCE, chỉ có ở mô hình đối chứng E1c (--aux)
   - dfl_entropy: entropy chuẩn hóa của phân phối DFL 4 cạnh hộp, có ở mọi YOLO11 (độ bất định vị trí)
 Không đọc tập test.
 """
@@ -77,7 +78,7 @@ def load_model(weights: Path, device: torch.device):
     head = model.model[-1]
     if getattr(head, "reg_max", 1) <= 1:
         raise SystemExit(f"{weights}: mô hình không có DFL, không đo được dfl_entropy.")
-    return model, {"EDLDetect": "dirichlet", "BetaEDLDetect": "beta"}.get(type(head).__name__)
+    return model, {"EDLDetect": "dirichlet", "BetaEDLDetect": "beta", "AuxBCEDetect": "aux"}.get(type(head).__name__)
 
 
 def iou_matrix(a: np.ndarray, b: np.ndarray) -> np.ndarray:
@@ -140,8 +141,8 @@ def collect(weights: Path, items, imgsz: int, device: torch.device, batch: int) 
             nan = np.full(len(d), np.nan)
             out["vacuity"].append(d[:, 6] if is_edl == "dirichlet" else nan)  # cột sau x1,y1,x2,y2,conf,cls
             rows = np.arange(len(d))
-            out["beta_u"].append(d[rows, 6 + cls_idx] if is_edl == "beta" else nan)
-            out["beta_1-p"].append(1 - d[rows, 6 + nc + cls_idx] if is_edl == "beta" else nan)
+            out["beta_u"].append(d[rows, 6 + cls_idx] if is_edl in ("beta", "aux") else nan)
+            out["beta_1-p"].append(1 - d[rows, 6 + nc + cls_idx] if is_edl in ("beta", "aux") else nan)
             out["dfl_entropy"].append(entropy[k, idx].cpu().numpy())
         print(f"\r{weights.parent.parent.name}: {min(start + batch, len(items))}/{len(items)} ảnh", end="", flush=True)
     print()
@@ -238,6 +239,9 @@ def analyze(name: str, r: dict, pos: np.ndarray) -> dict:
     if r["is_edl"] == "beta":
         scores["beta_u"] = r["beta_u"]
         scores["beta_1-p"] = r["beta_1-p"]
+    if r["is_edl"] == "aux":  # cùng cột đầu ra với E1, nhưng là nhánh phụ BCE
+        scores["aux_u"] = r["beta_u"]
+        scores["aux_1-p"] = r["beta_1-p"]
     rep = {"detections": int(len(fp)), "tp": int(r["tp"].sum()), "fp": int(fp.sum()), "scores": {}}
     hi = r["conf"] >= 0.25
     for k, s in scores.items():
@@ -265,6 +269,7 @@ def main() -> None:
     ap.add_argument("--edl", default="runs/proposed/yolo11n_edl-3/weights/best.pt")
     ap.add_argument("--edl-beta", default="auto",
                     help="best.pt của biến thể EDL Beta (E1); 'auto' lấy run đã hoàn thành trong runs/training_state_edl_beta.json")
+    ap.add_argument("--aux", default="", help="best.pt của mô hình đối chứng E1c (nhánh phụ BCE), mặc định bỏ qua")
     ap.add_argument("--data", default="data.yaml")
     ap.add_argument("--imgsz", type=int, default=640)
     ap.add_argument("--batch", type=int, default=16)
@@ -285,7 +290,7 @@ def main() -> None:
             s = json.loads(state.read_text(encoding="utf-8"))
             if s.get("status") == "hoàn thành" and s.get("run"):
                 args.edl_beta = str(Path(s["run"]) / "weights" / "best.pt")
-    for name, w in (("baseline", args.baseline), ("edl", args.edl), ("edl_beta", args.edl_beta)):
+    for name, w in (("baseline", args.baseline), ("edl", args.edl), ("edl_beta", args.edl_beta), ("aux_bce", args.aux)):
         if not w:
             continue
         path = Path(w)

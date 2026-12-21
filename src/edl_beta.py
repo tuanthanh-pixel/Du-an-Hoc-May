@@ -105,6 +105,11 @@ class BetaEDLDetectionLoss(v8DetectionLoss):
     def _kl_weight_at_epoch(self) -> float:
         return self.kl_weight * min(1.0, max(0, self.current_epoch) / self.annealing_epochs)
 
+    def aux_per_element(self, evidence_logits: torch.Tensor, binary: torch.Tensor) -> torch.Tensor:
+        """Loss từng phần tử (B, A, nc) của nhánh cv4. E1: evidential Beta + KL; E1c (src/aux_bce.py) ghi đè bằng BCE."""
+        alpha, beta = beta_parameters(evidence_logits, self.nc)
+        return beta_evidential_loss(alpha, beta, binary, self._kl_weight_at_epoch())
+
     def loss(self, preds: dict[str, torch.Tensor], batch: dict[str, torch.Tensor]):
         batch_size = preds["boxes"].shape[0]
         pred_distri = preds["boxes"].permute(0, 2, 1).contiguous()
@@ -132,9 +137,8 @@ class BetaEDLDetectionLoss(v8DetectionLoss):
         cls_loss = self.bce(pred_scores, target_scores.to(dtype)).sum() / target_scores_sum
 
         # Nhánh evidence: nhãn nhị phân theo lớp; anchor dương có trọng số chất lượng, anchor nền lấy trung bình.
-        alpha, beta = beta_parameters(evidence_logits, self.nc)
         binary = (target_scores > 0).float()
-        per_element = beta_evidential_loss(alpha, beta, binary, self._kl_weight_at_epoch()).sum(-1)  # (B, A)
+        per_element = self.aux_per_element(evidence_logits, binary).sum(-1)  # (B, A)
         quality = target_scores.sum(-1)
         fg = fg_mask.float()
         positive = (per_element * quality * fg).sum() / target_scores_sum

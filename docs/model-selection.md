@@ -1,5 +1,7 @@
 # Bước 4 — Chọn mô hình
 
+> **Cập nhật 2026-12-21:** nhánh đề xuất đã đổi sang **E1**: YOLO11n giữ nguyên nhánh phân loại BCE, thêm nhánh evidence Beta riêng theo từng lớp (`src/edl_beta.py`, `configs/edl_beta_train.yaml`). Thiết kế EDL Dirichlet mô tả bên dưới là bản đầu tiên, nay chỉ còn là mốc so sánh. Lý do đổi và kết quả E0–E1c nằm trong [de-xuat-mo-hinh-va-uncertainty.md](de-xuat-mo-hinh-va-uncertainty.md), mục 4–4d.
+
 ## Quyết định
 
 Chọn **YOLO11n** làm kiến trúc chung cho hai nhánh thí nghiệm, khởi tạo từ trọng số pretrained `yolo11n.pt`:

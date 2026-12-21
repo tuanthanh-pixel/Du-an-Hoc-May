@@ -1,0 +1,42 @@
+{
+  "kind": "aux",
+  "seed": 3407,
+  "config_file": "configs\\aux_bce_train.yaml",
+  "settings": {
+    "data": "D:\\Projects\\Du-an-Hoc-May\\data.yaml",
+    "epochs": 100,
+    "imgsz": 640,
+    "batch": -1,
+    "patience": 10,
+    "seed": 3407,
+    "deterministic": true,
+    "workers": 8,
+    "project": "D:\\Projects\\Du-an-Hoc-May\\runs\\seeds",
+    "name": "yolo11n_aux_bce_seed3407",
+    "exist_ok": true,
+    "save": true,
+    "save_period": -1,
+    "plots": true,
+    "verbose": true,
+    "device": "0"
+  },
+  "edl_config": {
+    "evidence_weight": 1.0,
+    "background_weight": 1.0
+  },
+  "git_revision": "d79f895bad451b08cbf74e8a54d560fa7f54bbd0",
+  "git_uncommitted": [
+    "src/analyze_uncertainty.py",
+    "src/edl_beta.py",
+    "src/run_seeds.py",
+    "configs/aux_bce_train.yaml",
+    "src/aux_bce.py",
+    "src/run_e1c.py"
+  ],
+  "ultralytics_version": "8.4.239",
+  "torch_version": "2.6.0+cu124",
+  "cuda_version": "12.4",
+  "python_version": "3.13.17",
+  "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "test_split_evaluated": false
+}

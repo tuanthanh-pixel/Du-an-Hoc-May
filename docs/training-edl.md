@@ -4,6 +4,7 @@ Cập nhật: 2026-12-18. Tài liệu này ghi lại ba lần huấn luyện nh�
 
 ## Tóm tắt
 
+- *Cập nhật 2026-12-21:* bản Dirichlet trong tài liệu này đã được thay bằng E1 (nhánh evidence Beta). Kết quả E1, E1b, E1c và quyết định chọn mô hình nằm trong [de-xuat-mo-hinh-va-uncertainty.md](de-xuat-mo-hinh-va-uncertainty.md), mục 4b–4d.
 - Run chốt là `runs/proposed/yolo11n_edl-3`, checkpoint `best.pt` ở epoch 81, mã nguồn tại commit `8d4970c` (nhánh `sua-loss-edl`).
 - Trên validation và test, YOLO11n + EDL **ngang baseline** về phát hiện: chênh lệch mAP dưới 0,004, nhỏ hơn mức có thể kết luận từ một seed.
 - AUROC vacuity 0,951 trên test **không phải đóng góp riêng của EDL**: kiểm tra trên validation (2026-12-18) cho thấy vacuity tương quan 1,000 với `1 − confidence` và không giảm báo động giả so với chỉ dùng confidence. Chi tiết trong [de-xuat-mo-hinh-va-uncertainty.md](de-xuat-mo-hinh-va-uncertainty.md), mục 4.

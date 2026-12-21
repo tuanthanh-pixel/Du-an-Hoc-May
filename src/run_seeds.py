@@ -32,8 +32,10 @@ os.environ.setdefault("YOLO_CONFIG_DIR", str(ROOT / "runs" / ".ultralytics"))
 PROJECT = ROOT / "runs" / "seeds"
 STATE = PROJECT / "state.json"
 REPORT = ROOT / "BAO_CAO_E1B.md"
-CONFIGS = {"baseline": ROOT / "configs" / "baseline_train.yaml", "beta": ROOT / "configs" / "edl_beta_train.yaml"}
-LABELS = {"baseline": "Baseline", "beta": "EDL Beta (E1)"}
+CONFIGS = {"baseline": ROOT / "configs" / "baseline_train.yaml", "beta": ROOT / "configs" / "edl_beta_train.yaml",
+           "aux": ROOT / "configs" / "aux_bce_train.yaml"}  # aux: đối chứng E1c, chạy bằng src/run_e1c.py
+LABELS = {"baseline": "Baseline", "beta": "EDL Beta (E1)", "aux": "Nhánh phụ BCE (E1c)"}
+JOB_PREFIX = {"baseline": "yolo11n", "beta": "yolo11n_edl_beta", "aux": "yolo11n_aux_bce"}
 M50, M95 = "metrics/mAP50(B)", "metrics/mAP50-95(B)"
 GUARD_EPOCH, GUARD_MAP50 = 3, 0.01
 # Run gốc seed 3407 (đã có), dùng làm cặp đầu tiên trong báo cáo.
@@ -46,7 +48,7 @@ def now() -> str:
 
 
 def job_name(kind: str, seed: int) -> str:
-    return f"yolo11n_seed{seed}" if kind == "baseline" else f"yolo11n_edl_beta_seed{seed}"
+    return f"{JOB_PREFIX[kind]}_seed{seed}"
 
 
 def load_state() -> dict:
@@ -71,7 +73,7 @@ def set_job(name: str, **changes) -> None:
 
 
 def read_rows(run: Path) -> list[dict]:
-    path = run / "results.csv"
+    path = run if run.suffix == ".csv" else run / "results.csv"  # thư mục run hoặc file results*.csv đã lưu
     if not path.is_file():
         return []
     with path.open(encoding="utf-8", newline="") as f:
@@ -90,6 +92,16 @@ def git_revision() -> str | None:
                                        stderr=subprocess.DEVNULL).strip()
     except (OSError, subprocess.CalledProcessError):
         return None
+
+
+def git_uncommitted() -> list[str] | None:
+    """File code đã sửa nhưng chưa commit (git_revision khi đó chưa phản ánh đúng code đã chạy)."""
+    try:
+        out = subprocess.check_output(["git", "status", "--porcelain", "--", "src", "configs"], cwd=ROOT, text=True,
+                                      stderr=subprocess.DEVNULL)
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    return [line[3:] for line in out.splitlines() if line.strip()]
 
 
 def resumable(last: Path) -> bool | None:
@@ -133,6 +145,7 @@ def run_job(kind: str, seed: int, device: str, overrides: dict) -> None:
     import yaml
     from ultralytics import YOLO, __version__ as yolo_version
 
+    from src.aux_bce import AuxBCEYOLO
     from src.edl_beta import BetaEDLYOLO
 
     name = job_name(kind, seed)
@@ -150,14 +163,14 @@ def run_job(kind: str, seed: int, device: str, overrides: dict) -> None:
     model_name = cfg.pop("model")
     cfg.update(data=str((ROOT / cfg["data"]).resolve()), project=str(PROJECT), name=name, seed=seed,
                exist_ok=True, save_period=-1, device=device, **overrides)
-    cls = BetaEDLYOLO if kind == "beta" else YOLO
-    model = cls(str(last)) if status else (cls(model_name, edl_config=edl_config) if kind == "beta" else cls(model_name))
+    cls = {"baseline": YOLO, "beta": BetaEDLYOLO, "aux": AuxBCEYOLO}[kind]
+    model = cls(str(last)) if status else (cls(model_name) if kind == "baseline" else cls(model_name, edl_config=edl_config))
     model.add_callback("on_fit_epoch_end", guard)
     model.add_callback("on_model_save", lambda t: set_job(name, epochs_done=len(read_rows(run))))
     set_job(name, status="đang chạy", pid=os.getpid(), run=str(run), seed=seed, kind=kind, error=None)
     print(f"\n=== {name}: {'chạy tiếp từ ' + str(last) if status else 'bắt đầu'} ===", flush=True)
     meta = {"kind": kind, "seed": seed, "config_file": str(CONFIGS[kind].relative_to(ROOT)), "settings": cfg,
-            "edl_config": edl_config, "git_revision": git_revision(), "ultralytics_version": yolo_version,
+            "edl_config": edl_config, "git_revision": git_revision(), "git_uncommitted": git_uncommitted(), "ultralytics_version": yolo_version,
             "torch_version": torch.__version__, "cuda_version": torch.version.cuda, "python_version": platform.python_version(),
             "device": torch.cuda.get_device_name(0) if torch.cuda.is_available() else "CPU", "test_split_evaluated": False}
     try:

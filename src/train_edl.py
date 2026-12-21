@@ -1,7 +1,8 @@
 """Train the YOLO11n + EDL proposed model.
 
 Run from the repository root:
-    python src/train_edl.py --device 0
+    python src/train_edl.py --device 0                      # main model E1 (per-class Beta evidence)
+    python src/train_edl.py --device 0 --variant dirichlet  # superseded Dirichlet baseline for comparison
 
 The run uses train/validation only. It never evaluates the test split.
 """
@@ -48,7 +49,7 @@ def git_revision() -> str | None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--variant", choices=sorted(CONFIGS), default="dirichlet")
+    parser.add_argument("--variant", choices=sorted(CONFIGS), default="beta")
     parser.add_argument("--epochs", type=int)
     parser.add_argument("--imgsz", type=int)
     parser.add_argument("--batch", type=int)
