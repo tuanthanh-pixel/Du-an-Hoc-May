@@ -241,3 +241,8 @@ wandb/
 # Output tam
 outputs/
 checkpoints/
+
+# E8b local inputs and return package
+E8b_inputs.zip
+E8b_results.zip
+reports/eda/train_phash.json
