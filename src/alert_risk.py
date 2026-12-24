@@ -75,15 +75,29 @@ def decide(model, conf, classes, uncertainty, target):
 
 def predict_image(path, model, target, weights=WEIGHTS, device="cpu", box_model=None):
     import cv2
-    import torch
-    from src.analyze_uncertainty import letterbox, load_model, non_max_suppression
 
     img = cv2.imread(str(path))
     if img is None:
         raise ValueError(f"Unreadable image: {path}")
+    net = load_detector(weights, device)
+    return predict_frame(img, net, model, target, device, box_model)
+
+
+def load_detector(weights=WEIGHTS, device="cpu"):
+    import torch
+    from src.analyze_uncertainty import load_model
+
     net, variant = load_model(weights, torch.device(device))
     if variant != "beta" or net.names != {0: "smoke", 1: "fire"}:
         raise ValueError("Expected E1 Beta with 0=smoke, 1=fire")
+    return net
+
+
+def predict_frame(img, net, model, target, device="cpu", box_model=None):
+    """Use the same E8 decision and E7b display logic on a BGR frame."""
+    import torch
+    from src.analyze_uncertainty import letterbox, non_max_suppression
+
     rgb, scale, left, top = letterbox(img, 640)
     x = torch.from_numpy(rgb[:, :, ::-1].copy()).permute(2, 0, 1)[None].to(device).float() / 255
     with torch.inference_mode():

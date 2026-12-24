@@ -247,3 +247,9 @@ E8b_inputs.zip
 E8b_results.zip
 E8e_results.zip
 reports/eda/train_phash.json
+
+# E10 local evaluation files
+E10_inputs.zip
+E10_results.zip
+/*.mp4
+/*.webm
