@@ -252,5 +252,8 @@ reports/eda/train_phash.json
 E10_inputs.zip
 E10_results.zip
 E11a_results.zip
+E11c_inputs.zip
+E11c_results.zip
+E11c_smoke.zip
 /*.mp4
 /*.webm
