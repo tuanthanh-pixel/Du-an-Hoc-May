@@ -1,0 +1,7 @@
+{
+    "name": "canh-rung-browser",
+    "private": true,
+    "dependencies": {
+        "onnxruntime-web": "1.23.2"
+    }
+}

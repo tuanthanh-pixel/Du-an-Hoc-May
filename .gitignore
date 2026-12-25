@@ -255,5 +255,7 @@ E11a_results.zip
 E11c_inputs.zip
 E11c_results.zip
 E11c_smoke.zip
+node_modules/
+E11d_results*.json
 /*.mp4
 /*.webm

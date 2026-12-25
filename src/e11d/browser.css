@@ -1,0 +1,13 @@
+.forest { position:absolute; inset:0; background:center/cover url("/forest.svg"); pointer-events:none }
+#stage:has(#placeholder[hidden]) .forest { display:none }
+#placeholder { position:relative; color:#fff; font-size:clamp(14px,1.6vw,18px); font-weight:500; max-width:440px; text-wrap:balance; margin-bottom:6%; text-shadow:0 1px 5px #103c32 }
+#placeholder::before { content:""; display:block; width:32px; height:32px; border:2px dashed #bcf0c5; border-radius:10px; margin:0 auto 12px; background:linear-gradient(#bcf0c5,#bcf0c5) center / 14px 2px no-repeat,linear-gradient(#bcf0c5,#bcf0c5) center / 2px 14px no-repeat }
+#local { white-space:normal; line-height:1.25 }
+@media(max-width:600px){ #placeholder::before { display:none } #local { max-width:120px } }
+.check { max-width:760px; margin:5vh auto; padding:24px }
+.check h1 { margin:8px 0 18px }
+.check p { margin:14px 0 }
+.check progress { width:100%; accent-color:var(--green) }
+.check .actions { padding:16px 0 }
+.check a { color:var(--green) }
+.check pre { white-space:pre-wrap; overflow-wrap:anywhere }

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Kiểm tra E11d · Canh Rừng</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/client.js" defer></script>
+  <script src="/verify.mjs" type="module"></script>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card check">
+      <div class="row"><a href="/">← Canh Rừng</a><span class="local" id="local">Chưa chạy</span></div>
+      <p class="eyebrow">E11d · D-Fire validation</p>
+      <h1>Đối chiếu với PyTorch</h1>
+      <p>Trình duyệt tự đọc ảnh JPEG và phân tích lần lượt từng ảnh. Giữ tab này mở đến khi hoàn tất. Nhật ký tải về chỉ chứa số liệu.</p>
+      <p><a href="/verify.html">Ưu tiên WebGPU</a> · <a href="/verify.html?device=wasm">Chỉ dùng WASM</a></p>
+      <div class="actions">
+        <button class="primary" id="run">Chạy đủ 128 ảnh</button>
+        <button id="quick">Thử nhanh 6 ảnh</button>
+        <button id="cancel" disabled>Dừng</button>
+      </div>
+      <progress id="progress" value="0" max="128"></progress>
+      <p role="status" id="state"></p>
+      <pre id="details"></pre>
+      <a id="save" hidden>Tải kết quả JSON</a>
+    </section>
+  </main>
+</body>
+</html>

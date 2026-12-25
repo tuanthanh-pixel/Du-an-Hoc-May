@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#102e2c"/><stop offset=".78" stop-color="#316b59"/><stop offset="1" stop-color="#75957c"/>
+    </linearGradient>
+    <path id="pine" d="M0 0 12 27 7 25 18 47 11 44 23 68 3 64 3 79H-3V64L-23 68 -11 44 -18 47 -7 25 -12 27Z"/>
+    <g id="stand">
+      <use href="#pine" transform="translate(0 45) scale(.7)"/><use href="#pine" x="29" y="18"/>
+      <use href="#pine" transform="translate(63 3) scale(1.3)"/>
+      <use href="#pine" x="97" y="28"/><use href="#pine" transform="translate(124 42) scale(.8)"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h960v500H0z"/>
+  <circle fill="#c6ebcd" opacity=".65" cx="777" cy="103" r="28"/>
+  <path fill="#407864" d="M0 260 102 210 215 292 252 266 480 365 660 276 689 283 831 196 960 278V500H0Z"/>
+  <path fill="#295948" d="M0 288 162 312 220 345 317 351 495 412 710 315 810 282 960 240V500H0Z"/>
+  <g fill="#1c463d">
+    <use href="#stand" x="0" y="295"/><use href="#stand" x="124" y="320"/>
+    <use href="#stand" x="265" y="356"/><use href="#stand" x="411" y="394"/>
+    <use href="#stand" x="547" y="344"/><use href="#stand" x="689" y="298"/>
+    <use href="#stand" x="823" y="251"/>
+    <path d="M0 371 450 458 960 312V500H0Z"/>
+  </g>
+  <g fill="#112f2c">
+    <use href="#stand" transform="translate(12 302) scale(2)"/>
+    <use href="#stand" transform="translate(251 410) scale(1.25)"/>
+    <use href="#stand" transform="translate(635 385) scale(1.6)"/>
+    <use href="#stand" transform="translate(809 311) scale(2.3)"/>
+    <path d="M0 430 448 494 703 464 960 422V500H0Z"/>
+  </g>
+</svg>
