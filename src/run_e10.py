@@ -136,7 +136,7 @@ def save(out, data, rows):
     (out / "metrics.json").write_text(json.dumps(data, ensure_ascii=False, indent=2,
                                                   allow_nan=False), encoding="utf-8")
     (out / "README.md").write_text(report(data), encoding="utf-8")
-    archive = out / "E10_results.zip"
+    archive = out / ("E11a_results.zip" if "box_risks" in rows[0] else "E10_results.zip")
     with ZipFile(archive, "x", compression=ZIP_DEFLATED) as z:
         for name in ("README.md", "metrics.json", "clips.csv", "frames.csv"):
             z.write(out / name, name)
@@ -146,7 +146,7 @@ def save(out, data, rows):
     print(f"Return this file: {archive}")
 
 
-def measure(folder, clips, predict, synchronize):
+def measure(folder, clips, predict, synchronize, *, box_risks=False):
     proc = psutil.Process()
     rows, results = [], []
     cpu_start, start = process_time(), perf_counter()
@@ -178,6 +178,8 @@ def measure(folder, clips, predict, synchronize):
                                   alert_without_visible_box=result["alert_without_visible_box"],
                                   read_ms=1000*(ready-before), inference_ms=1000*(end-ready),
                                   rss_mib=proc.memory_info().rss/2**20))
+                if box_risks:
+                    batch[-1]["box_risks"] = json.dumps([b["fp_risk"] for b in boxes], allow_nan=False)
         metrics = clip_metrics(item["kind"], item["duration_s"], batch, item["onset_s"])
         results.append(dict(clip=key, sha256=item["sha256"], source_fps=fps, source_frames=count, **metrics))
         rows.extend(batch)
@@ -192,6 +194,8 @@ def main():
     parser.add_argument("--out", type=Path, default=RUN / "evaluation")
     parser.add_argument("--device", choices=["cuda:0", "cpu"], default="cuda:0")
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--box-risks", action="store_true",
+                        help="Export visible E7b FP risks in E11a_results.zip for temporal replay")
     args = parser.parse_args()
     folder, out = args.inputs.resolve(), args.out.resolve()
     weights = folder / "best.pt"
@@ -236,7 +240,7 @@ def main():
     synchronize()
     if gpu:
         torch.cuda.reset_peak_memory_stats()
-    rows, results, perf = measure(folder, clips, predict, synchronize)
+    rows, results, perf = measure(folder, clips, predict, synchronize, box_risks=args.box_risks)
     perf["peak_allocated_mib"] = torch.cuda.max_memory_allocated()/2**20 if gpu else None
     perf["peak_reserved_mib"] = torch.cuda.max_memory_reserved()/2**20 if gpu else None
     data = dict(device=args.device, device_name=name, torch=torch.__version__, opencv=cv2.__version__,
