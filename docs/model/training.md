@@ -4,7 +4,7 @@ Dùng máy nhóm có GPU cho huấn luyện. Nếu chỉ cần xem kết quả h
 
 ## Dữ liệu và môi trường
 
-1. Dùng Python với PyTorch hỗ trợ CUDA, torchvision, Ultralytics 8.4.239, OpenCV, Pillow, PyYAML, NumPy, pandas, SciPy và scikit-learn. Đối chiếu phiên bản với [metadata Beta](../../reports/edl/edl_experiment_metadata_yolo11n_edl_beta.json).
+1. Dùng Python với PyTorch hỗ trợ CUDA, torchvision, Ultralytics 8.4.239, OpenCV, Pillow, PyYAML, NumPy, pandas, SciPy và scikit-learn. Đối chiếu phiên bản với [metadata Beta](../../reports/model/edl/edl_experiment_metadata_yolo11n_edl_beta.json).
 2. Chuẩn bị `yolo11n.pt` và D-Fire. Trên máy mới, xem `python -m src.data_tools.prepare_dfire --help` rồi chạy `python -m src.data_tools.prepare_dfire --source "D:\D-Fire"` với đường dẫn thật. Giữ cấu trúc `data/{train,val,test}/{images,labels}/` theo [data.yaml](../../data.yaml).
 3. Kiểm tra [sửa nhãn](../../reports/eda/label_repairs.json), [danh sách validation](../../reports/eda/validation_split.json) và [rò rỉ giữa các tập](../../reports/eda/split_leakage_audit.json). Giữ các ảnh gần trùng trong cùng nhóm pHash. Không chia lại dữ liệu khi tái lập kết quả.
 
@@ -18,7 +18,7 @@ Dùng máy nhóm có GPU cho huấn luyện. Nếu chỉ cần xem kết quả h
 | Epoch tốt nhất theo mAP@50–95 validation | 76 | 76 |
 | Thư mục đầu ra mặc định | `runs/baseline/yolo11n/` | `runs/proposed/yolo11n_edl_beta/` |
 
-Nhánh Beta dùng trọng số KL, bằng chứng và nền bằng 1, tăng dần hệ số KL trong 10 epoch. Lần chạy đã báo cáo dùng batch 10, dừng ở epoch 86. Batch thực tế có thể thay đổi theo GPU. Xem [nhật ký Beta](../../reports/edl/results_yolo11n_edl_beta.csv) và [baseline](../../reports/baseline/results.csv).
+Nhánh Beta dùng trọng số KL, bằng chứng và nền bằng 1, tăng dần hệ số KL trong 10 epoch. Lần chạy đã báo cáo dùng batch 10, dừng ở epoch 86. Batch thực tế có thể thay đổi theo GPU. Xem [nhật ký Beta](../../reports/model/edl/results_yolo11n_edl_beta.csv) và [baseline](../../reports/model/baseline/results.csv).
 
 ## Chạy trên máy nhóm
 

@@ -26,7 +26,7 @@ test("gaps, rewinds and new sources clear previous votes", ()=>{
     assert.equal(window.observe("alert",3).alert_count,1);
 });
 
-const replay = "reports/e11a/with_risks/frames.csv";
+const replay = "reports/video/e11a/with_risks/frames.csv";
 test("reproduce E11a votes with no suppression of raw E8 alerts", {skip:!existsSync(replay)}, ()=>{
     const rows = readFileSync(replay,"utf8").trim().split(/\r?\n/);
     const fields = rows.shift().split(",");

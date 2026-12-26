@@ -13,7 +13,7 @@ Run Python from the repository root. No build step is required. Use an environme
 - `python -m src.run_e15` checks frozen results and generates report tables and plots.
 - `python src/train_baseline.py` trains the baseline using `configs/baseline_train.yaml` and local D-Fire data.
 - `python -m src.alert_risk --image data/val/images/AoF04430.jpg` prints the alert decision and box risks. It requires `runs/proposed/yolo11n_edl_beta/weights/best.pt`.
-- `python -m src.evaluate_risk --out runs/e6` evaluates E6 using the cached E1 detection CSV. Choose a fresh output directory. See `reports/e6/README.md` for CSV generation.
+- `python -m src.evaluate_risk --out runs/e6` evaluates E6 using the cached E1 detection CSV. Choose a fresh output directory. See `reports/model/e6/README.md` for CSV generation.
 
 ## Coding Style
 

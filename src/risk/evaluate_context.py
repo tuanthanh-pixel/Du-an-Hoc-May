@@ -128,7 +128,7 @@ def evaluate(data, cats, groups, fold, reference, repeats, e6_x):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--cache", type=Path, default=CACHE)
-    cli.add_argument("--reference", type=Path, default=ROOT / "reports/e7/scores.csv")
+    cli.add_argument("--reference", type=Path, default=ROOT / "reports/model/e7/scores.csv")
     cli.add_argument("--detections", type=Path, default=SOURCE)
     cli.add_argument("--out", type=Path, default=ROOT / "runs/e7b")
     args = cli.parse_args()

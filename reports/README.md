@@ -1,55 +1,48 @@
-# Dữ liệu dùng cho báo cáo cuối kỳ
+# Báo cáo Canh Rừng
 
-Cập nhật 26/12/2026. Mỗi bảng cần ghi rõ tập dữ liệu, seed, đơn vị đánh giá và cách chọn ngưỡng. Dùng dấu phẩy thập phân trong phần trình bày và giữ độ chính xác gốc trong CSV, JSON.
+**Bắt đầu với [báo cáo E15](e15/README.md)** để lấy kết luận, số liệu và giới hạn của YOLO11n + Beta EDL. Các bảng giữ độ chính xác gốc. Khi trích số liệu, ghi rõ tập dữ liệu, đơn vị đánh giá, seed và ngưỡng.
 
-## Kết quả hiện tại
+## Bảng và hình cho báo cáo cuối kỳ
 
-- [E15 · Mô hình, biểu đồ và giới hạn](e15/README.md)
-- [E14 · Mô phỏng chuyển nguồn](e14/README.md)
-- [E13 · Video, hai thiết bị và Telegram](e13/README.md)
+| Nội dung | Bảng | Biểu đồ |
+|---|---|---|
+| Phát hiện đối tượng trên validation, epoch tốt nhất | [Precision, recall và mAP](e15/detectors.csv) | [So sánh ba mô hình](e15/README.md) |
+| Khả năng xếp hạng hộp sai ở cùng confidence | [Conditional AUROC và khoảng tin cậy](e15/boxes.csv) | [Hộp từ confidence 0,25](e15/boxes.png) |
+| Cảnh báo trên ảnh và đối chứng | [Recall thực đạt, số báo giả và FPR](e15/alerts.csv) | [Validation](e15/validation.png) · [Test đã lọc](e15/test.png) |
+| Video và thời gian phản hồi | [Đo trên hai thiết bị](web/e13/README.md) · [Đổi nguồn](web/e14/README.md) | [534 mẫu video](video/e10/timeline.svg) · [Quy tắc thời gian](video/e11a/comparison.svg) |
 
-## Bảng chỉ đường
+Chạy `python -m src.run_e15` từ thư mục gốc để kiểm tra dữ liệu đã khóa và tạo lại ba bảng CSV, ba biểu đồ PNG. Dùng `python -m src.run_e13` để phát lại các quyết định video từ dữ liệu có sẵn. Hai lệnh này không huấn luyện và không gửi Telegram.
 
-| Nội dung | Nguồn chính |
+## Nguồn số liệu
+
+| Thư mục | Nội dung |
 |---|---|
-| Dữ liệu, nhãn và rò rỉ | [EDA](eda/eda.md), [danh sách ảnh validation](eda/validation_split.json), [đối chiếu pHash](eda/split_leakage_audit.json) |
-| Baseline YOLO11n | [Cấu hình và môi trường](baseline/experiment_metadata.json), [86 epoch](baseline/results.csv), [test đã chạy](baseline/test_metrics.json) |
-| EDL lần đầu, không học | [100 epoch mAP bằng 0](edl/results_yolo11n_edl_failed.csv), [nguyên nhân và cách sửa](../docs/model/alternative-methods.md) |
-| EDL lần 2 và lần 3 | [Chẩn đoán](edl/diagnose_score_function_yolo11n_edl-2.json), [91 epoch](edl/results_yolo11n_edl-3.csv), [test đã chạy](edl/test_metrics_yolo11n_edl.json) |
-| E1 Beta | [86 epoch](edl/results_yolo11n_edl_beta.csv), [so sánh ba mô hình](edl/uncertainty_analysis_val_e1.json), [bootstrap bộ lọc](edl/e1_alert_bootstrap_v2.json) |
-| E1 so với E1c | [Tổng hợp ba seed và giới hạn dữ liệu](edl/confidence_controlled_e1_e1c.md) |
-| E6 | [Ước lượng rủi ro ảnh nền, chỉ số và ngưỡng](e6/README.md) |
-| E7 | [Dự đoán lỗi từng hộp và Conditional AUROC](e7/README.md) |
-| E7b | [Ngữ cảnh giữa các hộp, rủi ro ảnh nền và kiểm tra cảnh báo](e7b/README.md) |
-| E8 | [Hiệu chỉnh ngưỡng theo nhóm và đánh giá cuối trên D-Fire đã lọc](e8/README.md) |
-| E8b | [Deep Ensemble và đóng góp riêng của độ bất đồng](e8b/README.md) |
-| E8c | [Độ bất đồng theo lớp, báo giả và ưu tiên kiểm tra ảnh](e8c/README.md) |
-| E8d | [Ngưỡng theo lớp, đóng góp của độ bất đồng và so sánh với E8](e8d/README.md) |
-| E8e | [MC-Dropout, khả năng phân biệt hộp sai và quyết định giữ E8](e8e/README.md) |
-| E10 | [Cảnh báo trên 20 video, báo giả và tốc độ xử lý](e10/README.md), [biểu đồ 534 mẫu](e10/timeline.svg) |
-| E11a | [So sánh 9 quy tắc cảnh báo và đóng góp của rủi ro hộp](e11a/README.md), [đối chiếu từng clip](e11a/box_risk_effects.csv) |
-| E11b | [Phân cấp cảnh báo trên 534 mẫu E11a](e11b/README.md) |
-| E11c | [Đối chiếu PyTorch và ONNX Runtime trên 128 ảnh, phân tích ngoại lệ Beta u](e11c/README.md) |
-| E11d | [Đối chiếu WebGPU với PyTorch và kiểm tra ảnh có hồ sơ màu ICC](e11d/README.md) |
-| E11e | [Kiểm tra website sau phát hành trên Cloudflare Pages](e11e/README.md) |
-| E12 | [Sự kiện và thông báo mô phỏng khi phát lại 20 clip](e12/README.md) |
+| `eda/` | [D-Fire và nhãn](eda/eda.md) · [Sửa nhãn](eda/label_repairs.json) · [Chia validation](eda/validation_split.json) · [Kiểm tra pHash](eda/split_leakage_audit.json) |
+| `model/` | [Baseline](model/baseline/results.csv) · [Beta EDL](model/edl/results_yolo11n_edl_beta.csv) · [Bất định E1](model/edl/uncertainty_analysis_val_e1.json) · [Rủi ro ảnh E6](model/e6/README.md) · [Rủi ro hộp E7](model/e7/README.md) |
+| `e7b/` | [Rủi ro hộp theo ngữ cảnh](e7b/README.md) · [Hệ số dùng trong demo](e7b/demo.json) |
+| `e8/` | [Hiệu chỉnh cảnh báo](e8/README.md) · [Cấu hình đã khóa](e8/locked.json) · [Hệ số dùng trong demo](e8/demo.json) · [Kết quả test](e8/test.json) |
+| `alternatives/` | [Ensemble E8b](alternatives/e8b/README.md) · [Bất đồng theo nhóm E8c](alternatives/e8c/README.md) · [Ngưỡng theo lớp E8d](alternatives/e8d/README.md) · [MC-Dropout E8e](alternatives/e8e/README.md) |
+| `video/` | [20 clip E10](video/e10/README.md) · [9 quy tắc E11a](video/e11a/README.md) · [Cảnh báo hai cấp E11b](video/e11b/README.md) |
+| `web/` | [ONNX E11c](web/e11c/README.md) · [WebGPU E11d](web/e11d/README.md) · [Cloudflare E11e](web/e11e/README.md) · [Thông báo E12](web/e12/README.md) · [Thiết bị E13](web/e13/README.md) · [Hàng đợi E14](web/e14/README.md) |
+| `e15/` | [Tổng hợp cuối kỳ](e15/README.md) và các bảng, hình dùng để trình bày |
 
-## Bảng phát hiện đối tượng trên validation
+## Đọc đúng kết quả
 
-Cùng YOLO11n 640 px, seed 3407. Lấy epoch tốt nhất theo mAP@50:95. Các chỉ số dưới đây được làm tròn đến 3 chữ số thập phân.
+- [Môi trường baseline](model/baseline/experiment_metadata.json) và [môi trường Beta](model/edl/edl_experiment_metadata_yolo11n_edl_beta.json) ghi cấu hình thực tế. Chọn checkpoint theo mAP@50–95 validation. Recall đối tượng, recall cảnh báo ảnh và tỷ lệ clip nhận thông báo có mẫu số khác nhau.
+- [Test baseline trước đây](model/baseline/test_metrics.json) và [test Dirichlet](model/edl/test_metrics_yolo11n_edl.json) dùng test gốc. E8 dùng 1.963 ảnh sau khi loại nhóm pHash nối với train hoặc validation. Dùng dữ liệu độc lập mới để kiểm chứng thay đổi sau lần đo này.
+- [Đối chứng BCE](model/edl/confidence_controlled_e1_e1c.md) chỉ có số liệu tổng hợp của E1c. [Bootstrap E1](model/edl/e1_alert_bootstrap_v2.json) và các phép so sánh E7b dùng quy tắc riêng. Xem [giới hạn](../docs/limitations.md) trước khi diễn giải đóng góp của EDL.
+- Khi cần giải thích các lần huấn luyện trước, xem [lượt baseline gián đoạn](model/baseline/first_attempt.json), [lịch sử ba lượt Dirichlet](../docs/model/alternative-methods.md) và [số liệu lượt thứ ba](model/edl/results_yolo11n_edl-3.csv). Các checkpoint định kỳ đã dọn trước đó chỉ có thể tạo lại bằng cách huấn luyện lại.
 
-| Mô hình | Epoch | Precision | Recall | mAP@50 | mAP@50:95 |
-|---|---:|---:|---:|---:|---:|
-| Baseline | 76 | 0,758 | 0,657 | 0,717 | 0,402 |
-| EDL Dirichlet lần 3 | 81 | 0,728 | 0,673 | 0,717 | 0,401 |
-| E1 Beta | 76 | 0,744 | 0,672 | 0,724 | 0,404 |
+## Tra cứu tệp đã lưu trữ
 
-Recall ở đây tính trên đối tượng. E6 tính recall cảnh báo trên ảnh. E7 kiểm tra khả năng phân biệt hộp đúng và hộp sai trên các hộp YOLO đã sinh. Không ghép ba loại chỉ số vào cùng một cột.
+[Danh sách 23 tệp](archive.csv) ghi đường dẫn cũ, dung lượng và SHA-256 của từng bản trong ZIP và Git. Các tệp chủ yếu là dự đoán chi tiết từ những thí nghiệm đã dừng. Bản Windows có thể dùng CRLF trong khi Git lưu LF.
 
-## Giới hạn và lưu trữ
+- Trên máy dọn mã, `runs/e15/reports_before_cleanup.zip` lưu toàn bộ 137 tệp ban đầu, gồm cả bốn tệp EDA cục bộ. Giải nén vào thư mục riêng khi cần đối chiếu.
+- Trên máy khác có lịch sử Git đầy đủ, lấy tệp theo cột `original_path` từ commit `ef7769e`. Ví dụ dưới đây xuất bảng dự đoán MC-Dropout vào một ZIP riêng. Dùng tên đầu ra mới để giữ các lần xuất trước.
 
-- Tập test ban đầu có 1.979 ảnh gần train và 385 ảnh gần validation. Hai nhóm có thể giao nhau. E6 và E7 chỉ sử dụng validation. E8 khóa cấu hình rồi đánh giá trên 1.963 ảnh sau khi loại các nhóm pHash nối với train hoặc validation. Mọi thay đổi dựa trên kết quả này cần một tập đánh giá độc lập mới.
-- E1c chưa có dự đoán theo hộp hoặc checkpoint tại máy này. Số liệu tổng hợp ba seed trong tài liệu gốc chưa được tái tính. Không sử dụng chúng như số liệu của E6 hoặc E7.
-- Baseline dừng trước epoch đầu chỉ còn [nhật ký](baseline_attempt.json). Khi dọn dự án, đã bỏ thư mục chạy dở và 29 checkpoint định kỳ của ba lần chạy EDL đã kết thúc. Giữ best.pt, last.pt và last_safe.pt của từng lần chạy EDL. Muốn phục hồi trạng thái tại một epoch trung gian đã xóa sẽ cần huấn luyện lại.
-- Đồ thị và hình ví dụ vẫn nằm trong runs/baseline/baseline_yolo11n_ket_qua/bieu_do, runs/proposed và runs/test_evaluation. CSV gốc của E1 nằm trong runs/uncertainty_analysis. Không xóa chúng khi cần tái lập. Xem [ghi chú dọn mã E15](../docs/README.md) để tra lại các script cũ.
-- Các bản sao JSON mới của baseline test và E1 bootstrap đã thay đường dẫn máy cá nhân bằng đường dẫn tương đối. Các giá trị đo được giữ nguyên.
+```powershell
+New-Item -ItemType Directory -Force -Path runs/e15 | Out-Null
+git archive --format=zip --output=runs/e15/mc10_original.zip ef7769e -- reports/e8e/validation/mc10_boxes.csv
+```
+
+Giữ các tệp dữ liệu gốc và checkpoint của nhóm trong `runs/` và `data/`. Tệp ZIP báo cáo chỉ chứa nội dung của `reports/` trước khi sắp xếp.

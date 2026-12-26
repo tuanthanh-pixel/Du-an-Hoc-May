@@ -24,7 +24,7 @@ Recall cảnh báo lấy số ảnh dương được báo và có ít nhất m�
 
 ## Hiệu chỉnh trên validation
 
-1. Dùng dự đoán của [Beta EDL](../model/training.md) để học [rủi ro ảnh E6](../../reports/e6/README.md). Đánh giá [đặc trưng hộp E7](../../reports/e7/README.md) và [ngữ cảnh E7b](../../reports/e7b/README.md) riêng. Mỗi báo cáo có lệnh tạo dữ liệu từ checkpoint.
+1. Dùng dự đoán của [Beta EDL](../model/training.md) để học [rủi ro ảnh E6](../../reports/model/e6/README.md). Đánh giá [đặc trưng hộp E7](../../reports/model/e7/README.md) và [ngữ cảnh E7b](../../reports/e7b/README.md) riêng. Mỗi báo cáo có lệnh tạo dữ liệu từ checkpoint.
 2. Chia 3.274 ảnh validation thành năm phần, giữ nguyên 2.090 nhóm pHash. Trong mỗi lượt, dùng hai phần để học, hai phần để hiệu chỉnh, một phần để đo.
 3. Chọn ngưỡng lớn nhất thỏa recall ảnh ≥ 90% và recall có trọng số ≥ 92%. Mỗi ảnh của nhóm kích thước n nhận trọng số 1/√n. E8 đạt recall 90,73% và FPR 2,33% khi gộp dự đoán ngoài phần học.
 4. Để chốt hệ thống, học trên phần 2, 3, 4 và hiệu chỉnh trên phần 0, 1. Khóa hệ số và ngưỡng trước khi đánh giá cuối. [Quy trình E8](../../reports/e8/README.md) ghi rõ các tệp đầu vào, cách lấy mẫu bootstrap và kết quả từng lớp.

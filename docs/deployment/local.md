@@ -42,7 +42,7 @@ Lệnh `--check` kiểm tra nội dung ba tệp bằng SHA-256. Nếu chuyển m
 
 Video, webcam và RTSP hiển thị **Cảnh báo ban đầu** ngay khi E8 báo. Nếu ít nhất một trong hai mẫu trước cũng báo, mẫu đang báo chuyển thành **Cảnh báo lặp lại**. Mẫu hiện tại dưới ngưỡng luôn giữ quyết định E8. Ảnh đơn chỉ dùng E8. Tua, phát lại, đổi nguồn hoặc khoảng cách mẫu trên 2 giây sẽ xóa phiếu cũ. Nhật ký giữ cả các đoạn đã xem trước khi tua.
 
-JSON giữ `decision` của E8 và thêm `alert_level`, `recent` (cũ đến mới), `alert_count`, `vote_2of3` và `sample_s` cho nguồn động. Với video, thời gian tính từ đầu clip. Với camera, `sample_s` dùng đồng hồ đơn điệu của trang và `time` là giờ địa phương. [Đối chiếu 534 mẫu E11a](../../reports/e11b/README.md) giải thích giới hạn của hai cấp.
+JSON giữ `decision` của E8 và thêm `alert_level`, `recent` (cũ đến mới), `alert_count`, `vote_2of3` và `sample_s` cho nguồn động. Với video, thời gian tính từ đầu clip. Với camera, `sample_s` dùng đồng hồ đơn điệu của trang và `time` là giờ địa phương. [Đối chiếu 534 mẫu E11a](../../reports/video/e11b/README.md) giải thích giới hạn của hai cấp.
 
 ### Camera RTSP tùy chọn
 
@@ -70,7 +70,7 @@ Xem [cách gộp sự kiện và đo số đợt báo](../evaluation/video.md) v
 - E8 xét ảnh khi có ứng viên từ 0,01. Điểm ảnh từ 0,6950797158 trở lên dẫn tới **Cảnh báo**. Điểm thấp hơn dẫn tới **Cần kiểm tra**. **Không có ứng viên** vẫn có thể là một lần bỏ sót.
 - Hộp hiển thị từ 0,25. E8 có thể cảnh báo khi chưa có hộp hiển thị. Độ tin cậy là điểm YOLO. Bất định là Beta u, tăng khi bằng chứng yếu. Rủi ro sai là ước lượng riêng của E7b. Hai chỉ số này có ý nghĩa khác nhau.
 - Kiểm tra ảnh `AoF04430.jpg` với cả [lệnh kiểm tra ảnh](../../src/alert_risk.py) và giao diện. Trên máy CPU hiện tại, E8 cảnh báo với một hộp lửa khoảng 68,9% và một hộp khói khoảng 64,5%. Đây là ví dụ minh họa.
-- [Số liệu E8](../../reports/e8/README.md) tính theo ảnh. [E10](../../reports/e10/README.md) và [E11a](../../reports/e11a/README.md) đánh giá thăm dò trên video ngắn. Chưa có mốc khởi phát để đo độ trễ phát hiện. Không dùng demo làm hệ thống báo cháy duy nhất.
+- [Số liệu E8](../../reports/e8/README.md) tính theo ảnh. [E10](../../reports/video/e10/README.md) và [E11a](../../reports/video/e11a/README.md) đánh giá thăm dò trên video ngắn. Chưa có mốc khởi phát để đo độ trễ phát hiện. Không dùng demo làm hệ thống báo cháy duy nhất.
 
 ## Kiểm thử nhẹ
 

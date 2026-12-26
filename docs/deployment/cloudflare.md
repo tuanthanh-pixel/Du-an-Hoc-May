@@ -1,6 +1,6 @@
 # Vận hành và phát hành Canh Rừng trên Cloudflare Pages
 
-[Trang chính](https://canh-rung.pages.dev/) · [Bản phát hành E14 đã kiểm tra](../../reports/e14/README.md) · [Hướng dẫn ONNX](onnx.md)
+[Trang chính](https://canh-rung.pages.dev/) · [Bản phát hành E14 đã kiểm tra](../../reports/web/e14/README.md) · [Hướng dẫn ONNX](onnx.md)
 
 Dự án Pages `canh-rung` dùng Direct Upload. `main` là nhánh phát hành trên Pages. Thao tác đẩy mã lên GitHub không tự cập nhật website. Phần tĩnh nằm ở `runs/e11d/site/`. Lệnh phát hành chạy từ thư mục gốc để Wrangler nhận cả `functions/` và `wrangler.toml`. Kiểm tra liên kết D1 và [cấu hình Telegram](telegram.md) khi dùng tính năng gửi thật.
 

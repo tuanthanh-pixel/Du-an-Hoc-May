@@ -7,7 +7,7 @@ npm.cmd ci --prefix src/web/browser --ignore-scripts --no-audit --no-fund
 python -m src.run_e11d --build-only
 ```
 
-[Đối chiếu PyTorch và ONNX](../../reports/e11c/README.md) · [Kết quả WebGPU](../../reports/e11d/README.md) · [Phát hành](cloudflare.md)
+[Đối chiếu PyTorch và ONNX](../../reports/web/e11c/README.md) · [Kết quả WebGPU](../../reports/web/e11d/README.md) · [Phát hành](cloudflare.md)
 
 ## E11c · Xuất và kiểm tra mô hình
 

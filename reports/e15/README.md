@@ -17,15 +17,15 @@ Mỗi dòng lấy epoch có mAP@50–95 cao nhất từ nhật ký cùng seed v�
 
 | Mô hình | Epoch | Precision | Recall | mAP@50 | mAP@50–95 |
 |---|---:|---:|---:|---:|---:|
-| [YOLO11n](../baseline/results.csv) | 76 | 75,79% | 65,68% | 71,73% | 40,19% |
-| [Dirichlet](../edl/results_yolo11n_edl-3.csv) | 81 | 72,82% | 67,30% | 71,73% | 40,14% |
-| [Beta EDL](../edl/results_yolo11n_edl_beta.csv) | 76 | 74,36% | 67,15% | 72,38% | 40,41% |
+| [YOLO11n](../model/baseline/results.csv) | 76 | 75,79% | 65,68% | 71,73% | 40,19% |
+| [Dirichlet](../model/edl/results_yolo11n_edl-3.csv) | 81 | 72,82% | 67,30% | 71,73% | 40,14% |
+| [Beta EDL](../model/edl/results_yolo11n_edl_beta.csv) | 76 | 74,36% | 67,15% | 72,38% | 40,41% |
 
 Beta tăng 0,22 điểm phần trăm mAP@50–95 so với baseline. Một lần huấn luyện mỗi cấu hình chưa đủ để kết luận mức tăng ổn định.
 
 ## 3. Độ bất định đóng góp gì?
 
-Trong [phân tích E1](../edl/uncertainty_analysis_val_e1.json), tương quan Pearson với `1 − confidence` giảm từ **0,99998** với vacuity Dirichlet xuống **0,5070** với Beta u. Hai tín hiệu ít trùng nhau hơn. AUROC của riêng Beta u trong các khoảng confidence chỉ đạt **0,5421**.
+Trong [phân tích E1](../model/edl/uncertainty_analysis_val_e1.json), tương quan Pearson với `1 − confidence` giảm từ **0,99998** với vacuity Dirichlet xuống **0,5070** với Beta u. Hai tín hiệu ít trùng nhau hơn. AUROC của riêng Beta u trong các khoảng confidence chỉ đạt **0,5421**.
 
 [E7b](../e7b/README.md) ghép hộp sai và đúng cùng lớp, cùng phần đánh giá, trong khoảng confidence rộng 0,01. Conditional AUROC đo khả năng xếp hộp sai ở mức rủi ro cao hơn. Mức 0,50 tương ứng ngẫu nhiên. Cách ghép cặp chặt hơn E1 nên cần so sánh trong cùng phép đo.
 
@@ -42,10 +42,10 @@ Với 6.407 cặp ở vùng hiển thị, mô hình kết hợp đạt **0,6387*
 | Phương án | Đúng / 1.942 | Báo giả / 1.332 | Nhận xét |
 |---|---:|---:|---|
 | [E8](../e8/README.md) | 1.762 | 31 | Recall 90,73%, FPR 2,33% |
-| [E8b D](../e8b/README.md) | 1.742 | 41 | Ensemble ba YOLO11n, recall 89,70% |
-| [E8c H](../e8c/README.md) | 1.745 | 50 | Thêm bất đồng theo nhóm, recall 89,86% |
-| [E8d K](../e8d/README.md) | 1.798 | 64 | Ngưỡng theo lớp, thêm 36 ảnh đúng và 33 báo giả |
-| [E8e MC10 E](../e8e/README.md) | 1.712 | 71 | MC-Dropout 10 lượt, recall 88,16% |
+| [E8b D](../alternatives/e8b/README.md) | 1.742 | 41 | Ensemble ba YOLO11n, recall 89,70% |
+| [E8c H](../alternatives/e8c/README.md) | 1.745 | 50 | Thêm bất đồng theo nhóm, recall 89,86% |
+| [E8d K](../alternatives/e8d/README.md) | 1.798 | 64 | Ngưỡng theo lớp, thêm 36 ảnh đúng và 33 báo giả |
+| [E8e MC10 E](../alternatives/e8e/README.md) | 1.712 | 71 | MC-Dropout 10 lượt, recall 88,16% |
 
 E8 có ít báo giả nhất trong các phương án đạt mục tiêu trên biểu đồ. E8b–E8e chỉ được so sánh trên validation. Chưa có đánh giá độc lập các phương án này.
 
@@ -63,15 +63,15 @@ Một số checkpoint từng được đo trên test gốc. Dữ liệu đã l�
 
 ## 6. Video và triển khai
 
-- [E11d](../e11d/README.md) ghi nhận WebGPU và PyTorch cùng quyết định trên 128/128 ảnh RGB. Đây là kiểm tra tính nhất quán giữa hai môi trường chạy.
-- [E13](../e13/README.md) phát lại 20 clip. Có thông báo trên 11/12 clip đã có khói hoặc lửa và 2/5 clip nền. Tách riêng 3 clip chưa rõ nhãn. Khi bắt buộc có hộp hiển thị, số clip dương có thông báo giảm xuống 9/12. Với 106,39 giây nền và thiếu mốc khởi phát, chưa thể kết luận về số báo giả mỗi giờ hay độ trễ phát hiện cháy.
+- [E11d](../web/e11d/README.md) ghi nhận WebGPU và PyTorch cùng quyết định trên 128/128 ảnh RGB. Đây là kiểm tra tính nhất quán giữa hai môi trường chạy.
+- [E13](../web/e13/README.md) phát lại 20 clip. Có thông báo trên 11/12 clip đã có khói hoặc lửa và 2/5 clip nền. Tách riêng 3 clip chưa rõ nhãn. Khi bắt buộc có hộp hiển thị, số clip dương có thông báo giảm xuống 9/12. Với 106,39 giây nền và thiếu mốc khởi phát, chưa thể kết luận về số báo giả mỗi giờ hay độ trễ phát hiện cháy.
 
 | Phiên E13 | Mẫu | Xử lý trung vị | p95 | Mẫu đầu | API nhận ảnh | Từ lấy mẫu tới phản hồi API, trung vị |
 |---|---:|---:|---:|---:|---:|---:|
-| [WASM](../e13/wasm_session.json) | 138 | 748,25 ms | 785,31 ms | 2,680 s | 4/4 | 3,303 s |
-| [WebGPU](../e13/webgpu_session.json) | 155 | 75,50 ms | 99,60 ms | 9,837 s | 5/5 | 2,833 s |
+| [WASM](../web/e13/wasm_session.json) | 138 | 748,25 ms | 785,31 ms | 2,680 s | 4/4 | 3,303 s |
+| [WebGPU](../web/e13/webgpu_session.json) | 155 | 75,50 ms | 99,60 ms | 9,837 s | 5/5 | 2,833 s |
 
-Hai máy và các đoạn phát khác nhau. Thời điểm điện thoại hiển thị tin chưa được đo. [E14](../e14/README.md) phát lại 293 mẫu với Telegram mô phỏng, xếp hàng thành công hai cảnh báo khi đổi nguồn, dự kiến 11 lượt gửi so với 9 lượt thực tế trong E13.
+Hai máy và các đoạn phát khác nhau. Thời điểm điện thoại hiển thị tin chưa được đo. [E14](../web/e14/README.md) phát lại 293 mẫu với Telegram mô phỏng, xếp hàng thành công hai cảnh báo khi đổi nguồn, dự kiến 11 lượt gửi so với 9 lượt thực tế trong E13.
 
 ## Tái lập
 

@@ -1,6 +1,6 @@
 # Đánh giá cảnh báo trên video
 
-[Đo trên video gốc](../../reports/e10/README.md) · [So sánh quy tắc thời gian](../../reports/e11a/README.md) · [Cảnh báo hai cấp](../../reports/e11b/README.md)
+[Đo trên video gốc](../../reports/video/e10/README.md) · [So sánh quy tắc thời gian](../../reports/video/e11a/README.md) · [Cảnh báo hai cấp](../../reports/video/e11b/README.md)
 
 Ứng dụng ghi sự kiện ngay khi mẫu đầu tiên báo. Mức lặp lại yêu cầu mẫu hiện tại và ít nhất một trong hai mẫu trước cùng báo. Ba mẫu yên lặng liên tiếp, thao tác tua, đổi nguồn hoặc khoảng cách mẫu vượt hai giây sẽ đóng đợt. [Cách gửi thông báo](../deployment/telegram.md) còn phụ thuộc khoảng chờ. Khi báo cáo cần phân biệt mẫu, đợt và thông báo.
 

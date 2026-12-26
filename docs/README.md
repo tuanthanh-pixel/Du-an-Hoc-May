@@ -28,7 +28,7 @@ Lệnh đầu dùng [thư viện phân tích và số liệu có sẵn](evaluati
 
 ## Tra cứu lịch sử
 
-Bản tổ chức lại E15 ngày 26/12/2026 giữ mã mô hình ở `src/`, công cụ dữ liệu ở `src/data_tools/`, hiệu chỉnh ở `src/risk/`, giao diện và ONNX ở `src/web/`. Kết quả nằm trong `reports/`. Các tệp huấn luyện lớn nằm trong `data/` và `runs/` trên máy nhóm.
+Bản tổ chức lại E15 ngày 26/12/2026 giữ mã mô hình ở `src/`, công cụ dữ liệu ở `src/data_tools/`, hiệu chỉnh ở `src/risk/`, giao diện và ONNX ở `src/web/`. [Mục lục báo cáo](../reports/README.md) liệt kê các bảng, hình và cách tra lại tệp trung gian theo đường dẫn cũ. Các tệp huấn luyện lớn nằm trong `data/` và `runs/` trên máy nhóm.
 
 Dùng `git show 6cead5c:docs/e15.md` để xem bảng đường dẫn trước khi gộp tài liệu. Dùng `git show 8c60360:src/run_e8e.py` để xem ví dụ về mã đã dừng. Bản sao `runs/e15/pre_cleanup.zip` chỉ có trên máy dọn mã và chứa cả các script E1 chưa từng commit.
 

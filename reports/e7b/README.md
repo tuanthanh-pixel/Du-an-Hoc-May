@@ -1,10 +1,10 @@
 # E7b · Dùng ngữ cảnh giữa các hộp để dự đoán lỗi
 
-Ngày 23/12/2026. Thử nghiệm trên D-Fire validation với checkpoint YOLO11n E1 Beta seed 3407, ảnh 640 px. Giữ nguyên 25.679 hộp, 3.274 ảnh, 2.090 nhóm pHash và năm phần đánh giá của [E7](../e7/README.md). Chưa dùng test.
+Ngày 23/12/2026. Thử nghiệm trên D-Fire validation với checkpoint YOLO11n E1 Beta seed 3407, ảnh 640 px. Giữ nguyên 25.679 hộp, 3.274 ảnh, 2.090 nhóm pHash và năm phần đánh giá của [E7](../model/e7/README.md). Chưa dùng test.
 
 ## Quyết định cho demo
 
-Dùng **joint_u** để trả về `fp_risk` vì mô hình này xếp hạng tốt nhất trong các phương án đã thử ở vùng hiển thị từ confidence 0,25 và khi so lỗi trên ảnh nền với hộp đúng. Giữ nguyên [E6](../e6/README.md) cho quyết định cảnh báo. Không loại hộp bằng điểm rủi ro. Mô hình mới vượt mốc 0,60 theo ước lượng điểm chung, nhưng khoảng tin cậy vẫn bao gồm 0,60. Cần kiểm chứng trên dữ liệu độc lập.
+Dùng **joint_u** để trả về `fp_risk` vì mô hình này xếp hạng tốt nhất trong các phương án đã thử ở vùng hiển thị từ confidence 0,25 và khi so lỗi trên ảnh nền với hộp đúng. Giữ nguyên [E6](../model/e6/README.md) cho quyết định cảnh báo. Không loại hộp bằng điểm rủi ro. Mô hình mới vượt mốc 0,60 theo ước lượng điểm chung, nhưng khoảng tin cậy vẫn bao gồm 0,60. Cần kiểm chứng trên dữ liệu độc lập.
 
 ## Khả năng nhận biết hộp sai
 
@@ -49,12 +49,12 @@ So E6 với quy tắc dùng giá trị lớn nhất của 1 − fp_risk trong �
 
 ## Chạy lại
 
-Từ thư mục gốc, dùng cache `runs/e7/boxes.npz`, CSV E1 `runs/uncertainty_analysis/e1_detection_details.csv` và [điểm E7](../e7/scores.csv). Nếu thiếu, xem cách tạo trong báo cáo E6 và E7. Bộ đánh giá kiểm tra sự khớp nhau của các hàng trước khi học. Dùng thư mục đầu ra mới.
+Từ thư mục gốc, dùng cache `runs/e7/boxes.npz`, CSV E1 `runs/uncertainty_analysis/e1_detection_details.csv` và [điểm E7](../model/e7/scores.csv). Nếu thiếu, xem cách tạo trong báo cáo E6 và E7. Bộ đánh giá kiểm tra sự khớp nhau của các hàng trước khi học. Dùng thư mục đầu ra mới.
 
 ```powershell
 python -m src.risk.evaluate_context --out runs/e7b
-python -m src.alert_risk --image data/val/images/AoF04430.jpg --model reports/e6/demo.json
-python -m src.alert_risk --image data/val/images/AoF04430.jpg --model reports/e6/demo.json --box-model reports/e7/demo.json
+python -m src.alert_risk --image data/val/images/AoF04430.jpg --model reports/model/e6/demo.json
+python -m src.alert_risk --image data/val/images/AoF04430.jpg --model reports/model/e6/demo.json --box-model reports/model/e7/demo.json
 ```
 
 Demo E7b dùng mô hình giữ lại phần 0. Ảnh AoF04430.jpg có fp_risk khoảng 0,1118 cho lửa và 0,1919 cho khói. Ảnh nền AoF02898.jpg vẫn bị báo giả dù fp_risk của hộp khói là 0,4646. Demo chỉ in JSON.

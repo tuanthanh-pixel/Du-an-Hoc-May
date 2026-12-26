@@ -32,7 +32,7 @@ def detectors():
     for label, path in [("YOLO11n", "baseline/results.csv"),
                         ("Dirichlet", "edl/results_yolo11n_edl-3.csv"),
                         ("Beta", "edl/results_yolo11n_edl_beta.csv")]:
-        best = max(read_csv(path), key=lambda r: float(r["metrics/mAP50-95(B)"]))
+        best = max(read_csv(f"model/{path}"), key=lambda r: float(r["metrics/mAP50-95(B)"]))
         rows.append(dict(model=label, epoch=int(best["epoch"]),
                          precision=float(best["metrics/precision(B)"]),
                          recall=float(best["metrics/recall(B)"]),
@@ -107,7 +107,7 @@ def alerts():
     for name, label in POLICIES.items():
         append("validation", label, validation[name])
     for stage, policies in (("e8b", "DE"), ("e8c", "FGH"), ("e8e", "E")):
-        data = read_json(f"{stage}/validation/metrics.json")
+        data = read_json(f"alternatives/{stage}/metrics.json")
         require((data["split"], data["images"], data["groups"]) ==
                 ("validation", len(val), len(groups)), f"Wrong split for {stage}")
         if stage == "e8b":
@@ -117,7 +117,7 @@ def alerts():
         for policy in policies:
             label = "E8e · MC10 E" if stage == "e8e" else f"E8{stage[-1]} · {policy}"
             append("validation", label, data["policies"][policy])
-    for row in read_csv("e8d/validation_summary.csv"):
+    for row in read_csv("alternatives/e8d/validation_summary.csv"):
         if row["policy"] in ("I", "J", "K", "L"):
             append("validation", "E8d · " + row["policy"], dict(row, recall=row["image_recall"]))
     return sorted(rows, key=lambda row: row["model"].startswith("E8e"))

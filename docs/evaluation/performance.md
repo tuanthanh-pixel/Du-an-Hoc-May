@@ -1,6 +1,6 @@
 # Đo hiệu năng và thời gian phản hồi
 
-[Hai phiên thiết bị E13](../../reports/e13/README.md) · [Mô phỏng đổi nguồn E14](../../reports/e14/README.md)
+[Hai phiên thiết bị E13](../../reports/web/e13/README.md) · [Mô phỏng đổi nguồn E14](../../reports/web/e14/README.md)
 
 Trang chính đã cập nhật [cơ chế đổi nguồn E14](../deployment/telegram.md). Khi phát lại E13 ngoại tuyến, kịch bản liên tục vẫn dùng quy tắc giữ khoảng chờ cũ để tái lập số liệu.
 
@@ -30,7 +30,7 @@ python -m unittest discover -s tests -p test_e13.py -v
 node --test tests/test_e11b.js tests/test_e11d.mjs tests/test_e12.js tests/test_e12b.mjs tests/test_e13.js
 ```
 
-Lệnh đầu ghi `runs/e13/replay.json`. So sánh với [báo cáo E13](../../reports/e13/README.md). Độ trễ gửi thật phải lấy từ phiên trình duyệt. Không trộn số đo cũ với đồng hồ máy đang phát lại.
+Lệnh đầu ghi `runs/e13/replay.json`. So sánh với [báo cáo E13](../../reports/web/e13/README.md). Độ trễ gửi thật phải lấy từ phiên trình duyệt. Không trộn số đo cũ với đồng hồ máy đang phát lại.
 
 ## Tải trước và hàng đợi khi đổi nguồn
 

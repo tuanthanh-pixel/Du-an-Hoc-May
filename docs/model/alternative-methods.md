@@ -8,11 +8,11 @@ Ba lần huấn luyện Dirichlet đã giúp nhóm xác định các lỗi trư�
 
 | Lượt | mAP@50–95 validation | Phát hiện và thay đổi |
 |---|---:|---|
-| [Lần 1](../../reports/edl/results_yolo11n_edl_failed.csv) | 0 | Anchor nền kéo logit lớp xuống thấp. Nhóm sửa BCE theo nhãn chất lượng trên mọi anchor và dùng validator đọc được đầu ra EDL. |
-| [Lần 2](../../reports/edl/diagnose_score_function_yolo11n_edl-2.json) | 0,226 | Khi ít bằng chứng, xác suất hậu nghiệm gần 0,5 khiến bộ gán nhãn khó phân biệt anchor. Chỉ thay điểm suy luận hầu như không thay đổi mAP. |
-| [Lần 3](../../reports/edl/results_yolo11n_edl-3.csv) | 0,401 | Dùng sigmoid cho bộ gán nhãn. Khả năng phát hiện gần baseline nhưng vacuity vẫn gần trùng 1 − confidence. |
+| [Lần 1](../../reports/model/edl/results_yolo11n_edl_failed.csv) | 0 | Anchor nền kéo logit lớp xuống thấp. Nhóm sửa BCE theo nhãn chất lượng trên mọi anchor và dùng validator đọc được đầu ra EDL. |
+| [Lần 2](../../reports/model/edl/diagnose_score_function_yolo11n_edl-2.json) | 0,226 | Khi ít bằng chứng, xác suất hậu nghiệm gần 0,5 khiến bộ gán nhãn khó phân biệt anchor. Chỉ thay điểm suy luận hầu như không thay đổi mAP. |
+| [Lần 3](../../reports/model/edl/results_yolo11n_edl-3.csv) | 0,401 | Dùng sigmoid cho bộ gán nhãn. Khả năng phát hiện gần baseline nhưng vacuity vẫn gần trùng 1 − confidence. |
 
-[Beta EDL](uncertainty.md) tách nhánh bằng chứng ra khỏi logit dùng cho phát hiện. Đối chứng E1c dùng nhánh phụ BCE. Nhóm chỉ có [kết quả tổng hợp ba seed](../../reports/edl/confidence_controlled_e1_e1c.md) của E1c, thiếu dự đoán từng hộp để so sánh ghép cặp.
+[Beta EDL](uncertainty.md) tách nhánh bằng chứng ra khỏi logit dùng cho phát hiện. Đối chứng E1c dùng nhánh phụ BCE. Nhóm chỉ có [kết quả tổng hợp ba seed](../../reports/model/edl/confidence_controlled_e1_e1c.md) của E1c, thiếu dự đoán từng hộp để so sánh ghép cặp.
 
 ## So sánh E8b đến E8e
 
@@ -21,10 +21,10 @@ Cùng 1.942 ảnh dương và 1.332 ảnh nền thuộc 2.090 nhóm pHash, năm 
 | Phương án | Recall ảnh | Báo giả | FPR |
 |---|---:|---:|---:|
 | [E8 đang dùng](../../reports/e8/README.md) | 90,73% | 31 | 2,33% |
-| [E8b D](../../reports/e8b/README.md) | 89,70% | 41 | 3,08% |
-| [E8c H](../../reports/e8c/README.md) | 89,86% | 50 | 3,75% |
-| [E8d K](../../reports/e8d/README.md) | 92,58% | 64 | 4,80% |
-| [E8e MC10 E](../../reports/e8e/README.md) | 88,16% | 71 | 5,33% |
+| [E8b D](../../reports/alternatives/e8b/README.md) | 89,70% | 41 | 3,08% |
+| [E8c H](../../reports/alternatives/e8c/README.md) | 89,86% | 50 | 3,75% |
+| [E8d K](../../reports/alternatives/e8d/README.md) | 92,58% | 64 | 4,80% |
+| [E8e MC10 E](../../reports/alternatives/e8e/README.md) | 88,16% | 71 | 5,33% |
 
 ### E8b
 

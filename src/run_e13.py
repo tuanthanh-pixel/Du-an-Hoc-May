@@ -41,7 +41,7 @@ def summarize(rows):
 
 def evaluate():
     reports = ROOT / "reports"
-    source = reports / "e11a/risk_export"
+    source = reports / "video/e11a/risk_export"
     metrics = json.loads((source / "metrics.json").read_text(encoding="utf-8"))
     raw = (source / "frames.csv").read_bytes()
     clips, groups, has_risk, digest = read_tables(raw.replace(b"\r\n", b"\n"), metrics)
@@ -53,12 +53,12 @@ def evaluate():
     process = subprocess.run(["node", "src/web/replay.js"], cwd=ROOT, input=json.dumps(inputs),
                              capture_output=True, text=True, check=True)
     rows = json.loads(process.stdout)
-    reference = json.loads((reports / "e12/replay.json").read_text(encoding="utf-8"))
+    reference = json.loads((reports / "web/e12/replay.json").read_text(encoding="utf-8"))
     if len(rows["e8"]) != len(reference) or any(
             any(actual[k] != v for k, v in expected.items())
             for expected, actual in zip(reference, rows["e8"])):
         raise ValueError("E12 replay counts changed")
-    image_bytes = (reports / "e11d/rgb/by_image.csv").read_bytes().replace(b"\r\n", b"\n")
+    image_bytes = (reports / "web/e11d/rgb/by_image.csv").read_bytes().replace(b"\r\n", b"\n")
     images = list(csv.DictReader(image_bytes.decode("utf-8-sig").splitlines()))
     if len(images) != 128 or any(r["pt"] != r["browser"] or r["issues"] for r in images):
         raise ValueError("E11d RGB parity check failed")
