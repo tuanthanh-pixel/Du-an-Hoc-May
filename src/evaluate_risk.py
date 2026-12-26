@@ -13,7 +13,7 @@ from sklearn.model_selection import StratifiedGroupKFold
 
 from src.alert_risk import (CANDIDATE, DISPLAY, METHODS, ROOT, TARGETS, fit_model,
                             image_features, score)
-from src.split_validation import image_category, make_groups
+from src.data_tools.split_validation import image_category, make_groups
 
 SOURCE = ROOT / "runs/uncertainty_analysis/e1_detection_details.csv"
 EDA = ROOT / "reports/eda"

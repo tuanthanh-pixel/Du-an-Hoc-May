@@ -1,5 +1,7 @@
 # E8d · Cảnh báo riêng cho khói và lửa
 
+> Thử nghiệm đã dừng. Các lệnh dưới đây dùng mã ở commit `8c60360` trước khi dọn E15. Xem [kết quả](../reports/e8d/README.md) và [cấu trúc hiện tại](e15.md).
+
 ## Chạy trên máy nhóm
 
 Từ thư mục dự án đã chạy E8c, dùng lại môi trường Python cũ. Giữ hai tệp `runs/e8b/E8b_results.zip` và `runs/e8c/E8c_results.zip`. Chương trình cũng tìm ZIP trong `runs/` và thư mục gốc. Phần E8b có thể dùng bảng sẵn có trong `reports/e8b/validation/`. Không cần GPU, ảnh hay suy luận YOLO.

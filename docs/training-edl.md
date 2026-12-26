@@ -82,8 +82,7 @@ Giới hạn khi đọc bảng:
 ## Tái lập
 
 ```powershell
-python src/run_edl.py --device 0           # train, tự chạy tiếp nếu bị ngắt; ghi BAO_CAO_TIEN_DO_EDL.md
-python src/diagnose_edl.py --weights runs/proposed/yolo11n_edl-3/weights/best.pt
+python src/run_edl.py --variant dirichlet --device 0
 python src/evaluate_test.py --weights runs/proposed/yolo11n_edl-3/weights/best.pt --device 0 --name yolo11n_edl_test
 ```
 

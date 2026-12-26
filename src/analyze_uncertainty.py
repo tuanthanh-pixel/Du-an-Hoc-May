@@ -20,6 +20,7 @@ Không đọc tập test.
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import math
 import os
@@ -278,6 +279,8 @@ def main() -> None:
     print(f"Validation: {len(items)} ảnh, {pos.sum()} ảnh có khói/lửa, {(~pos).sum()} ảnh âm tính")
     report = {"split": "val", "images": len(items), "positive_images": int(pos.sum()),
               "negative_images": int((~pos).sum()), "imgsz": args.imgsz, "models": {}}
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
     if args.edl_beta == "auto":
         state = Path("runs/training_state_edl_beta.json")
         args.edl_beta = ""
@@ -292,10 +295,40 @@ def main() -> None:
         if not path.is_file():
             print(f"Bỏ qua {name}: không thấy {path}")
             continue
-        report["models"][name] = {"weights": str(path), **analyze(name, collect(path, items, args.imgsz, device, args.batch), pos)}
+        r = collect(path, items, args.imgsz, device, args.batch)
+        report["models"][name] = {"weights": str(path), **analyze(name, r, pos)}
+        if name == "edl_beta":
+            csv_path = out / "e1_detection_details.csv"
+            csv_path.parent.mkdir(parents=True, exist_ok=True)
+            with csv_path.open("w", newline="", encoding="utf-8-sig") as f:
+                writer = csv.DictWriter(f, fieldnames=[
+                    "image", "class_id", "confidence", "result", "alpha", "beta", "p", "u",
+                    "evidence_positive", "evidence_negative",
+                ])
+                writer.writeheader()
+                for i in range(len(r["conf"])):
+                    u = float(r["beta_u"][i])
+                    p = float(1 - r["beta_1-p"][i])
+                    if not np.isfinite(u) or not np.isfinite(p) or u <= 0:
+                        continue
+                    strength = 2.0 / u
+                    alpha = p * strength
+                    beta = (1 - p) * strength
+                    image_path = items[int(r["img"][i])][0]
+                    writer.writerow({
+                        "image": str(image_path),
+                        "class_id": int(r["cls"][i]),
+                        "confidence": float(r["conf"][i]),
+                        "result": "TP" if r["tp"][i] else "FP",
+                        "alpha": alpha,
+                        "beta": beta,
+                        "p": p,
+                        "u": u,
+                        "evidence_positive": alpha - 1,
+                        "evidence_negative": beta - 1,
+                    })
+            print(f"Đã lưu dữ liệu chi tiết: {csv_path}")
 
-    out = Path(args.out)
-    out.mkdir(parents=True, exist_ok=True)
     (out / "summary.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
 
     print("\n=== 1-2. Điểm bất định phân biệt detection SAI (FP) với ĐÚNG (TP) ===")

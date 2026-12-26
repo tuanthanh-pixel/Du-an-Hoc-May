@@ -1,5 +1,7 @@
 # E8c · Đánh giá độ bất đồng theo lớp và confidence
 
+> Thử nghiệm đã dừng. Các lệnh dưới đây dùng mã ở commit `8c60360` trước khi dọn E15. Xem [kết quả](../reports/e8c/README.md) và [cấu trúc hiện tại](e15.md).
+
 ## Chạy trên máy đã chạy E8b
 
 Dùng môi trường Python và thư mục dự án của E8b. Giữ nguyên `runs/e8b/E8b_results.zip`. Chương trình chỉ đọc ba bảng validation trong ZIP, không tải trọng số, chạy YOLO hoặc đọc ảnh.

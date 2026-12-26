@@ -1,0 +1,7 @@
+# Keep browser assets byte-identical across Windows and Linux builds.
+src/web/** text eol=lf
+reports/e15/*.csv text eol=lf
+
+# Collapse generated measurements by default in GitHub diffs.
+reports/**/*.csv linguist-generated=true
+reports/**/*.json linguist-generated=true

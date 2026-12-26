@@ -250,6 +250,9 @@ E8b_inputs.zip
 E8b_results.zip
 E8e_results.zip
 reports/eda/train_phash.json
+reports/eda/test_phash.json
+reports/eda/eda.json
+reports/eda/invalid_labels_review.jpg
 
 # E10 local evaluation files
 E10_inputs.zip

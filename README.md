@@ -1,7 +1,51 @@
 ﻿# Du-an-Hoc-May
 
-Tên đề tài: **Mô hình phát hiện sớm khói và cháy rừng dựa trên YOLO và Uncertainty-aware Learning**.
+**Mô hình phát hiện sớm khói và cháy rừng dựa trên YOLO và Uncertainty-aware Learning**.
 
 Dự án nghiên cứu phát hiện khói/lửa rừng từ ảnh hoặc video, đồng thời ước lượng độ bất định để xử lý các trường hợp dễ nhầm với mây, sương mù hoặc bụi.
 
-Tài liệu dự án và ghi chú các lỗi cần tránh được lưu trong thư mục [docs](docs/README.md).
+## Canh Rừng
+
+[Dùng thử trên trình duyệt](https://canh-rung.pages.dev/) · [Kết quả E15 và biểu đồ](reports/e15/README.md) · [Tài liệu](docs/README.md) · [Số liệu gốc](reports/README.md)
+
+YOLO11n + Beta EDL phát hiện khói và lửa. E8 quyết định cảnh báo theo ảnh. E7b tính rủi ro từng hộp. Trên tập test D-Fire đã lọc, recall cảnh báo đạt 95,91% và tỷ lệ báo giả trên ảnh nền là 2,17%. Website xử lý tại trình duyệt khi mở thẻ và cấp nguồn video.
+
+## Chạy từ thư mục gốc
+
+Bản Python cần checkpoint `runs/proposed/yolo11n_edl_beta/weights/best.pt` của nhóm. Cấu hình đã khóa ở `reports/e8/demo.json` và `reports/e7b/demo.json`. Xem [hướng dẫn local](docs/e9.md).
+
+```powershell
+python -m src.run_e9
+python -m src.alert_risk --image data/val/images/AoF04430.jpg
+```
+
+Mở [localhost:8765](http://127.0.0.1:8765) sau lệnh đầu. Chạy lệnh thứ hai trong terminal khác để kiểm tra một ảnh.
+
+Bản trình duyệt cần Node.js và `runs/e11c/E11c_inputs.zip`. Xem [hướng dẫn dựng web](docs/e11d.md), [phát hành](docs/e11e.md) và [Telegram](docs/e12b.md).
+
+```powershell
+npm.cmd ci --prefix src/web/browser --ignore-scripts
+python -m src.run_e11d --build-only
+```
+
+## Cấu trúc sau E15
+
+| Đường dẫn | Chức năng |
+|---|---|
+| `src/edl_beta.py`, `src/edl_model.py` | Nhánh Beta và các lớp dùng chung khi đọc checkpoint |
+| `src/train_edl.py`, `src/run_edl.py`, `configs/` | Huấn luyện Beta mặc định, cấu hình tại `edl_beta_train.yaml` |
+| `src/data_tools/` | Chuẩn bị D-Fire, xử lý nhãn và chia nhóm pHash |
+| `src/risk/`, `src/alert_risk.py`, `src/e8_runtime.py` | Hiệu chỉnh, đánh giá và chạy cảnh báo |
+| `src/web/ui/`, `src/web/browser/`, `functions/` | Giao diện, ONNX Runtime Web và API Pages |
+| `tests/`, `docs/`, `reports/` | Kiểm thử, quyết định kỹ thuật và kết quả từng giai đoạn |
+| `data/`, `runs/` | Dữ liệu, trọng số, các gói chuyển máy và đầu ra cục bộ |
+
+## Kiểm tra và tái lập
+
+```powershell
+python -m unittest discover -s tests -v
+node --test tests/test_e11b.js tests/test_e11d.mjs tests/test_e12.js tests/test_e12b.mjs tests/test_e13.js tests/test_e14.js
+python -m src.run_e15
+```
+
+Lệnh cuối tạo lại bảng và biểu đồ từ số liệu có sẵn. [Hướng dẫn E15](docs/e15.md) ghi các đường dẫn mới và cách tra cứu thử nghiệm đã dừng. Không hiệu chỉnh lại ngưỡng dựa trên kết quả test.

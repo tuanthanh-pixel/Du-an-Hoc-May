@@ -78,10 +78,10 @@ Kết quả, các lỗi đã sửa và bước tiếp theo của nhánh EDL nằ
 Mã tích hợp nằm trong `src/edl_model.py`; cấu hình pilot nằm trong `configs/edl_train.yaml`. Chạy trên máy có GPU, dataset và trọng số pretrained Ultralytics:
 
 ```powershell
-python src/train_edl.py --device 0
+python src/train_edl.py --variant dirichlet --device 0
 ```
 
-Run mặc định dùng cùng train/validation, seed và ảnh 640 px như baseline. KL weight 1.0 anneal trong 50 epoch là giá trị khảo sát ban đầu, chưa phải cấu hình tối ưu. Validation báo cáo thêm `edl_posterior_class_ece_iou50`, `edl_vacuity_error_auroc_iou50` và mean vacuity; checkpoint tốt nhất vẫn được chọn theo mAP@50:95. Có thể ghi đè pilot bằng `--kl-weight` và `--annealing-epochs`; chỉ chọn theo validation.
+Bản Dirichlet dùng cùng train/validation, seed và ảnh 640 px như baseline. KL weight 1.0 anneal trong 50 epoch là giá trị khảo sát ban đầu, chưa phải cấu hình tối ưu. Validation báo cáo thêm `edl_posterior_class_ece_iou50`, `edl_vacuity_error_auroc_iou50` và mean vacuity; checkpoint tốt nhất vẫn được chọn theo mAP@50:95. Có thể ghi đè pilot bằng `--kl-weight` và `--annealing-epochs`; chỉ chọn theo validation.
 
 Sau khi đã chốt checkpoint EDL bằng validation, đánh giá test bằng cùng evaluator:
 
@@ -89,10 +89,10 @@ Sau khi đã chốt checkpoint EDL bằng validation, đánh giá test bằng c�
 python src/evaluate_test.py --weights runs/proposed/yolo11n_edl/weights/best.pt --device 0
 ```
 
-Để suy luận ảnh/video và lưu uncertainty theo từng detection:
+Để kiểm tra ảnh với mô hình Beta đang dùng từ E15, chạy lệnh sau. Xem [E9](e9.md) để thử video.
 
 ```powershell
-python src/predict_edl.py --weights runs/proposed/yolo11n_edl/weights/best.pt --source path/to/image-or-video --device 0
+python -m src.alert_risk --image data/val/images/AoF04430.jpg
 ```
 
 Các test toán học cho evidence, KL, gradient và AUROC chạy bằng `python -m unittest discover -s tests -v`. Trên máy GPU, chạy thêm smoke test model thật trước khi train dài:

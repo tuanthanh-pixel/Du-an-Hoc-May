@@ -4,10 +4,10 @@ const assert=require("node:assert/strict");
 const {test}=require("node:test");
 const {readFileSync,existsSync}=require("node:fs");
 const {createHash}=require("node:crypto");
-const AlertWindow=require("../src/e9/temporal.js");
+const AlertWindow=require("../src/web/ui/temporal.js");
 const vm=require("node:vm");
-const {AlertEpisodes,TelegramQueue}=require("../src/e9/events.js");
-const {createBench}=require("../src/e11d/e13.js");
+const {AlertEpisodes,TelegramQueue}=require("../src/web/ui/events.js");
+const {createBench}=require("../src/web/browser/e13.js");
 const turn=()=>new Promise(resolve=>setImmediate(resolve));
 
 test("a new source is independent while seeking keeps the previous local cooldown",()=>{
@@ -106,7 +106,7 @@ test("file selection reuses in-flight preparation without dispatching a syntheti
             postMessage(data){messages.push(data);}
         }
     });
-    vm.runInContext(readFileSync("src/e11d/client.js","utf8"),context);
+    vm.runInContext(readFileSync("src/web/browser/client.js","utf8"),context);
     const ai=context.window.browserAI;
     assert.equal(messages.length,0);
     const preparing=ai.prepare();

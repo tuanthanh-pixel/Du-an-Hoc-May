@@ -9,8 +9,8 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-UI = ROOT / "src/e9"
-WEB = ROOT / "src/e11d"
+UI = ROOT / "src/web/ui"
+WEB = ROOT / "src/web/browser"
 ORT = WEB / "node_modules/onnxruntime-web"
 SITE = ROOT / "runs/e11d/site"
 MODEL = "e1_beta.onnx"
@@ -53,7 +53,7 @@ def viewer():
 def build(inputs, site=SITE):
     checked(inputs, INPUT_HASH)
     if not (ORT / "package.json").is_file():
-        raise ValueError("Run npm ci --prefix src/e11d --ignore-scripts first.")
+        raise ValueError("Run npm ci --prefix src/web/browser --ignore-scripts first.")
     if json.loads((ORT / "package.json").read_text(encoding="utf-8"))["version"] != "1.23.2":
         raise ValueError("Expected onnxruntime-web 1.23.2")
     with zipfile.ZipFile(inputs) as z:

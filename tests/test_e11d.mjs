@@ -1,8 +1,8 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import {decide, letterbox, nms} from "../src/e11d/detector.mjs";
-import {compare, summary} from "../src/e11d/compare.mjs";
+import {decide, letterbox, nms} from "../src/web/browser/detector.mjs";
+import {compare, summary} from "../src/web/browser/compare.mjs";
 import vm from "node:vm";
 
 const read = name=>fs.readFileSync(name,"utf8");
@@ -87,7 +87,7 @@ test("still images ignore display profiles and record the actual decode options"
         document:{createElement:()=>({getContext:()=>({})})},
         createImageBitmap:(blob,options)=>({blob,options})
     });
-    vm.runInContext(read("src/e11d/client.js"),ctx);
+    vm.runInContext(read("src/web/browser/client.js"),ctx);
     const {blob,options}=await ctx.window.browserAI.decodeImage(input);
     assert.equal(blob,input);
     assert.equal(options.colorSpaceConversion,"none");
@@ -110,7 +110,7 @@ test("worker transfer, GPU failure fallback and retry on the same image",async()
             terminate(){}
         }
     });
-    vm.runInContext(read("src/e11d/client.js"),ctx);
+    vm.runInContext(read("src/web/browser/client.js"),ctx);
     const result=await ctx.window.browserAI.predict({width:1,height:1});
     assert.equal(result.device,"wasm");
     assert.deepEqual(workers,[true,false]);

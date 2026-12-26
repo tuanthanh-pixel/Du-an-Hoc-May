@@ -50,7 +50,7 @@ def evaluate():
     inputs = {p: [dict(clip=c["clip"], kind=c["kind"], duration_s=c["duration_s"],
                        frames=replay(groups[c["clip"]], p)) for c in clips]
               for p in ("e8", "visible", "risk")}
-    process = subprocess.run(["node", "src/e13_replay.js"], cwd=ROOT, input=json.dumps(inputs),
+    process = subprocess.run(["node", "src/web/replay.js"], cwd=ROOT, input=json.dumps(inputs),
                              capture_output=True, text=True, check=True)
     rows = json.loads(process.stdout)
     reference = json.loads((reports / "e12/replay.json").read_text(encoding="utf-8"))

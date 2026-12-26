@@ -11,7 +11,7 @@ const alert=()=>({kind:"alert",origin:"Video",score:.91,id:crypto.randomUUID(),
 
 function fixture(t) {
     const db=new DatabaseSync(":memory:");
-    db.exec(readFileSync("src/e12b/schema.sql","utf8"));
+    db.exec(readFileSync("src/web/schema.sql","utf8"));
     t.after(()=>db.close());
     const env={TELEGRAM_BOT_TOKEN:"dummy",OPERATOR_KEY:code,TELEGRAM_CHAT_ID:"-123",
         ALERTS:{prepare(sql){

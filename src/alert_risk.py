@@ -112,8 +112,8 @@ def predict_frame(img, net, model, target, device="cpu", box_model=None):
     shown = result.pop("display_indices")
     h, w = img.shape[:2]
     if shown and box_model is not None:
-        from src.box_features import geometry, neck_vectors
-        from src.evaluate_boxes import box_inputs
+        from src.risk.box_features import geometry, neck_vectors
+        from src.risk.evaluate_boxes import box_inputs
 
         if box_model["candidate"] != CANDIDATE:
             raise ValueError("Box model and candidate threshold do not match")
@@ -125,7 +125,7 @@ def predict_frame(img, net, model, target, device="cpu", box_model=None):
             features = box_inputs(det[shown, 4], classes[shown], geo, neck)["neck"]
             error = expit(features @ box_model["coef"] + box_model["intercept"])
         elif box_model["method"] == "joint_u":
-            from src.box_context import predict_one
+            from src.risk.box_context import predict_one
 
             # Lower-scoring neighbors are still informative for the displayed boxes.
             keep = det[:, 4] >= CANDIDATE

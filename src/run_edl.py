@@ -4,9 +4,9 @@
     python src/run_edl.py            # train thật, hoặc chạy tiếp nếu đang dở
     python src/run_edl.py --status   # chỉ cập nhật báo cáo
     python src/run_edl.py --test     # đánh giá test một lần, chỉ khi train xong và validation ổn
-    Thêm --variant beta để chạy biến thể E1 (nhánh evidence Beta, src/edl_beta.py); trạng thái và báo cáo tách riêng.
+    Mặc định chạy E1 Beta. Dùng --variant dirichlet để đối chiếu với mô hình cũ.
 
-Cấu hình, mô hình và metadata vẫn do src/train_edl.py và configs/edl_train.yaml quyết định.
+Cấu hình chính nằm trong configs/edl_beta_train.yaml.
 Trừ --test, chỉ dùng train/validation.
 """
 from __future__ import annotations
@@ -27,7 +27,7 @@ os.chdir(ROOT)  # data.yaml dùng đường dẫn tương đối
 sys.path.insert(0, str(ROOT))
 os.environ.setdefault("YOLO_CONFIG_DIR", str(ROOT / "runs" / ".ultralytics"))
 _pre = argparse.ArgumentParser(add_help=False)
-_pre.add_argument("--variant", choices=("dirichlet", "beta"), default="dirichlet")
+_pre.add_argument("--variant", choices=("dirichlet", "beta"), default="beta")
 VARIANT = _pre.parse_known_args()[0].variant
 BETA = VARIANT == "beta"
 REPORT = ROOT / ("BAO_CAO_TIEN_DO_EDL_BETA.md" if BETA else "BAO_CAO_TIEN_DO_EDL.md")
@@ -211,7 +211,7 @@ def main() -> None:
     ap.add_argument("--status", action="store_true")
     ap.add_argument("--mini", action="store_true")
     ap.add_argument("--test", action="store_true")
-    ap.add_argument("--variant", choices=("dirichlet", "beta"), default="dirichlet")
+    ap.add_argument("--variant", choices=("dirichlet", "beta"), default=VARIANT)
     args, passthrough = ap.parse_known_args()  # tham số còn lại chuyển cho train_edl.py
     if args.status:
         write_report()

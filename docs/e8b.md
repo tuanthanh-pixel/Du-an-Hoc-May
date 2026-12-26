@@ -1,5 +1,7 @@
 # Chạy E8b trên máy GPU
 
+> Thử nghiệm đã dừng. Các lệnh dưới đây dùng mã ở commit `8c60360` trước khi dọn E15. Xem [kết quả](../reports/e8b/README.md) và [cấu trúc hiện tại](e15.md).
+
 Chuẩn bị môi trường Python 3.10–3.13 có PyTorch và torchvision hỗ trợ CUDA. Có thể dùng môi trường E1. Từ thư mục gốc của repo trên máy GPU, chuyển sang nhánh E8b.
 
 ```powershell

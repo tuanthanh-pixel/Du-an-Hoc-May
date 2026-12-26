@@ -1,5 +1,7 @@
 # E8e · Thử MC-Dropout với một lượt fine-tune
 
+> Thử nghiệm đã dừng. Các lệnh dưới đây dùng mã ở commit `8c60360` trước khi dọn E15. Xem [kết quả](../reports/e8e/README.md) và [cấu trúc hiện tại](e15.md).
+
 ## Chạy trên máy GPU của nhóm
 
 Trong thư mục dự án đã chạy E8b, dùng lại môi trường PyTorch CUDA và Ultralytics 8.4.239. Giữ nguyên D-Fire train/val, `yolo11n.pt`, bảng pHash và baseline seed 3407 trong `runs/baseline/baseline_yolo11n_ket_qua/best.pt`. Nếu thiếu trọng số hoặc bảng pHash, đặt lại `E8b_inputs.zip` cạnh `data.yaml`. Không cần các gói kết quả E8b–E8d.

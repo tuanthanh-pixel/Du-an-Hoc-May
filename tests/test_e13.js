@@ -3,11 +3,11 @@ const assert=require("node:assert/strict");
 const {test}=require("node:test");
 const vm=require("node:vm");
 const {readFileSync}=require("node:fs");
-const {createBench}=require("../src/e11d/e13.js");
-const {replay}=require("../src/e13_replay.js");
+const {createBench}=require("../src/web/browser/e13.js");
+const {replay}=require("../src/web/replay.js");
 
 test("the measuring panel requires opt-in and exports a bounded, local JSON report",async()=>{
-    const code=readFileSync("src/e11d/e13.js","utf8");
+    const code=readFileSync("src/web/browser/e13.js","utf8");
     const off={window:{},location:{search:"?device=wasm"}};
     vm.runInNewContext(code,{...off,URLSearchParams});
     assert.equal(off.window.e13,undefined);
