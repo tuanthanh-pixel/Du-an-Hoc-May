@@ -1,0 +1,230 @@
+{
+  "segments": [
+    {
+      "segment": 2,
+      "mode": "video",
+      "samples": 28,
+      "devices": {
+        "wasm": {
+          "processing_ms": {
+            "n": 28,
+            "p50": 748.75,
+            "p95": 786.035,
+            "max": 2679.6
+          },
+          "worker_ms": {
+            "n": 28,
+            "p50": 731.5,
+            "p95": 757.02,
+            "max": 869.7
+          }
+        }
+      },
+      "first_processing_ms": 2679.6,
+      "observed_hz": 0.8653,
+      "capture_gap_ms": {
+        "n": 27,
+        "p50": 1091.5,
+        "p95": 1108.28,
+        "max": 3802.5
+      },
+      "alerts": 0,
+      "notices": {
+        "none": 28
+      }
+    },
+    {
+      "segment": 4,
+      "mode": "video",
+      "samples": 28,
+      "devices": {
+        "wasm": {
+          "processing_ms": {
+            "n": 28,
+            "p50": 747.35,
+            "p95": 778.53,
+            "max": 814
+          },
+          "worker_ms": {
+            "n": 28,
+            "p50": 737.0,
+            "p95": 757.3,
+            "max": 771.6
+          }
+        }
+      },
+      "first_processing_ms": 814,
+      "observed_hz": 0.9246,
+      "capture_gap_ms": {
+        "n": 27,
+        "p50": 1086.5,
+        "p95": 1109.32,
+        "max": 1901.7
+      },
+      "alerts": 6,
+      "notices": {
+        "none": 27,
+        "sent_photo": 1
+      }
+    },
+    {
+      "segment": 6,
+      "mode": "video",
+      "samples": 39,
+      "devices": {
+        "wasm": {
+          "processing_ms": {
+            "n": 39,
+            "p50": 748.6,
+            "p95": 785.35,
+            "max": 927
+          },
+          "worker_ms": {
+            "n": 39,
+            "p50": 732.9,
+            "p95": 768.66,
+            "max": 808.5
+          }
+        }
+      },
+      "first_processing_ms": 927,
+      "observed_hz": 0.9246,
+      "capture_gap_ms": {
+        "n": 38,
+        "p50": 1095.15,
+        "p95": 1108.29,
+        "max": 2001.3
+      },
+      "alerts": 31,
+      "notices": {
+        "none": 37,
+        "sent_photo": 2
+      }
+    },
+    {
+      "segment": 8,
+      "mode": "video",
+      "samples": 18,
+      "devices": {
+        "wasm": {
+          "processing_ms": {
+            "n": 18,
+            "p50": 748.95,
+            "p95": 792.785,
+            "max": 899.8
+          },
+          "worker_ms": {
+            "n": 18,
+            "p50": 727.15,
+            "p95": 749.515,
+            "max": 756.4
+          }
+        }
+      },
+      "first_processing_ms": 899.8,
+      "observed_hz": 0.9035,
+      "capture_gap_ms": {
+        "n": 17,
+        "p50": 1089.1,
+        "p95": 1285.76,
+        "max": 2001.2
+      },
+      "alerts": 18,
+      "notices": {
+        "none": 17,
+        "cooldown": 1
+      }
+    },
+    {
+      "segment": 10,
+      "mode": "video",
+      "samples": 25,
+      "devices": {
+        "wasm": {
+          "processing_ms": {
+            "n": 25,
+            "p50": 744.7,
+            "p95": 781.02,
+            "max": 868
+          },
+          "worker_ms": {
+            "n": 25,
+            "p50": 725.7,
+            "p95": 747.08,
+            "max": 766.5
+          }
+        }
+      },
+      "first_processing_ms": 868,
+      "observed_hz": 0.909,
+      "capture_gap_ms": {
+        "n": 24,
+        "p50": 1091.3,
+        "p95": 1109.345,
+        "max": 1901.1
+      },
+      "alerts": 25,
+      "notices": {
+        "none": 24,
+        "sent_photo": 1
+      }
+    }
+  ],
+  "telegram": {
+    "test_text": {
+      "attempts": 0,
+      "accepted": 0,
+      "states": {},
+      "accepted_request_ms": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "accepted_capture_to_response_ms": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    "alert_text": {
+      "attempts": 0,
+      "accepted": 0,
+      "states": {},
+      "accepted_request_ms": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "accepted_capture_to_response_ms": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    "alert_photo": {
+      "attempts": 4,
+      "accepted": 4,
+      "states": {
+        "sent_photo": 4
+      },
+      "accepted_request_ms": {
+        "n": 4,
+        "p50": 2524.0,
+        "p95": 2794.26,
+        "max": 2840.4
+      },
+      "accepted_capture_to_response_ms": {
+        "n": 4,
+        "p50": 3303.1,
+        "p95": 3584.37,
+        "max": 3632.4
+      }
+    }
+  },
+  "dropped_samples": 0,
+  "dropped_requests": 0
+}
