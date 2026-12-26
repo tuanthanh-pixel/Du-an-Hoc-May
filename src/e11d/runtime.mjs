@@ -5,10 +5,11 @@ ort.env.wasm.numThreads = 1;
 ort.env.wasm.proxy = false;
 ort.env.wasm.wasmPaths = new URL("./", import.meta.url).href;
 
-export async function createDetector(bytes, config, preferGPU, status=()=>{}) {
+export async function createDetector(bytes, config, preferGPU, status=()=>{}, wasm) {
     const hash = await crypto.subtle.digest("SHA-256", bytes);
     const actual = Array.from(new Uint8Array(hash), b=>b.toString(16).padStart(2,"0")).join("");
     if (actual !== config.sha256) throw Error("Mô hình không khớp với phiên bản đã kiểm tra.");
+    if (wasm) ort.env.wasm.wasmBinary=wasm;
     let session, device;
     async function load(provider) {
         status(provider==="webgpu" ? "Khởi tạo WebGPU" : "Khởi tạo WASM");
@@ -21,6 +22,7 @@ export async function createDetector(bytes, config, preferGPU, status=()=>{}) {
         } catch (error) { console.warn("WebGPU",error); }
     }
     if (!session) await load("wasm");
+    if (wasm) delete ort.env.wasm.wasmBinary;
     const run = async x => {
         const output = await session.run({images:x});
         const tensor = output.predictions;
@@ -30,6 +32,7 @@ export async function createDetector(bytes, config, preferGPU, status=()=>{}) {
         } finally { tensor?.dispose(); }
     };
     return {
+        get device() { return device; },
         async predict(rgba, width, height) {
             const start = performance.now();
             const shape = letterbox(rgba,width,height);

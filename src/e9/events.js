@@ -3,6 +3,9 @@
 // E12 observes E8/E11b decisions. The cooldown is independent of video position.
 class AlertEpisodes {
     constructor() {
+        this.newSource();
+    }
+    newSource() {
         this.lastNotification=-Infinity;
         this.reset();
     }
@@ -77,6 +80,7 @@ function savedEvents(db,operation,event) {
 }
 
 const deliveryLabels={
+    cancelled:"Đã hủy tin chờ", expired:"Tin đã quá thời gian chờ", queued:"Đang chờ gửi Telegram",
     simulation_only:"Mô phỏng", sent:"Đã gửi Telegram", sent_photo:"Đã gửi Telegram kèm ảnh",
     limited:"Đã chặn gửi trùng hoặc đang chờ 30 giây", rejected:"Telegram từ chối. Kiểm tra bot và quyền gửi",
     unknown:"Chưa xác nhận được kết quả. Kiểm tra Telegram", unauthorized:"Mã vận hành không hợp lệ",
@@ -84,13 +88,73 @@ const deliveryLabels={
     invalid:"Dữ liệu không hợp lệ", size:"Ảnh quá lớn", failed:"Không gửi được thông báo"
 };
 
+// Only live, opted-in events can wait. Timers and consent never survive a reload.
+class TelegramQueue {
+    constructor(update) {
+        this.update=update;
+        this.pending=new Map();
+        this.version=0;
+        this.next=0;
+    }
+    cancel() {
+        this.version++;
+        for (const done of [...this.pending.values()]) done(false);
+    }
+    display() {
+        const seconds=Math.max(0,Math.ceil((this.next-Date.now())/1000));
+        this.update(this.pending.size,seconds);
+    }
+    wait(id,deadline) {
+        return new Promise(resolve=>{
+            const finish=allowed=>{
+                clearInterval(timer);
+                this.pending.delete(id);
+                this.display();
+                resolve(allowed);
+            };
+            const timer=setInterval(()=>{
+                if (Date.now()>=Math.min(this.next,deadline)) finish(true);
+                else this.display();
+            },500);
+            this.pending.set(id,finish);
+            this.display();
+        });
+    }
+    async deliver(event,version,allowed,send,queued) {
+        const deadline=event.timestamp+60000;
+        let retried=false,deferred=false;
+        while (version===this.version && allowed()) {
+            if (Date.now()>=deadline) return "expired";
+            if (Date.now()<this.next) {
+                deferred=true;
+                queued();
+                if (!await this.wait(event.id,deadline)) return "cancelled";
+                continue;
+            }
+            // Claim a slot synchronously, even when several timers wake together.
+            this.next=Date.now()+30000;
+            const result=await send(deferred);
+            if (retried || result.code!=="limited" || !Number.isInteger(result.retryAfter) ||
+                result.retryAfter<1 || result.retryAfter>30) return result.code;
+            retried=true;
+            this.next=Date.now()+result.retryAfter*1000+250;
+        }
+        return "cancelled";
+    }
+}
+
 function mountTelegram(byId) {
     const info=byId("botInfo"), login=byId("botLogin"), controls=byId("botControls");
     const key=byId("operatorKey"), auto=byId("botAuto"), photo=byId("botPhoto");
     const connect=byId("connectBot"), test=byId("botTest");
     const status=message=>{ byId("botStatus").textContent=message; };
     const available=window.location?.origin==="https://canh-rung.pages.dev";
-    let session=null;
+    const queue=new TelegramQueue((count,seconds)=>{
+        byId("outbox").hidden=!count;
+        byId("outboxText").textContent=count+" tin chờ · Lượt gửi tiếp theo sau khoảng "+seconds+" giây. Giữ thẻ mở.";
+    });
+    byId("cancelQueue").onclick=()=>queue.cancel();
+    let session=null, photoVersion=0;
     async function request(code,event,jpeg) {
         try {
             const body=new FormData();
@@ -100,6 +164,7 @@ function mountTelegram(byId) {
                 headers:{Authorization:"Bearer "+code},signal:AbortSignal.timeout(15000)});
             const result=await response.json();
             if (response.ok && ["ready","sent","sent_photo"].includes(result.code)) return result;
+            if (response.status===429 && result.code==="limited") return result;
             return {code:!response.ok && Object.hasOwn(deliveryLabels,result.code) ? result.code : "failed"};
         } catch { return {code:"unknown"}; }
     }
@@ -114,6 +179,7 @@ function mountTelegram(byId) {
         controls.hidden=!session;
     }
     function disconnect() {
+        queue.cancel();
         session=null;
         auto.checked=false;
         key.value="";
@@ -121,6 +187,7 @@ function mountTelegram(byId) {
         status("Mô phỏng trên thiết bị. Không tự động gửi tin hoặc ảnh.");
     }
     disconnect();
+    window.addEventListener?.("pagehide",disconnect);
     byId("botDialog").onclose=()=>{ key.value=""; };
     byId("botInfo").onclick=async()=>{
         byId("botDialog").showModal();
@@ -139,6 +206,8 @@ function mountTelegram(byId) {
     };
     byId("disconnectBot").onclick=disconnect;
     auto.onchange=photo.onchange=()=>{
+        if (!auto.checked) queue.cancel();
+        if (!photo.checked) photoVersion++;
         update();
         status(auto.checked?"Đang bật gửi thật cho video và webcam.":"Đã tắt gửi tự động.");
     };
@@ -163,27 +232,31 @@ function mountTelegram(byId) {
         status("Đang gửi tin thử…");
         const complete=window.e13?.beginRequest("test",false);
         const result=await request(owner.code,{kind:"test",id:crypto.randomUUID()});
+        if (result.code==="sent") queue.next=Date.now()+30000;
         complete?.(result.code);
         test.disabled=false;
         if (owner===session) status(deliveryLabels[result.code]+".");
     };
     // Snapshot consent at detection and check it again after asynchronous JPEG encoding.
-    return ()=>{
+    function prepare(){
         if (!session || !auto.checked) return null;
-        const owner=session, includePhoto=photo.checked;
-        return async (event,measurement)=>{
-            if (session!==owner || !auto.checked) return "simulation_only";
-            const jpeg=includePhoto && photo.checked && event.photo;
+        const owner=session, includePhoto=photo.checked, consent=photoVersion, version=queue.version;
+        return (event,measurement,queued)=>{
             const boxes=event.boxes.slice(0,4).map(({class:label,confidence,beta_u,fp_risk})=>
                 ({class:label,confidence,beta_u,fp_risk}));
-            const complete=window.e13?.beginRequest("alert",!!jpeg,measurement);
-            const result=await request(owner.code,{kind:"alert",id:event.id,origin:event.origin,
-                score:event.score,boxes,sharePhoto:!!jpeg},jpeg);
-            complete?.(result.code);
-            if (result.code==="unauthorized" && session===owner) disconnect();
-            return result.code;
+            return queue.deliver(event,version,()=>session===owner && auto.checked,async deferred=>{
+                const jpeg=includePhoto && consent===photoVersion && photo.checked && event.photo;
+                const complete=window.e13?.beginRequest("alert",!!jpeg,measurement);
+                const result=await request(owner.code,{kind:"alert",id:event.id,origin:event.origin,
+                    score:event.score,boxes,sharePhoto:!!jpeg,deferred},jpeg);
+                complete?.(result.code);
+                if (result.code==="unauthorized" && session===owner) disconnect();
+                return result;
+            },queued);
         };
-    };
+    }
+    prepare.cancel=()=>queue.cancel();
+    return prepare;
 }
 
 function mountAlarms() {
@@ -285,7 +358,7 @@ function mountAlarms() {
                 button.append(thumb);
             }
             const info=document.createElement("span"), title=document.createElement("strong");
-            title.textContent=levels[event.level]+(event.notify?" · "+(event.pending?"Đang xử lý":
+            title.textContent=levels[event.level]+(event.notify?" · "+(event.pending && !event.delivery?"Đang xử lý":
                 deliveryLabels[event.delivery || "simulation_only"]):"");
             const source=document.createElement("small");
             source.textContent=[event.source,event.sample,event.persisted?"Đã lưu":""].filter(Boolean).join(" · ");
@@ -319,6 +392,7 @@ function mountAlarms() {
     }
     byId("clearEvents").onclick=()=>{
         if (!confirm("Xóa các sự kiện trong thẻ này và toàn bộ lịch sử Canh Rừng đã lưu trên trình duyệt này?")) return;
+        prepareSend.cancel();
         epoch++;
         records=[];
         current=null;
@@ -367,7 +441,12 @@ function mountAlarms() {
                 return;
             }
             event.photo=photo;
-            event.delivery=send ? await send(event,measurement) : action.notify?"simulation_only":"none";
+            event.delivery=send ? await send(event,measurement,()=>{
+                event.delivery="queued";
+                window.e13?.finish(measurement,"queued");
+                hint("Đã lưu tin chờ trong thẻ. Bạn có thể hủy trước khi gửi.");
+                render();
+            }) : action.notify?"simulation_only":"none";
             if (send) window.e13?.finish(measurement,event.delivery);
             if (!records.includes(event)) return;
             event.pending=false;
@@ -383,6 +462,7 @@ function mountAlarms() {
     }
     return {
         reset(){ episodes.reset(); current=null; },
+        newSource(){ episodes.newSource(); current=null; },
         observe(...args) {
             try { observe(...args); }
             catch { hint("Không tạo được sự kiện. Kết quả nhận diện vẫn hiển thị."); }
@@ -390,5 +470,5 @@ function mountAlarms() {
     };
 }
 
-if (typeof module!=="undefined") module.exports={AlertEpisodes,eventCaption};
+if (typeof module!=="undefined") module.exports={AlertEpisodes,eventCaption,TelegramQueue};
 else window.alertCenter=mountAlarms();

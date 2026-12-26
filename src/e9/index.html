@@ -26,8 +26,8 @@
   <header><div class="wrap bar">
     <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#124e40"/><path d="m19 5-9 13h4L6 30h9l8-12h-5l5-7z" fill="#b8f2ad"/><path d="m27 12-4 6h4l-8 12h16l-7-10h4z" fill="#fff"/></svg>Canh Rừng</div>
     <span class="project">Giám sát cháy rừng</span>
-    <span id="local" class="local">Đang kết nối</span>
-    <button class="quiet" id="guide"><svg><use href="#help"/></svg>Hướng dẫn</button>
+    <span id="local" class="local" role="status">Đang kết nối</span>
+    <button class="quiet" id="guide" aria-label="Hướng dẫn"><svg><use href="#help"/></svg>Hướng dẫn</button>
   </div></header>
   <main class="wrap">
     <div class="heading">
@@ -71,7 +71,8 @@
               <input type="range" id="seek" min="0" step="0.1" value="0" aria-label="Vị trí phát video">
               <small id="clock"></small>
             </div>
-            <div id="placeholder">Đang chuẩn bị ảnh mẫu…</div>
+            <button type="button" id="placeholder">Đang chuẩn bị ảnh mẫu…</button>
+            <div id="firstFrame" hidden role="status"><span></span>Đang phân tích khung đầu tiên…</div>
             <button id="full" title="Toàn màn hình" aria-label="Toàn màn hình" hidden><svg><use href="#expand"/></svg></button>
           </div>
           <label id="videoMode" hidden><input id="sampleOnly" type="checkbox"> Phân tích từng giây bằng OpenCV</label>
@@ -82,27 +83,14 @@
             <span id="hint">Hoặc kéo thả ảnh vào đây</span>
             <button id="save" disabled><svg><use href="#down"/></svg>Lưu ảnh</button>
           </div>
+          <div id="engine" hidden>
+            <svg><use href="#target"/></svg>
+            <small id="engineText">Giảm thời gian chờ khi mở tệp đầu tiên · khoảng 34 MiB</small>
+            <button type="button" id="prepareAI">Tải trước AI</button>
+          </div>
           <div id="videoProgress" hidden>
             <progress id="progress" value="0" max="1"></progress>
             <small id="progressText" role="status"></small>
-          </div>
-        </section>
-        <section class="card alarm-center" aria-labelledby="alarmTitle">
-          <div class="row alarm-head">
-            <h2 id="alarmTitle">Sự kiện cảnh báo <span id="eventCount">0</span></h2>
-            <button type="button" id="tryAlarm">Thử cảnh báo</button>
-          </div>
-          <div class="alarm-settings">
-            <label class="toggle"><input type="checkbox" id="soundOn" autocomplete="off">Âm báo</label>
-            <label class="toggle"><input type="checkbox" id="keepEvents" autocomplete="off">Lưu ảnh trên thiết bị</label>
-            <button type="button" id="botInfo">Telegram · Mô phỏng</button>
-          </div>
-          <small id="alarmHint" role="status">Chỉ thông báo tự động khi cảnh báo lặp lại. Ảnh đơn chỉ ghi lịch sử.</small>
-          <div id="eventList"></div>
-          <div class="row alarm-bottom">
-            <small id="storageInfo">Tối đa 30 sự kiện trong thẻ này.</small>
-            <div><button type="button" id="exportEvents" disabled>Tải JSON</button>
-            <button type="button" id="clearEvents" disabled>Xóa</button></div>
           </div>
         </section>
         <section id="clips" hidden>
@@ -119,25 +107,49 @@
           <div id="entries"></div>
         </section>
       </div>
-      <aside class="card">
-        <div class="row"><h2>Kết quả phân tích</h2><small id="latency"></small></div>
-        <div id="verdict" role="status">
-          <svg><use href="#target"/></svg><div><strong id="status">Chờ dữ liệu</strong><div id="explain"></div></div>
-        </div>
-        <div id="scores" hidden>
-          <div class="row"><span>Điểm cảnh báo</span><strong id="score"></strong></div>
-          <div class="meter"><div id="level"></div><i id="threshold"></i></div>
-          <div class="row"><small id="cut"></small><small id="risk"></small></div>
-        </div>
-        <div id="recent" hidden>
-          <div class="row"><strong id="voteCount"></strong><small id="sampleTime"></small></div>
-          <div id="votes"></div>
-          <small>Hai lần báo trong ba mẫu gần nhất sẽ nâng cấp cảnh báo hiện tại.</small>
-        </div>
-        <div class="row section"><h2>Đối tượng hiển thị <span id="count">0</span></h2></div>
-        <div id="objects"></div>
-        <button id="json" disabled><svg><use href="#down"/></svg>Tải kết quả JSON</button>
-      </aside>
+      <div class="side">
+        <aside class="card">
+          <div class="row"><h2>Kết quả phân tích</h2><small id="latency" title="Thời gian xử lý trong bộ suy luận"></small></div>
+          <div id="verdict" role="status">
+            <svg><use href="#target"/></svg><div><strong id="status">Chờ dữ liệu</strong><div id="explain"></div></div>
+          </div>
+          <div id="scores" hidden>
+            <div class="row"><span>Điểm cảnh báo</span><strong id="score"></strong></div>
+            <div class="meter"><div id="level"></div><i id="threshold"></i></div>
+            <div class="row"><small id="cut"></small><small id="risk"></small></div>
+          </div>
+          <div id="recent" hidden>
+            <div class="row"><strong id="voteCount"></strong><small id="sampleTime"></small></div>
+            <div id="votes"></div>
+            <small>Hai lần báo trong ba mẫu gần nhất sẽ nâng cấp cảnh báo hiện tại.</small>
+          </div>
+          <div class="row section"><h2>Đối tượng hiển thị <span id="count">0</span></h2></div>
+          <div id="objects"></div>
+          <button id="json" disabled><svg><use href="#down"/></svg>Tải kết quả JSON</button>
+        </aside>
+        <section class="card alarm-center" aria-labelledby="alarmTitle">
+          <div class="row alarm-head">
+            <h2 id="alarmTitle">Sự kiện cảnh báo <span id="eventCount">0</span></h2>
+            <button type="button" id="tryAlarm">Thử cảnh báo</button>
+          </div>
+          <div class="alarm-settings">
+            <label class="toggle"><input type="checkbox" id="soundOn" autocomplete="off">Âm báo</label>
+            <label class="toggle"><input type="checkbox" id="keepEvents" autocomplete="off">Lưu ảnh trên thiết bị</label>
+            <button type="button" id="botInfo">Telegram · Mô phỏng</button>
+          </div>
+          <small id="alarmHint" role="status">Chỉ thông báo tự động khi cảnh báo lặp lại. Ảnh đơn chỉ ghi lịch sử.</small>
+          <div id="outbox" hidden>
+            <span id="outboxText"></span>
+            <button type="button" id="cancelQueue">Hủy tin chờ</button>
+          </div>
+          <div id="eventList"></div>
+          <div class="row alarm-bottom">
+            <small id="storageInfo">Tối đa 30 sự kiện trong thẻ này.</small>
+            <div><button type="button" id="exportEvents" disabled>Tải JSON</button>
+            <button type="button" id="clearEvents" disabled>Xóa</button></div>
+          </div>
+        </section>
+      </div>
     </div>
     <footer>Demo nghiên cứu · Luôn kiểm tra cảnh báo bằng quan sát thực tế. Telegram mặc định chỉ mô phỏng.</footer>
   </main>
@@ -148,7 +160,7 @@
     <p><b>Điểm cảnh báo</b> dựa trên toàn ảnh. E8 tự cảnh báo khi điểm đạt 0,69508. Nếu có ứng viên nhưng chưa đạt ngưỡng, hãy kiểm tra ảnh. Không có ứng viên vẫn có thể bỏ sót khói hoặc lửa.</p>
     <p><b>Độ tin cậy</b> là điểm YOLO. Hệ thống xét ảnh từ mức 1% và vẽ hộp từ 25%. Vì vậy đôi khi có cảnh báo mà không có hộp hiển thị.</p>
     <p><b>Bất định</b> là chỉ số Beta u. Giá trị cao cho thấy ít bằng chứng. <b>Rủi ro sai</b> là ước lượng hộp sai từ E7b, chỉ dùng để tham khảo.</p>
-    <p><b>Sự kiện</b> gộp các mẫu cùng đợt. Một đợt kết thúc sau ba mẫu liên tiếp không báo, khi tua hoặc khi đổi nguồn. Các thông báo tự động cách nhau ít nhất 30 giây. Ảnh đơn chỉ được ghi nhận. Nút Thử cảnh báo luôn mô phỏng.</p>
+    <p><b>Sự kiện</b> gộp các mẫu cùng đợt. Mở video hoặc webcam mới sẽ đặt lại cảnh báo tại chỗ. Tua trong cùng video vẫn giữ khoảng chờ 30 giây. Telegram dùng chung giới hạn 30 giây cho cả nhóm. Ảnh đơn chỉ ghi lịch sử. Nút Thử cảnh báo luôn mô phỏng.</p>
     <p>Bật <b>Lưu ảnh trên thiết bị</b> để giữ lại sự kiện mới và khung hình minh chứng sau khi đóng thẻ. Tắt tùy chọn sẽ ngừng lưu sự kiện mới. Dùng <b>Xóa</b> để xóa cả những sự kiện đã lưu trong trình duyệt này.</p>
     <p>Máy chủ chỉ dùng nguồn RTSP do người chạy cấu hình. Hướng dẫn cài đặt nằm trong docs/e9.md.</p>
   </dialog>
@@ -174,7 +186,7 @@
       <p>Khi bật, mỗi đợt cảnh báo lặp lại của video hoặc webcam trong thẻ này sẽ gửi điểm nhận diện qua Cloudflare tới Telegram, kể cả khi đổi nguồn. Tải lại trang để ngắt kết nối.</p>
       <label class="toggle"><input id="botAuto" type="checkbox" autocomplete="off">Tự động gửi cảnh báo</label>
       <label class="toggle"><input id="botPhoto" type="checkbox" autocomplete="off" disabled>Cho phép gửi kèm ảnh minh chứng</label>
-      <small>Tin thử chỉ gửi chữ. Mỗi lần gửi cách nhau ít nhất 30 giây cho cả nhóm. Xóa lịch sử tại đây không xóa tin trên Telegram.</small>
+      <small>Tin thử chỉ gửi chữ. Nhóm nhận tối đa một tin mỗi 30 giây. Cảnh báo có thể chờ tối đa 60 giây trong thẻ kể cả khi dừng hoặc đổi video. Tắt gửi tự động để hủy tin chờ. Xóa lịch sử không thu hồi tin đã gửi.</small>
       <div class="row"><button id="botTest">Gửi tin thử</button><button id="disconnectBot">Ngắt kết nối</button></div>
     </div>
   </dialog>

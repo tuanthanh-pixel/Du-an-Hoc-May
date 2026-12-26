@@ -72,7 +72,7 @@ async function viewer(indexedDB=new IDBFactory(),fetch=()=>{throw Error("Unexpec
         document:{getElementById:id=>nodes[id],createElement:node},
         window:{location:{origin:"https://canh-rung.pages.dev"}},crypto,indexedDB,fetch,FormData,AbortSignal,
         URL:{createObjectURL:b=>{const id="blob:"+ ++n; urls.set(id,b); return id;},revokeObjectURL:id=>urls.delete(id)},
-        confirm:()=>true, performance, console, Blob,
+        confirm:()=>true, performance, console, Blob, Date, setInterval, clearInterval,
         AudioContext:class {
             currentTime=0;
             async resume(){}
@@ -259,4 +259,48 @@ test("E13 times the actual send path without exporting credentials or images",as
     assert.equal(data.requests[1].request_ms,200);
     assert.equal(data.requests[1].capture_to_response_ms,330);
     assert.doesNotMatch(JSON.stringify(data),/private|cr_|example.mp4|boxes|Bearer/);
+});
+
+test("E14 defers a new video, honors revoked photo access, and can cancel a subsequent wait",async t=>{
+    t.mock.timers.enable({apis:["Date","setInterval"],now:1000});
+    const calls=[];
+    const v=await viewer(undefined,async(url,{body})=>{
+        const event=JSON.parse(body.get("event"));
+        if (event.kind==="verify") return Response.json({code:"ready",recipient:"test"});
+        calls.push({event,photo:body.has("photo")});
+        return Response.json({code:body.has("photo")?"sent_photo":"sent"});
+    });
+    const {nodes,center}=v;
+    nodes.operatorKey.value="cr_"+"a".repeat(43);
+    await nodes.connectBot.onclick();
+    nodes.botAuto.checked=true;
+    nodes.botAuto.onchange();
+    nodes.botPhoto.checked=true;
+    nodes.botPhoto.onchange();
+    function play() {
+        center.newSource();
+        center.observe(decision(1,"repeated"),"video",()=>{});
+        return v.frames.shift()(new Blob(["private"],{type:"image/jpeg"}));
+    }
+    await play();
+    t.mock.timers.tick(22000);
+    const pending=play();
+    assert.equal(nodes.outbox.hidden,false);
+    assert.equal(calls.length,1);
+    nodes.botPhoto.checked=false;
+    nodes.botPhoto.onchange();
+    nodes.botPhoto.checked=true;
+    nodes.botPhoto.onchange();
+    t.mock.timers.tick(8100);
+    await pending;
+    assert.equal(calls.length,2);
+    assert.ok(calls[0].photo && !calls[1].photo);
+    assert.equal(calls[1].event.deferred,true);
+    assert.equal(nodes.outbox.hidden,true);
+    const cancelled=play();
+    nodes.cancelQueue.onclick();
+    await cancelled;
+    t.mock.timers.tick(31000);
+    assert.equal(calls.length,2);
+    assert.match(nodes.alarmHint.textContent,/hủy/);
 });

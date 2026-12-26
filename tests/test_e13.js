@@ -19,15 +19,23 @@ test("the measuring panel requires opt-in and exports a bounded, local JSON repo
     vm.runInNewContext(code,context);
     const bench=context.window.e13;
     assert.equal(nodes.bench.hidden,false);
+    bench.prepared("wasm",820);
+    assert.equal(nodes.benchDownload.disabled,true);
     const sample=bench.sample({elapsed_ms:10,sample_s:4,device:"webgpu"},"webcam",performance.now());
     bench.episode(sample,{level:"repeated",notify:false},false);
     assert.equal(nodes.benchBlocked.textContent,1);
+    const queued=bench.sample({elapsed_ms:10,sample_s:6,device:"wasm"},"video",performance.now());
+    bench.finish(queued,"queued");
+    assert.equal(nodes.benchDownload.disabled,true);
+    bench.finish(queued,"cancelled");
+    assert.equal(nodes.benchDownload.disabled,false);
     const done=bench.beginRequest("test",false);
     assert.equal(nodes.benchDownload.disabled,true);
     done("sent");
     assert.equal(nodes.benchDownload.disabled,false);
     nodes.benchDownload.onclick();
     assert.equal(filename,"E13_results.json");
+    assert.equal(JSON.parse(await blob.text()).preparation.elapsed_ms,820);
     assert.equal(JSON.parse(await blob.text()).requests[0].status,"sent");
 });
 

@@ -24,7 +24,7 @@ h1 { line-height:1.2; font-size:clamp(27px,2.6vw,36px); letter-spacing:-1.25px; 
 h2 { font-size:18px; font-weight:650; letter-spacing:-.4px }
 nav { border-radius:12px; padding:4px; background:#e6ece7; gap:2px }
 nav button { background:transparent; border:0; color:#52665e; padding:9px 16px }
-nav button[aria-pressed=true] { background:white; color:var(--green); box-shadow:0 1px 4px #143c2b1f }
+nav button[aria-pressed=true],nav button[aria-pressed=true]:hover { background:var(--green); color:white; box-shadow:0 2px 5px #143c2b24 }
 .layout { display:grid; grid-template-columns:minmax(0,1.94fr) minmax(358px,1fr); gap:24px; align-items:start }
 .left { min-width:0 }
 .card, dialog { background:white; border:1px solid var(--line); border-radius:18px; box-shadow:0 3px 10px #18362905,0 1px 2px #17382105 }
@@ -55,7 +55,13 @@ nav button[aria-pressed=true] { background:white; color:var(--green); box-shadow
 #verdict.repeated { color:#991934; background:#ffe3e7 }
 .initial + #scores #level { background:#ea792a }
 .repeated + #scores #level { background:#c52e46 }
-#placeholder { color:#d2e4df; width:80%; text-align:center }
+#placeholder,#placeholder:hover { color:#fff; width:82%; text-align:center; background:transparent; border:0; display:block; padding:0; opacity:1 }
+#placeholder:focus-visible { outline-color:white; outline-offset:6px }
+.side { min-width:0 }
+#firstFrame { position:absolute; inset:0; background:#092b28bf; color:white; display:grid; place-content:center; justify-items:center; gap:12px; font-weight:600; font-size:14px }
+#firstFrame span { width:30px; aspect-ratio:1; border-radius:50%; border:3px solid #ffffff55; border-top-color:#b8f2ad; animation:spin .95s linear infinite }
+@keyframes spin { to { transform:rotate(360deg) } }
+@media(prefers-reduced-motion:reduce){ #firstFrame span { animation:none } }
 #full { position:absolute; bottom:14px; right:14px; padding:8px; background:#0c1a18a6; color:white; border-color:#ffffff60 }
 #full:hover { background:#0c1a18 }
 .actions { gap:14px; flex-wrap:wrap }
@@ -115,6 +121,11 @@ dialog::backdrop { background:#08251fab }
 }
 @media(max-width:790px){
   .layout { display:flex; flex-direction:column; align-items:stretch }
+  .left,.side { display:contents }
+  .viewer { order:-2 }
+  aside { order:-1 }
+  .layout .alarm-center { margin-top:0 }
+  #history,#examples,#clips { order:1; margin-top:0 }
   .heading { flex-direction:column; align-items:stretch; gap:18px; margin:22px 0 16px }
   nav button { flex:1; padding:10px 3px; font-size:13px; gap:5px }
   .bar { height:62px }

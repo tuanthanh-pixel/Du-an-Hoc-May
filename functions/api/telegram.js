@@ -13,6 +13,7 @@ function caption(event) {
     const time = new Date().toLocaleString("vi-VN", {timeZone:"Asia/Ho_Chi_Minh"});
     const lines = ["Canh Rừng · Cảnh báo lặp lại, cần xác minh", event.origin+" · "+time+" (GMT+7)",
         "Điểm cảnh báo "+percent(event.score)];
+    if (event.deferred === true) lines.push("Tin đã chờ giới hạn gửi. Mốc trên là giờ gửi.");
     if (!event.boxes.length) lines.push("Không có hộp đạt ngưỡng hiển thị 25%.");
     for (const box of event.boxes) {
         if (!["smoke","fire"].includes(box?.class) ||
@@ -30,9 +31,18 @@ async function reserve(db, id) {
         SELECT ?, unixepoch()
         WHERE NOT EXISTS (SELECT 1 FROM alert_attempts WHERE attempted_at > unixepoch()-30)
     `).bind(id).run();
-    if (result.meta.changes !== 1) return false;
+    if (result.meta.changes !== 1) {
+        // A duplicate ID has already been reserved, possibly with an unknown outcome.
+        const row = await db.prepare(`
+            SELECT max(1, attempted_at + 30 - unixepoch()) AS seconds
+            FROM alert_attempts
+            WHERE NOT EXISTS (SELECT 1 FROM alert_attempts WHERE event_id = ?)
+            ORDER BY attempted_at DESC LIMIT 1
+        `).bind(id).first();
+        return row ? Math.min(30,row.seconds) : null;
+    }
     await db.prepare("DELETE FROM alert_attempts WHERE attempted_at < unixepoch()-86400").run();
-    return true;
+    return 0;
 }
 
 export async function onRequest({request, env}) {
@@ -62,7 +72,8 @@ export async function onRequest({request, env}) {
         }
     } catch { return reply(400,"invalid"); }
     try {
-        if (!await reserve(env.ALERTS,event.id)) return reply(429,"limited");
+        const wait=await reserve(env.ALERTS,event.id);
+        if (wait!==0) return reply(429,"limited",wait ? {retryAfter:wait} : {});
     } catch { return reply(503,"storage"); }
     try {
         const body = new FormData();

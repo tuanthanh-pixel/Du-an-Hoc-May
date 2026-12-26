@@ -16,7 +16,7 @@ function fixture(t) {
     const env={TELEGRAM_BOT_TOKEN:"dummy",OPERATOR_KEY:code,TELEGRAM_CHAT_ID:"-123",
         ALERTS:{prepare(sql){
             const stmt=db.prepare(sql);
-            const bind=(...values)=>({run:()=>({meta:stmt.run(...values)})});
+            const bind=(...values)=>({run:()=>({meta:stmt.run(...values)}),first:()=>stmt.get(...values)});
             return {bind,...bind()};
         }}};
     const calls=[];
@@ -52,12 +52,17 @@ test("atomic reservation blocks simultaneous sends, replays and duplicate test a
     const event={...alert(),chat_id:"999",text:"private.mp4"};
     const responses=await Promise.all([send(event),send(event)]);
     assert.deepEqual(responses.map(x=>x.status).sort(),[200,429]);
-    assert.equal((await send(alert())).status,429);
+    const limited=await send(alert());
+    assert.equal(limited.status,429);
+    const {retryAfter}=await limited.json();
+    assert.ok(retryAfter>0 && retryAfter<=30);
     assert.equal(calls[0].body.get("chat_id"),"-123");
     assert.match(calls[0].body.get("text"),/Khói.*81,0%.*15,0%.*18,0%/);
     assert.doesNotMatch(calls[0].body.get("text"),/private/);
     db.exec("UPDATE alert_attempts SET attempted_at=unixepoch()-31");
-    assert.equal((await send(event)).status,429);
+    const duplicate=await send(event);
+    assert.equal(duplicate.status,429);
+    assert.deepEqual(await duplicate.json(),{code:"limited"});
     assert.equal((await send({kind:"test",id:crypto.randomUUID()})).status,200);
     assert.match(calls[1].body.get("text"),/tin thử/);
     assert.equal(calls.length,2);

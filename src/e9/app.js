@@ -158,6 +158,7 @@ function stop() {
     $("choose").disabled = mode==="rtsp" && !config?.rtsp;
     if (!current) {
         $("placeholder").hidden = false;
+        $("placeholder").disabled = $("choose").disabled;
         scene.hidden = $("full").hidden = true;
         $("placeholder").textContent = instructions[mode];
         render(null);
@@ -175,6 +176,7 @@ function reset(name) {
     $("entries").replaceChildren();
     $("videoProgress").hidden = true;
     $("placeholder").hidden = false;
+    $("placeholder").disabled = false;
     $("placeholder").textContent = instructions[mode];
     $("hint").textContent = mode==="image"?"Hoặc kéo thả ảnh vào đây":"Lấy mẫu 1 khung/giây";
     for (const btn of $("samples").children) btn.setAttribute("aria-pressed",String(btn.title===name));
@@ -246,6 +248,7 @@ function submit(id, blob, time="", seconds=performance.now()/1000, version=revis
 
 async function openImage(name,file) {
     const id = reset(name);
+    $("placeholder").disabled=true;
     render(null,"Đang phân tích…");
     $("placeholder").textContent = "Đang xử lý ảnh trên máy…";
     try {
@@ -292,6 +295,7 @@ function playClip(id,file,project) {
     let capture, timer, busy=false, last=-Infinity, dragging=false;
     const timeout = setTimeout(fallback,15000);
     closePlayer = ()=>{
+        $("firstFrame").hidden=true;
         clearTimeout(timeout);
         clearInterval(timer);
         player.onloadeddata = player.onerror = player.onseeking = player.onseeked = null;
@@ -360,7 +364,9 @@ function playClip(id,file,project) {
         capture = sampler(player);
         player.hidden = $("transport").hidden = $("full").hidden = false;
         $("placeholder").hidden = true;
-        $("hint").textContent = "Phát liên tục · khoảng 1 mẫu/giây";
+        $("hint").textContent = "Đang chờ mẫu đầu";
+        $("firstFrame").hidden=false;
+        $("play").disabled=seek.disabled=true;
         render(null,"Đang phân tích mẫu đầu…");
         seek.max = player.duration;
         seek.oninput = ()=>{ dragging = true; };
@@ -381,7 +387,13 @@ function playClip(id,file,project) {
             else player.pause();
         };
         // On a cold CPU the first prediction can take most of a short clip.
-        tick().then(()=>{ if (autoplay && id===generation) resume(); });
+        tick().then(()=>{
+            if (id!==generation) return;
+            $("firstFrame").hidden=true;
+            $("play").disabled=seek.disabled=false;
+            $("hint").textContent = "Khoảng 1 mẫu/giây";
+            if (autoplay) resume();
+        });
         timer = setInterval(tick,100);
     };
     player.src = project ? "/api/clip/"+encodeURIComponent(project) : (videoUrl=URL.createObjectURL(file));
@@ -465,9 +477,12 @@ function connectCamera(id) {
 
 async function start(file,project) {
     const id = reset(project || file?.name || (mode==="webcam"?"Webcam":"Camera RTSP"));
+    window.alertCenter?.newSource?.();
+    browserAI?.prepare?.();
     $("stop").hidden = false;
     $("choose").disabled = true;
     $("placeholder").textContent = "Đang kết nối nguồn…";
+    $("placeholder").disabled=true;
     render(null,"Đang chuẩn bị…");
     try {
         if (mode==="rtsp") return connectCamera(id);
@@ -536,10 +551,15 @@ $("save").onclick = ()=>{
     output.toBlob(blob=>download(blob,"khung-hinh.png"));
 };
 $("guide").onclick = ()=>$("manual").showModal();
+$("placeholder").onclick = ()=>$("choose").click();
 $("close").onclick = ()=>$("manual").close();
 $("overlay").onchange = ()=>draw();
 $("full").onclick = ()=>document.fullscreenElement ? document.exitFullscreen() : $("stage").requestFullscreen();
-$("choose").onclick = ()=>["image","video"].includes(mode) ? $("picker").click() : start();
+$("choose").onclick = ()=>{
+    if (!["image","video"].includes(mode)) return start();
+    $("picker").click();
+    if (!navigator.connection?.saveData) browserAI?.prepare?.();
+};
 $("stop").onclick = ()=>{ stop(); $("hint").textContent="Đã dừng"; $("progressText").textContent="Đã dừng"; };
 $("picker").onchange = e=>{ openFile(e.target.files[0]); e.target.value=""; };
 $("drop").ondragover = e=>e.preventDefault();
@@ -552,6 +572,8 @@ async function init() {
         config = {samples:window.browserSamples || [],videos:[],rtsp:false};
         instructions.video="Chọn video MP4 hoặc WebM để phân tích trên thiết bị này.";
         $("local").textContent="AI trên thiết bị";
+        $("engine").hidden=false;
+        $("prepareAI").onclick=()=>browserAI.prepare();
     } else {
         config = await fetch("/api/info").then(r=>r.json());
         $("local").textContent = "Cục bộ · "+config.device.toUpperCase();

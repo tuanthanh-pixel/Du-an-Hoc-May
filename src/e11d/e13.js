@@ -14,6 +14,10 @@ function createBench(clock,refresh) {
         refresh(data);
     }
     return {
+        prepared(device,duration) {
+            data.preparation={device,elapsed_ms:ms(duration)};
+            refresh(data);
+        },
         segment() { segment++; firstWebcam=null; },
         sample(result,mode,started) {
             const elapsed=clock()-started;
@@ -60,7 +64,8 @@ function mountBench() {
     const bench=createBench(()=>performance.now(),data=>{
         const {samples,requests}=data;
         const last=samples.at(-1);
-        const pending=requests.some(r=>r.status==="pending") || samples.some(r=>r.notification==="encoding");
+        const pending=requests.some(r=>r.status==="pending") ||
+            samples.some(r=>["encoding","queued"].includes(r.notification));
         const sent=requests.filter(r=>["sent","sent_photo"].includes(r.status)).length;
         const blocked=samples.filter(r=>r.notification==="cooldown").length+
             requests.filter(r=>r.status==="limited").length;
@@ -68,9 +73,10 @@ function mountBench() {
         el("benchLast").textContent=last?Math.round(last.processing_ms)+" ms":"—";
         el("benchSent").textContent=sent+" / "+requests.length;
         el("benchBlocked").textContent=blocked;
-        el("benchHint").textContent=pending?"Đang chờ xử lý cảnh báo…":
-            "Số tin được API xác nhận / số lần thử gửi, gồm tin thử. Giữ thẻ ở phía trước và tải kết quả trước khi làm mới trang.";
-        button.disabled=pending;
+        const prep=data.preparation?"Chuẩn bị AI "+(data.preparation.elapsed_ms/1000).toFixed(2)+" giây. ":"";
+        el("benchHint").textContent=prep+(pending?"Đang chờ xử lý cảnh báo…":
+            "Số tin được API xác nhận / số lần thử gửi, gồm tin thử. Giữ thẻ ở phía trước và tải kết quả trước khi làm mới trang.");
+        button.disabled=pending || (!samples.length && !requests.length);
     });
     button.onclick=()=>{
         const url=URL.createObjectURL(new Blob([JSON.stringify(bench.snapshot(),null,2)],{type:"application/json"}));

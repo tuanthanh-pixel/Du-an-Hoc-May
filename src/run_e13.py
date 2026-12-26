@@ -83,7 +83,8 @@ def summarize_session(data):
     samples, requests = data["samples"], data["requests"]
     if not samples and not requests:
         raise ValueError("Empty session")
-    if any(r["status"] == "pending" for r in requests) or any(r["notification"] == "encoding" for r in samples):
+    if any(r["status"] == "pending" for r in requests) or any(
+            r["notification"] in ("encoding", "queued") for r in samples):
         raise ValueError("Export again after pending sends finish")
     segments = []
     for segment in sorted({s["segment"] for s in samples}):
@@ -111,8 +112,12 @@ def summarize_session(data):
             accepted_request_ms=distribution(r["request_ms"] for r in sent),
             accepted_capture_to_response_ms=distribution(r["capture_to_response_ms"] for r in sent
                                                          if kind == "alert"))
-    return dict(segments=segments, telegram=telegram, dropped_samples=data["dropped_samples"],
-                dropped_requests=data["dropped_requests"])
+    result = dict(segments=segments, telegram=telegram, dropped_samples=data["dropped_samples"],
+                  dropped_requests=data["dropped_requests"])
+    if "preparation" in data:
+        prep = data["preparation"]
+        result["preparation"] = dict(device=prep["device"], elapsed_ms=prep["elapsed_ms"])
+    return result
 
 
 if __name__ == "__main__":

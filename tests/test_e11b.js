@@ -137,6 +137,18 @@ test("E13 records browser captures and isolates samples after seeking",async()=>
     assert.ok(samples.every(s=>s.device==="wasm" && s.processing_ms>=0));
 });
 
+test("E14 waits for frame zero before enabling playback or seeking",async()=>{
+    let release;
+    const {elements}=await demo({predict:()=>new Promise(resolve=>{release=resolve;})});
+    const {player,play,seek,firstFrame}=elements;
+    player.onloadeddata();
+    await new Promise(resolve=>setImmediate(resolve));
+    assert.ok(play.disabled && seek.disabled && player.paused && !firstFrame.hidden);
+    release({decision:"review",boxes:[],background_risk:.9,alert_score_threshold:.69,device:"wasm",elapsed_ms:2});
+    await new Promise(resolve=>setImmediate(resolve));
+    assert.ok(!play.disabled && !seek.disabled && !player.paused && firstFrame.hidden);
+});
+
 test("continuous playback, pause, seek, stale response rejection and stop", async ()=>{
     const {elements,context,run,predict,tick} = await demo();
     const {player,scene,play,seek,stop,status} = elements;

@@ -5,9 +5,12 @@
 .alarm-settings,.alarm-bottom div { display:flex; align-items:center; flex-wrap:wrap; gap:8px }
 .alarm-settings { margin:14px 0 10px; gap:14px }
 .alarm-settings .toggle { margin:0 }
-#botInfo { background:#e9f3fa; color:#215d7d; border-color:transparent; margin-left:auto; border-radius:20px }
+#botInfo { background:#e9f3fa; color:#215d7d; border-color:transparent; border-radius:9px; width:100% }
 #botInfo:hover { background:#d7ecfc }
 #alarmHint { display:block; line-height:1.45; color:var(--green) }
+#outbox { display:flex; align-items:center; gap:10px; margin-top:10px; padding:9px 12px; font-size:13px; background:#fff4d9; color:#75470b; border-radius:10px }
+#outboxText { flex:1; min-width:0; overflow-wrap:anywhere }
+#cancelQueue { flex:none; color:#8f3d1c; border-color:#ebd6b6 }
 .alarm-bottom { padding-top:12px; border-top:1px solid var(--line); margin-top:12px; flex-wrap:wrap }
 .alarm-bottom small { flex:1; min-width:170px }
 #clearEvents { color:#95331f }
@@ -20,7 +23,8 @@
 #eventList strong { display:block; color:#95401e }
 #eventList .repeated strong { color:#a0102d }
 #eventList small { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:400 }
-#eventList time { font-size:12px; color:var(--muted); font-weight:400 }
+#eventList time { font-size:12px; color:var(--muted); font-weight:400; max-width:78px }
+#eventList strong { line-height:1.4 }
 #eventSource { display:block; overflow-wrap:anywhere; margin:10px 0 }
 #eventPhoto { display:block; width:100%; max-height:40vh; object-fit:contain; background:#112c28; border-radius:10px }
 .message-preview { margin-top:15px; padding:14px; background:#edf6fa; border-radius:12px; font-size:14px }
@@ -35,12 +39,17 @@
 #botRecipient { overflow-wrap:anywhere }
 #botInfo.live { background:#9a3622; color:white }
 #connectBot,#botTest { background:var(--green); color:white; justify-content:center }
+@media(max-width:1060px){
+  .alarm-head h2 { font-size:16px }
+  .alarm-head #tryAlarm { padding:7px 8px; font-size:12px }
+  .alarm-settings { gap:10px }
+}
 @media(max-width:620px){
   .alarm-center { padding:14px }
   .alarm-settings { gap:12px }
   #botInfo { margin:0 }
   #eventList button { flex-wrap:wrap; gap:7px }
   #eventList img { width:54px; height:44px }
-  #eventList time { width:100% }
+  #eventList time { width:100%; max-width:none }
   .alarm-head h2 { font-size:16px }
 }
