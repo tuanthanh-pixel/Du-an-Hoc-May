@@ -3,5 +3,8 @@
     "private": true,
     "dependencies": {
         "onnxruntime-web": "1.23.2"
+    },
+    "devDependencies": {
+        "fake-indexeddb": "6.2.9"
     }
 }

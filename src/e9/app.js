@@ -37,11 +37,12 @@ function element(tag, text, cls="") {
     return node;
 }
 
-function draw(target=scene) {
+function draw(target=scene, evidence=false) {
     if (!image) return;
-    const scale = Math.max(1, 760/Math.max(image.width,image.height));
-    target.width = Math.round(image.width*scale);
-    target.height = Math.round(image.height*scale);
+    const longest = Math.max(image.width,image.height);
+    const scale = evidence ? Math.min(1,1024/longest) : Math.max(1,760/longest);
+    target.width = Math.max(1,Math.round(image.width*scale));
+    target.height = Math.max(1,Math.round(image.height*scale));
     const ctx = target.getContext("2d");
     if (target!==scene || player.hidden) {
         ctx.drawImage(image,0,0,target.width,target.height);
@@ -49,7 +50,7 @@ function draw(target=scene) {
         target.hidden = true;
         return;
     }
-    if (!$("overlay").checked || !current) return;
+    if ((!evidence && !$("overlay").checked) || !current) return;
     const unit = target.width/760;
     ctx.scale(unit,unit);
     ctx.font = "600 14px Segoe UI, sans-serif";
@@ -134,6 +135,7 @@ function render(result, waiting="Chờ dữ liệu") {
 function stop() {
     generation++;
     alerts.reset();
+    window.alertCenter?.reset();
     closePlayer?.();
     closePlayer = null;
     $("sampleOnly").disabled = false;
@@ -233,6 +235,7 @@ function submit(id, blob, time="", seconds=performance.now()/1000, version=revis
         if (mode!=="image") Object.assign(result, alerts.observe(result.decision,seconds));
         render(result);
         if (mode!=="image") log(result);
+        window.alertCenter?.observe(result,mode,canvas=>draw(canvas,true));
     };
     chain = chain.then(run).catch(e=>{ if (valid()) failure(id,e); });
     return chain;
@@ -306,6 +309,7 @@ function playClip(id,file,project) {
     }
     function clearSample() {
         revision++;
+        window.alertCenter?.reset();
         last = -Infinity;
         alerts.reset();
         image?.close();

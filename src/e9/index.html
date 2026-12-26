@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Canh Rừng · Phát hiện khói và lửa</title>
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/events.css">
   <script src="/temporal.js" defer></script>
+  <script src="/events.js" defer></script>
   <script src="/app.js" defer></script>
 </head>
 <body>
@@ -71,6 +73,24 @@
             <small id="progressText" role="status"></small>
           </div>
         </section>
+        <section class="card alarm-center" aria-labelledby="alarmTitle">
+          <div class="row alarm-head">
+            <h2 id="alarmTitle">Sự kiện cảnh báo <span id="eventCount">0</span></h2>
+            <button type="button" id="tryAlarm">Thử cảnh báo</button>
+          </div>
+          <div class="alarm-settings">
+            <label class="toggle"><input type="checkbox" id="soundOn" autocomplete="off">Âm báo</label>
+            <label class="toggle"><input type="checkbox" id="keepEvents" autocomplete="off">Lưu ảnh trên thiết bị</label>
+            <button type="button" id="botInfo">Telegram · Mô phỏng</button>
+          </div>
+          <small id="alarmHint" role="status">Chỉ phát âm và mô phỏng tin nhắn khi cảnh báo lặp lại.</small>
+          <div id="eventList"></div>
+          <div class="row alarm-bottom">
+            <small id="storageInfo">Tối đa 30 sự kiện trong thẻ này.</small>
+            <div><button type="button" id="exportEvents" disabled>Tải JSON</button>
+            <button type="button" id="clearEvents" disabled>Xóa</button></div>
+          </div>
+        </section>
         <section id="clips" hidden>
           <h2>Video trong dự án</h2>
           <div id="clipList"></div>
@@ -114,7 +134,23 @@
     <p><b>Điểm cảnh báo</b> dựa trên toàn ảnh. E8 tự cảnh báo khi điểm đạt 0,69508. Nếu có ứng viên nhưng chưa đạt ngưỡng, hãy kiểm tra ảnh. Không có ứng viên vẫn có thể bỏ sót khói hoặc lửa.</p>
     <p><b>Độ tin cậy</b> là điểm YOLO. Hệ thống xét ảnh từ mức 1% và vẽ hộp từ 25%. Vì vậy đôi khi có cảnh báo mà không có hộp hiển thị.</p>
     <p><b>Bất định</b> là chỉ số Beta u. Giá trị cao cho thấy ít bằng chứng. <b>Rủi ro sai</b> là ước lượng hộp sai từ E7b, chỉ dùng để tham khảo.</p>
+    <p><b>Sự kiện</b> gộp các mẫu cùng đợt. Một đợt kết thúc sau ba mẫu liên tiếp không báo, khi tua hoặc khi đổi nguồn. Âm báo và tin Telegram mô phỏng cách nhau ít nhất 30 giây. Ảnh đơn chỉ được ghi nhận.</p>
+    <p>Bật <b>Lưu ảnh trên thiết bị</b> để giữ lại sự kiện mới và khung hình minh chứng sau khi đóng thẻ. Tắt tùy chọn sẽ ngừng lưu sự kiện mới. Dùng <b>Xóa</b> để xóa cả những sự kiện đã lưu trong trình duyệt này.</p>
     <p>Máy chủ chỉ dùng nguồn RTSP do người chạy cấu hình. Hướng dẫn cài đặt nằm trong docs/e9.md.</p>
+  </dialog>
+  <dialog id="eventDialog" aria-labelledby="eventTitle">
+    <div class="row"><h2 id="eventTitle">Chi tiết sự kiện</h2><button id="closeEvent">Đóng</button></div>
+    <small id="eventSource"></small>
+    <img id="eventPhoto" alt="Khung hình tại thời điểm cảnh báo" hidden>
+    <div class="message-preview"><strong id="previewKind"></strong><p id="previewText"></p></div>
+    <p id="eventNotice"></p>
+    <button type="button" id="downloadEvent" hidden>Tải ảnh minh chứng</button>
+  </dialog>
+  <dialog id="botDialog" aria-labelledby="botTitle">
+    <div class="row"><h2 id="botTitle">Thông báo Telegram</h2><button id="closeBot">Đóng</button></div>
+    <p>Chế độ mô phỏng tạo bản xem trước ngay trên thiết bị. Không gửi ảnh hoặc tin nhắn đến Telegram.</p>
+    <p>Để gửi thật sau này, quản trị viên cần kết nối bot và chọn nơi nhận trên máy chủ. Không nhập token vào website.</p>
+    <button type="button" disabled>Kết nối bot · Chưa cấu hình</button>
   </dialog>
 </body>
 </html>
