@@ -1,0 +1,101 @@
+{
+  "site": "https://canh-rung.pages.dev",
+  "checked": "2026-12-26T09:31:31.259Z",
+  "assets": {
+    "app.js": {
+      "status": 200,
+      "match": true,
+      "hash": "828459c0bde629186694de4bac5c1d07b6c0cc39a3899b1a72aa48af797d5ed4"
+    },
+    "client.js": {
+      "status": 200,
+      "match": true,
+      "hash": "076983b770333e4891253f857cdd2663bf1b30a1da198f6768efd5a754eec422"
+    },
+    "config.json": {
+      "status": 200,
+      "match": true,
+      "hash": "394a36d7e1ee13b2600658295bd6b3548d200df331cb1b25955a7ef1b983351d"
+    },
+    "detector.mjs": {
+      "status": 200,
+      "match": true,
+      "hash": "62c3fdcb756b048dacab2942f59024ebdf23a179b394c881806cf43887249829"
+    },
+    "e13.js": {
+      "status": 200,
+      "match": true,
+      "hash": "f59754f4020dfab674ab85acb554a112a6a520da4c9add9b71f9c8da1d62e9dc"
+    },
+    "e1_beta.onnx": {
+      "status": 200,
+      "match": true,
+      "hash": "308a7d591c636132fe0c6172f847b86297aa316f06c595ac2894e8d63cdcedea"
+    },
+    "events.css": {
+      "status": 200,
+      "match": true,
+      "hash": "f8203c6c46f5c41b88f00137436be0beabf5bc46efa591957fcd350b7637733a"
+    },
+    "events.js": {
+      "status": 200,
+      "match": true,
+      "hash": "8ab3ba7064d3a22327fc51472328e847842d3c137db6469ef192fb5482bb7eeb"
+    },
+    "forest.svg": {
+      "status": 200,
+      "match": true,
+      "hash": "b7aefeba8d0129098113d771aba735d05178f55ffe0affe8bc7ccbc17a111c46"
+    },
+    "index.html": {
+      "status": 200,
+      "match": true,
+      "hash": "a6029626b75f187a4c11ff2359816f4ff3f36bd314f8d7fc5af3cc2fe03c1449"
+    },
+    "NOTICE.txt": {
+      "status": 200,
+      "match": true,
+      "hash": "6ba0c7f7d6289067e2261e510e4d9e82597be1b7e4261fb35fea26eca65484cf"
+    },
+    "ort-wasm-simd-threaded.jsep.mjs": {
+      "status": 200,
+      "match": true,
+      "hash": "c7b70c8003f077c62849e15275d0b1f1d1cf1a6dfc63b967400567c7224bfdbe"
+    },
+    "ort-wasm-simd-threaded.jsep.wasm": {
+      "status": 200,
+      "match": true,
+      "hash": "ac0d8f1cfbf2732420ad78a86072b8507253c63885a61c3fd640b3055256d31d"
+    },
+    "ort.min.mjs": {
+      "status": 200,
+      "match": true,
+      "hash": "6dc76578151f32fab9e44896b189d68a34ce36092b41155f9f797478cebbc4b2"
+    },
+    "runtime.mjs": {
+      "status": 200,
+      "match": true,
+      "hash": "fd499ec768dced38135a03e0bf64390ae735e3bc5e0c40476827a17b433f830d"
+    },
+    "style.css": {
+      "status": 200,
+      "match": true,
+      "hash": "3d5729d53e1563e79ac0a57a2724cddfd4cd08554a13a71b0a505373ce326b87"
+    },
+    "temporal.js": {
+      "status": 200,
+      "match": true,
+      "hash": "3c90c4017ef0d9451842f027ff1663f55cfd8e927b7f4b283176f38d72f21af7"
+    },
+    "worker.mjs": {
+      "status": 200,
+      "match": true,
+      "hash": "853631221a6c9c5d6fc2ee4f08d8fbcde3165d0fb81230374d478ff1cfb6aad1"
+    }
+  },
+  "homeMatches": true,
+  "api": {
+    "status": 401,
+    "code": "unauthorized"
+  }
+}

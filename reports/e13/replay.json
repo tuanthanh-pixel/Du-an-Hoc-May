@@ -1,0 +1,1682 @@
+{
+  "seed": 3407,
+  "threshold": 0.6950797158083031,
+  "sampling_hz": 1,
+  "frames_sha256": "807ac46678c2371c2be2240ba64c86ec07f43b8302910276b8ac552cfc1a6d05",
+  "images_sha256": "50578abb7d067d29a33d544b486c49b8363655419390eaa3adee19d9266832de",
+  "video_device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "background_s": 106.3871,
+  "onset_delay_s": null,
+  "telegram_delivery_ms": null,
+  "timings_ms": {
+    "webgpu_worker": {
+      "n": 128,
+      "p50": 60.1,
+      "p95": 125.925,
+      "max": 198.0
+    },
+    "webgpu_total": {
+      "n": 128,
+      "p50": 75.15,
+      "p95": 150.37,
+      "max": 1036.5
+    },
+    "webgpu_first": 1036.5,
+    "video_inference": {
+      "n": 534,
+      "p50": 87.7882,
+      "p95": 95.7552,
+      "max": 1928.3558
+    },
+    "video_read_and_inference": {
+      "n": 534,
+      "p50": 389.2367,
+      "p95": 765.4669,
+      "max": 2067.3896
+    }
+  },
+  "summary": {
+    "e8": {
+      "background": {
+        "clips": 5,
+        "notified": 2,
+        "no_notice": [
+          "video_003",
+          "video_004",
+          "video_005"
+        ],
+        "samples": 109,
+        "alerts": 17,
+        "events": 3,
+        "repeated": 2,
+        "notices": 2,
+        "first_alert_s": {
+          "n": 2,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0
+        },
+        "first_notice_s": {
+          "n": 2,
+          "p50": 1.001,
+          "p95": 1.001,
+          "max": 1.001
+        },
+        "wait_s": {
+          "n": 2,
+          "p50": 1.001,
+          "p95": 1.001,
+          "max": 1.001
+        }
+      },
+      "ongoing": {
+        "clips": 12,
+        "notified": 11,
+        "no_notice": [
+          "video_016"
+        ],
+        "samples": 355,
+        "alerts": 263,
+        "events": 15,
+        "repeated": 13,
+        "notices": 12,
+        "first_alert_s": {
+          "n": 11,
+          "p50": 0.0,
+          "p95": 23.5068,
+          "max": 46.0126
+        },
+        "first_notice_s": {
+          "n": 11,
+          "p50": 1.001,
+          "p95": 27.5108,
+          "max": 48.0146
+        },
+        "wait_s": {
+          "n": 11,
+          "p50": 1.001,
+          "p95": 4.004,
+          "max": 6.006
+        }
+      },
+      "unlabeled": {
+        "clips": 3,
+        "notified": 2,
+        "no_notice": [
+          "video_020"
+        ],
+        "samples": 70,
+        "alerts": 35,
+        "events": 2,
+        "repeated": 2,
+        "notices": 2,
+        "first_alert_s": {
+          "n": 2,
+          "p50": 2.0,
+          "p95": 3.8,
+          "max": 4
+        },
+        "first_notice_s": {
+          "n": 2,
+          "p50": 3.0,
+          "p95": 4.8,
+          "max": 5
+        },
+        "wait_s": {
+          "n": 2,
+          "p50": 1.0,
+          "p95": 1.0,
+          "max": 1
+        }
+      }
+    },
+    "visible": {
+      "background": {
+        "clips": 5,
+        "notified": 2,
+        "no_notice": [
+          "video_003",
+          "video_004",
+          "video_005"
+        ],
+        "samples": 109,
+        "alerts": 14,
+        "events": 3,
+        "repeated": 2,
+        "notices": 2,
+        "first_alert_s": {
+          "n": 2,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0
+        },
+        "first_notice_s": {
+          "n": 2,
+          "p50": 1.001,
+          "p95": 1.001,
+          "max": 1.001
+        },
+        "wait_s": {
+          "n": 2,
+          "p50": 1.001,
+          "p95": 1.001,
+          "max": 1.001
+        }
+      },
+      "ongoing": {
+        "clips": 12,
+        "notified": 9,
+        "no_notice": [
+          "video_009",
+          "video_010",
+          "video_016"
+        ],
+        "samples": 355,
+        "alerts": 232,
+        "events": 13,
+        "repeated": 11,
+        "notices": 10,
+        "first_alert_s": {
+          "n": 10,
+          "p50": 0.0,
+          "p95": 1.001,
+          "max": 1.001
+        },
+        "first_notice_s": {
+          "n": 9,
+          "p50": 1.001,
+          "p95": 5.005,
+          "max": 7.007
+        },
+        "wait_s": {
+          "n": 9,
+          "p50": 1.001,
+          "p95": 4.4036,
+          "max": 6.006
+        }
+      },
+      "unlabeled": {
+        "clips": 3,
+        "notified": 2,
+        "no_notice": [
+          "video_020"
+        ],
+        "samples": 70,
+        "alerts": 27,
+        "events": 3,
+        "repeated": 2,
+        "notices": 2,
+        "first_alert_s": {
+          "n": 2,
+          "p50": 3.5,
+          "p95": 5.75,
+          "max": 6
+        },
+        "first_notice_s": {
+          "n": 2,
+          "p50": 8.5,
+          "p95": 14.35,
+          "max": 15
+        },
+        "wait_s": {
+          "n": 2,
+          "p50": 5.0,
+          "p95": 8.6,
+          "max": 9
+        }
+      }
+    },
+    "risk": {
+      "background": {
+        "clips": 5,
+        "notified": 2,
+        "no_notice": [
+          "video_003",
+          "video_004",
+          "video_005"
+        ],
+        "samples": 109,
+        "alerts": 8,
+        "events": 3,
+        "repeated": 2,
+        "notices": 2,
+        "first_alert_s": {
+          "n": 2,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0
+        },
+        "first_notice_s": {
+          "n": 2,
+          "p50": 1.5015,
+          "p95": 1.952,
+          "max": 2.002
+        },
+        "wait_s": {
+          "n": 2,
+          "p50": 1.5015,
+          "p95": 1.952,
+          "max": 2.002
+        }
+      },
+      "ongoing": {
+        "clips": 12,
+        "notified": 9,
+        "no_notice": [
+          "video_009",
+          "video_010",
+          "video_016"
+        ],
+        "samples": 355,
+        "alerts": 207,
+        "events": 18,
+        "repeated": 14,
+        "notices": 11,
+        "first_alert_s": {
+          "n": 10,
+          "p50": 0.0,
+          "p95": 3.1031,
+          "max": 4.004
+        },
+        "first_notice_s": {
+          "n": 9,
+          "p50": 1.001,
+          "p95": 8.8088,
+          "max": 10.01
+        },
+        "wait_s": {
+          "n": 9,
+          "p50": 1.001,
+          "p95": 6.006,
+          "max": 6.006
+        }
+      },
+      "unlabeled": {
+        "clips": 3,
+        "notified": 1,
+        "no_notice": [
+          "video_019",
+          "video_020"
+        ],
+        "samples": 70,
+        "alerts": 15,
+        "events": 3,
+        "repeated": 1,
+        "notices": 1,
+        "first_alert_s": {
+          "n": 2,
+          "p50": 8.5,
+          "p95": 14.35,
+          "max": 15
+        },
+        "first_notice_s": {
+          "n": 1,
+          "p50": 10.0,
+          "p95": 10.0,
+          "max": 10
+        },
+        "wait_s": {
+          "n": 1,
+          "p50": 8.0,
+          "p95": 8.0,
+          "max": 8
+        }
+      }
+    },
+    "continuous": {
+      "background": {
+        "clips": 5,
+        "notified": 1,
+        "no_notice": [
+          "video_002",
+          "video_003",
+          "video_004",
+          "video_005"
+        ],
+        "samples": 109,
+        "alerts": 17,
+        "events": 3,
+        "repeated": 2,
+        "notices": 1,
+        "first_alert_s": {
+          "n": 2,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0
+        },
+        "first_notice_s": {
+          "n": 1,
+          "p50": 1.001,
+          "p95": 1.001,
+          "max": 1.001
+        },
+        "wait_s": {
+          "n": 1,
+          "p50": 1.001,
+          "p95": 1.001,
+          "max": 1.001
+        }
+      },
+      "ongoing": {
+        "clips": 12,
+        "notified": 7,
+        "no_notice": [
+          "video_008",
+          "video_012",
+          "video_014",
+          "video_016",
+          "video_017"
+        ],
+        "samples": 355,
+        "alerts": 263,
+        "events": 15,
+        "repeated": 13,
+        "notices": 7,
+        "first_alert_s": {
+          "n": 11,
+          "p50": 0.0,
+          "p95": 23.5068,
+          "max": 46.0126
+        },
+        "first_notice_s": {
+          "n": 7,
+          "p50": 1.001,
+          "p95": 43.5101,
+          "max": 48.0146
+        },
+        "wait_s": {
+          "n": 7,
+          "p50": 1.001,
+          "p95": 22.9996,
+          "max": 31.9986
+        }
+      },
+      "unlabeled": {
+        "clips": 3,
+        "notified": 2,
+        "no_notice": [
+          "video_020"
+        ],
+        "samples": 70,
+        "alerts": 35,
+        "events": 2,
+        "repeated": 2,
+        "notices": 2,
+        "first_alert_s": {
+          "n": 2,
+          "p50": 2.0,
+          "p95": 3.8,
+          "max": 4
+        },
+        "first_notice_s": {
+          "n": 2,
+          "p50": 3.0,
+          "p95": 4.8,
+          "max": 5
+        },
+        "wait_s": {
+          "n": 2,
+          "p50": 1.0,
+          "p95": 1.0,
+          "max": 1
+        }
+      }
+    }
+  },
+  "by_clip": {
+    "e8": [
+      {
+        "clip": "video_001",
+        "kind": "background",
+        "samples": 29,
+        "alerts": 5,
+        "events": 2,
+        "repeated": 1,
+        "notices": 1,
+        "first_alert_s": 0,
+        "first_notice_s": 1.0010000000000001,
+        "wait_s": 1.0010000000000001,
+        "notice_times_s": [
+          1.0010000000000001
+        ],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_002",
+        "kind": "background",
+        "samples": 17,
+        "alerts": 12,
+        "events": 1,
+        "repeated": 1,
+        "notices": 1,
+        "first_alert_s": 0,
+        "first_notice_s": 1.0010000000000001,
+        "wait_s": 1.0010000000000001,
+        "notice_times_s": [
+          1.0010000000000001
+        ],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_003",
+        "kind": "background",
+        "samples": 13,
+        "alerts": 0,
+        "events": 0,
+        "repeated": 0,
+        "notices": 0,
+        "first_alert_s": null,
+        "first_notice_s": null,
+        "wait_s": null,
+        "notice_times_s": [],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_004",
+        "kind": "background",
+        "samples": 30,
+        "alerts": 0,
+        "events": 0,
+        "repeated": 0,
+        "notices": 0,
+        "first_alert_s": null,
+        "first_notice_s": null,
+        "wait_s": null,
+        "notice_times_s": [],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_005",
+        "kind": "background",
+        "samples": 20,
+        "alerts": 0,
+        "events": 0,
+        "repeated": 0,
+        "notices": 0,
+        "first_alert_s": null,
+        "first_notice_s": null,
+        "wait_s": null,
+        "notice_times_s": [],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_006",
+        "kind": "ongoing",
+        "samples": 61,
+        "alerts": 60,
+        "events": 1,
+        "repeated": 1,
+        "notices": 1,
+        "first_alert_s": 0,
+        "first_notice_s": 1.0010000000000001,
+        "wait_s": 1.0010000000000001,
+        "notice_times_s": [
+          1.0010000000000001
+        ],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_007",
+        "kind": "ongoing",
+        "samples": 19,
+        "alerts": 19,
+        "events": 1,
+        "repeated": 1,
+        "notices": 1,
+        "first_alert_s": 0,
+        "first_notice_s": 1.001,
+        "wait_s": 1.001,
+        "notice_times_s": [
+          1.001
+        ],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_008",
+        "kind": "ongoing",
+        "samples": 14,
+        "alerts": 14,
+        "events": 1,
+        "repeated": 1,
+        "notices": 1,
+        "first_alert_s": 0,
+        "first_notice_s": 1.001,
+        "wait_s": 1.001,
+        "notice_times_s": [
+          1.001
+        ],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_009",
+        "kind": "ongoing",
+        "samples": 13,
+        "alerts": 10,
+        "events": 1,
+        "repeated": 1,
+        "notices": 1,
+        "first_alert_s": 0,
+        "first_notice_s": 1,
+        "wait_s": 1,
+        "notice_times_s": [
+          1
+        ],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_010",
+        "kind": "ongoing",
+        "samples": 60,
+        "alerts": 3,
+        "events": 2,
+        "repeated": 1,
+        "notices": 1,
+        "first_alert_s": 46.01263333333333,
+        "first_notice_s": 48.014633333333336,
+        "wait_s": 2.0020000000000024,
+        "notice_times_s": [
+          48.014633333333336
+        ],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_011",
+        "kind": "ongoing",
+        "samples": 60,
+        "alerts": 45,
+        "events": 4,
+        "repeated": 3,
+        "notices": 2,
+        "first_alert_s": 1.0010000000000001,
+        "first_notice_s": 7.007000000000001,
+        "wait_s": 6.006,
+        "notice_times_s": [
+          7.007000000000001,
+          55.98926666666667
+        ],
+        "blocked_s": [
+          32.999633333333335
+        ]
+      },
+      {
+        "clip": "video_012",
+        "kind": "ongoing",
+        "samples": 26,
+        "alerts": 26,
+        "events": 1,
+        "repeated": 1,
+        "notices": 1,
+        "first_alert_s": 0,
+        "first_notice_s": 1.001,
+        "wait_s": 1.001,
+        "notice_times_s": [
+          1.001
+        ],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_013",
+        "kind": "ongoing",
+        "samples": 27,
+        "alerts": 27,
+        "events": 1,
+        "repeated": 1,
+        "notices": 1,
+        "first_alert_s": 0,
+        "first_notice_s": 1.001,
+        "wait_s": 1.001,
+        "notice_times_s": [
+          1.001
+        ],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_014",
+        "kind": "ongoing",
+        "samples": 41,
+        "alerts": 36,
+        "events": 1,
+        "repeated": 1,
+        "notices": 1,
+        "first_alert_s": 0,
+        "first_notice_s": 1.0010000000000001,
+        "wait_s": 1.0010000000000001,
+        "notice_times_s": [
+          1.0010000000000001
+        ],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_015",
+        "kind": "ongoing",
+        "samples": 12,
+        "alerts": 12,
+        "events": 1,
+        "repeated": 1,
+        "notices": 1,
+        "first_alert_s": 0,
+        "first_notice_s": 1.0010000000000001,
+        "wait_s": 1.0010000000000001,
+        "notice_times_s": [
+          1.0010000000000001
+        ],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_016",
+        "kind": "ongoing",
+        "samples": 10,
+        "alerts": 0,
+        "events": 0,
+        "repeated": 0,
+        "notices": 0,
+        "first_alert_s": null,
+        "first_notice_s": null,
+        "wait_s": null,
+        "notice_times_s": [],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_017",
+        "kind": "ongoing",
+        "samples": 12,
+        "alerts": 11,
+        "events": 1,
+        "repeated": 1,
+        "notices": 1,
+        "first_alert_s": 0,
+        "first_notice_s": 2,
+        "wait_s": 2,
+        "notice_times_s": [
+          2
+        ],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_018",
+        "kind": "unlabeled",
+        "samples": 29,
+        "alerts": 27,
+        "events": 1,
+        "repeated": 1,
+        "notices": 1,
+        "first_alert_s": 0,
+        "first_notice_s": 1,
+        "wait_s": 1,
+        "notice_times_s": [
+          1
+        ],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_019",
+        "kind": "unlabeled",
+        "samples": 16,
+        "alerts": 8,
+        "events": 1,
+        "repeated": 1,
+        "notices": 1,
+        "first_alert_s": 4,
+        "first_notice_s": 5,
+        "wait_s": 1,
+        "notice_times_s": [
+          5
+        ],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_020",
+        "kind": "unlabeled",
+        "samples": 25,
+        "alerts": 0,
+        "events": 0,
+        "repeated": 0,
+        "notices": 0,
+        "first_alert_s": null,
+        "first_notice_s": null,
+        "wait_s": null,
+        "notice_times_s": [],
+        "blocked_s": []
+      }
+    ],
+    "visible": [
+      {
+        "clip": "video_001",
+        "kind": "background",
+        "samples": 29,
+        "alerts": 3,
+        "events": 1,
+        "repeated": 1,
+        "notices": 1,
+        "first_alert_s": 0,
+        "first_notice_s": 1.0010000000000001,
+        "wait_s": 1.0010000000000001,
+        "notice_times_s": [
+          1.0010000000000001
+        ],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_002",
+        "kind": "background",
+        "samples": 17,
+        "alerts": 11,
+        "events": 2,
+        "repeated": 1,
+        "notices": 1,
+        "first_alert_s": 0,
+        "first_notice_s": 1.0010000000000001,
+        "wait_s": 1.0010000000000001,
+        "notice_times_s": [
+          1.0010000000000001
+        ],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_003",
+        "kind": "background",
+        "samples": 13,
+        "alerts": 0,
+        "events": 0,
+        "repeated": 0,
+        "notices": 0,
+        "first_alert_s": null,
+        "first_notice_s": null,
+        "wait_s": null,
+        "notice_times_s": [],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_004",
+        "kind": "background",
+        "samples": 30,
+        "alerts": 0,
+        "events": 0,
+        "repeated": 0,
+        "notices": 0,
+        "first_alert_s": null,
+        "first_notice_s": null,
+        "wait_s": null,
+        "notice_times_s": [],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_005",
+        "kind": "background",
+        "samples": 20,
+        "alerts": 0,
+        "events": 0,
+        "repeated": 0,
+        "notices": 0,
+        "first_alert_s": null,
+        "first_notice_s": null,
+        "wait_s": null,
+        "notice_times_s": [],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_006",
+        "kind": "ongoing",
+        "samples": 61,
+        "alerts": 48,
+        "events": 1,
+        "repeated": 1,
+        "notices": 1,
+        "first_alert_s": 0,
+        "first_notice_s": 1.0010000000000001,
+        "wait_s": 1.0010000000000001,
+        "notice_times_s": [
+          1.0010000000000001
+        ],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_007",
+        "kind": "ongoing",
+        "samples": 19,
+        "alerts": 19,
+        "events": 1,
+        "repeated": 1,
+        "notices": 1,
+        "first_alert_s": 0,
+        "first_notice_s": 1.001,
+        "wait_s": 1.001,
+        "notice_times_s": [
+          1.001
+        ],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_008",
+        "kind": "ongoing",
+        "samples": 14,
+        "alerts": 14,
+        "events": 1,
+        "repeated": 1,
+        "notices": 1,
+        "first_alert_s": 0,
+        "first_notice_s": 1.001,
+        "wait_s": 1.001,
+        "notice_times_s": [
+          1.001
+        ],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_009",
+        "kind": "ongoing",
+        "samples": 13,
+        "alerts": 2,
+        "events": 1,
+        "repeated": 0,
+        "notices": 0,
+        "first_alert_s": 0,
+        "first_notice_s": null,
+        "wait_s": null,
+        "notice_times_s": [],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_010",
+        "kind": "ongoing",
+        "samples": 60,
+        "alerts": 0,
+        "events": 0,
+        "repeated": 0,
+        "notices": 0,
+        "first_alert_s": null,
+        "first_notice_s": null,
+        "wait_s": null,
+        "notice_times_s": [],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_011",
+        "kind": "ongoing",
+        "samples": 60,
+        "alerts": 41,
+        "events": 4,
+        "repeated": 3,
+        "notices": 2,
+        "first_alert_s": 1.0010000000000001,
+        "first_notice_s": 7.007000000000001,
+        "wait_s": 6.006,
+        "notice_times_s": [
+          7.007000000000001,
+          55.98926666666667
+        ],
+        "blocked_s": [
+          32.999633333333335
+        ]
+      },
+      {
+        "clip": "video_012",
+        "kind": "ongoing",
+        "samples": 26,
+        "alerts": 26,
+        "events": 1,
+        "repeated": 1,
+        "notices": 1,
+        "first_alert_s": 0,
+        "first_notice_s": 1.001,
+        "wait_s": 1.001,
+        "notice_times_s": [
+          1.001
+        ],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_013",
+        "kind": "ongoing",
+        "samples": 27,
+        "alerts": 27,
+        "events": 1,
+        "repeated": 1,
+        "notices": 1,
+        "first_alert_s": 0,
+        "first_notice_s": 1.001,
+        "wait_s": 1.001,
+        "notice_times_s": [
+          1.001
+        ],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_014",
+        "kind": "ongoing",
+        "samples": 41,
+        "alerts": 36,
+        "events": 1,
+        "repeated": 1,
+        "notices": 1,
+        "first_alert_s": 0,
+        "first_notice_s": 1.0010000000000001,
+        "wait_s": 1.0010000000000001,
+        "notice_times_s": [
+          1.0010000000000001
+        ],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_015",
+        "kind": "ongoing",
+        "samples": 12,
+        "alerts": 10,
+        "events": 1,
+        "repeated": 1,
+        "notices": 1,
+        "first_alert_s": 1.0010000000000001,
+        "first_notice_s": 2.0020000000000002,
+        "wait_s": 1.0010000000000001,
+        "notice_times_s": [
+          2.0020000000000002
+        ],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_016",
+        "kind": "ongoing",
+        "samples": 10,
+        "alerts": 0,
+        "events": 0,
+        "repeated": 0,
+        "notices": 0,
+        "first_alert_s": null,
+        "first_notice_s": null,
+        "wait_s": null,
+        "notice_times_s": [],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_017",
+        "kind": "ongoing",
+        "samples": 12,
+        "alerts": 9,
+        "events": 1,
+        "repeated": 1,
+        "notices": 1,
+        "first_alert_s": 0,
+        "first_notice_s": 2,
+        "wait_s": 2,
+        "notice_times_s": [
+          2
+        ],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_018",
+        "kind": "unlabeled",
+        "samples": 29,
+        "alerts": 24,
+        "events": 1,
+        "repeated": 1,
+        "notices": 1,
+        "first_alert_s": 1,
+        "first_notice_s": 2,
+        "wait_s": 1,
+        "notice_times_s": [
+          2
+        ],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_019",
+        "kind": "unlabeled",
+        "samples": 16,
+        "alerts": 3,
+        "events": 2,
+        "repeated": 1,
+        "notices": 1,
+        "first_alert_s": 6,
+        "first_notice_s": 15,
+        "wait_s": 9,
+        "notice_times_s": [
+          15
+        ],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_020",
+        "kind": "unlabeled",
+        "samples": 25,
+        "alerts": 0,
+        "events": 0,
+        "repeated": 0,
+        "notices": 0,
+        "first_alert_s": null,
+        "first_notice_s": null,
+        "wait_s": null,
+        "notice_times_s": [],
+        "blocked_s": []
+      }
+    ],
+    "risk": [
+      {
+        "clip": "video_001",
+        "kind": "background",
+        "samples": 29,
+        "alerts": 2,
+        "events": 1,
+        "repeated": 1,
+        "notices": 1,
+        "first_alert_s": 0,
+        "first_notice_s": 2.0020000000000002,
+        "wait_s": 2.0020000000000002,
+        "notice_times_s": [
+          2.0020000000000002
+        ],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_002",
+        "kind": "background",
+        "samples": 17,
+        "alerts": 6,
+        "events": 2,
+        "repeated": 1,
+        "notices": 1,
+        "first_alert_s": 0,
+        "first_notice_s": 1.0010000000000001,
+        "wait_s": 1.0010000000000001,
+        "notice_times_s": [
+          1.0010000000000001
+        ],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_003",
+        "kind": "background",
+        "samples": 13,
+        "alerts": 0,
+        "events": 0,
+        "repeated": 0,
+        "notices": 0,
+        "first_alert_s": null,
+        "first_notice_s": null,
+        "wait_s": null,
+        "notice_times_s": [],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_004",
+        "kind": "background",
+        "samples": 30,
+        "alerts": 0,
+        "events": 0,
+        "repeated": 0,
+        "notices": 0,
+        "first_alert_s": null,
+        "first_notice_s": null,
+        "wait_s": null,
+        "notice_times_s": [],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_005",
+        "kind": "background",
+        "samples": 20,
+        "alerts": 0,
+        "events": 0,
+        "repeated": 0,
+        "notices": 0,
+        "first_alert_s": null,
+        "first_notice_s": null,
+        "wait_s": null,
+        "notice_times_s": [],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_006",
+        "kind": "ongoing",
+        "samples": 61,
+        "alerts": 33,
+        "events": 5,
+        "repeated": 3,
+        "notices": 2,
+        "first_alert_s": 4.0040000000000004,
+        "first_notice_s": 10.01,
+        "wait_s": 6.005999999999999,
+        "notice_times_s": [
+          10.01,
+          48.014633333333336
+        ],
+        "blocked_s": [
+          37.00363333333333
+        ]
+      },
+      {
+        "clip": "video_007",
+        "kind": "ongoing",
+        "samples": 19,
+        "alerts": 19,
+        "events": 1,
+        "repeated": 1,
+        "notices": 1,
+        "first_alert_s": 0,
+        "first_notice_s": 1.001,
+        "wait_s": 1.001,
+        "notice_times_s": [
+          1.001
+        ],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_008",
+        "kind": "ongoing",
+        "samples": 14,
+        "alerts": 14,
+        "events": 1,
+        "repeated": 1,
+        "notices": 1,
+        "first_alert_s": 0,
+        "first_notice_s": 1.001,
+        "wait_s": 1.001,
+        "notice_times_s": [
+          1.001
+        ],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_009",
+        "kind": "ongoing",
+        "samples": 13,
+        "alerts": 1,
+        "events": 1,
+        "repeated": 0,
+        "notices": 0,
+        "first_alert_s": 0,
+        "first_notice_s": null,
+        "wait_s": null,
+        "notice_times_s": [],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_010",
+        "kind": "ongoing",
+        "samples": 60,
+        "alerts": 0,
+        "events": 0,
+        "repeated": 0,
+        "notices": 0,
+        "first_alert_s": null,
+        "first_notice_s": null,
+        "wait_s": null,
+        "notice_times_s": [],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_011",
+        "kind": "ongoing",
+        "samples": 60,
+        "alerts": 37,
+        "events": 5,
+        "repeated": 4,
+        "notices": 2,
+        "first_alert_s": 1.0010000000000001,
+        "first_notice_s": 7.007000000000001,
+        "wait_s": 6.006,
+        "notice_times_s": [
+          7.007000000000001,
+          55.98926666666667
+        ],
+        "blocked_s": [
+          21.988633333333336,
+          32.999633333333335
+        ]
+      },
+      {
+        "clip": "video_012",
+        "kind": "ongoing",
+        "samples": 26,
+        "alerts": 26,
+        "events": 1,
+        "repeated": 1,
+        "notices": 1,
+        "first_alert_s": 0,
+        "first_notice_s": 1.001,
+        "wait_s": 1.001,
+        "notice_times_s": [
+          1.001
+        ],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_013",
+        "kind": "ongoing",
+        "samples": 27,
+        "alerts": 27,
+        "events": 1,
+        "repeated": 1,
+        "notices": 1,
+        "first_alert_s": 0,
+        "first_notice_s": 1.001,
+        "wait_s": 1.001,
+        "notice_times_s": [
+          1.001
+        ],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_014",
+        "kind": "ongoing",
+        "samples": 41,
+        "alerts": 36,
+        "events": 1,
+        "repeated": 1,
+        "notices": 1,
+        "first_alert_s": 0,
+        "first_notice_s": 1.0010000000000001,
+        "wait_s": 1.0010000000000001,
+        "notice_times_s": [
+          1.0010000000000001
+        ],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_015",
+        "kind": "ongoing",
+        "samples": 12,
+        "alerts": 6,
+        "events": 1,
+        "repeated": 1,
+        "notices": 1,
+        "first_alert_s": 2.0020000000000002,
+        "first_notice_s": 3.003,
+        "wait_s": 1.001,
+        "notice_times_s": [
+          3.003
+        ],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_016",
+        "kind": "ongoing",
+        "samples": 10,
+        "alerts": 0,
+        "events": 0,
+        "repeated": 0,
+        "notices": 0,
+        "first_alert_s": null,
+        "first_notice_s": null,
+        "wait_s": null,
+        "notice_times_s": [],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_017",
+        "kind": "ongoing",
+        "samples": 12,
+        "alerts": 8,
+        "events": 1,
+        "repeated": 1,
+        "notices": 1,
+        "first_alert_s": 2,
+        "first_notice_s": 3,
+        "wait_s": 1,
+        "notice_times_s": [
+          3
+        ],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_018",
+        "kind": "unlabeled",
+        "samples": 29,
+        "alerts": 14,
+        "events": 2,
+        "repeated": 1,
+        "notices": 1,
+        "first_alert_s": 2,
+        "first_notice_s": 10,
+        "wait_s": 8,
+        "notice_times_s": [
+          10
+        ],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_019",
+        "kind": "unlabeled",
+        "samples": 16,
+        "alerts": 1,
+        "events": 1,
+        "repeated": 0,
+        "notices": 0,
+        "first_alert_s": 15,
+        "first_notice_s": null,
+        "wait_s": null,
+        "notice_times_s": [],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_020",
+        "kind": "unlabeled",
+        "samples": 25,
+        "alerts": 0,
+        "events": 0,
+        "repeated": 0,
+        "notices": 0,
+        "first_alert_s": null,
+        "first_notice_s": null,
+        "wait_s": null,
+        "notice_times_s": [],
+        "blocked_s": []
+      }
+    ],
+    "continuous": [
+      {
+        "clip": "video_001",
+        "kind": "background",
+        "samples": 29,
+        "alerts": 5,
+        "events": 2,
+        "repeated": 1,
+        "notices": 1,
+        "first_alert_s": 0,
+        "first_notice_s": 1.0010000000000001,
+        "wait_s": 1.0010000000000001,
+        "notice_times_s": [
+          1.0010000000000001
+        ],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_002",
+        "kind": "background",
+        "samples": 17,
+        "alerts": 12,
+        "events": 1,
+        "repeated": 1,
+        "notices": 0,
+        "first_alert_s": 0,
+        "first_notice_s": null,
+        "wait_s": null,
+        "notice_times_s": [],
+        "blocked_s": [
+          1.0010000000000001
+        ]
+      },
+      {
+        "clip": "video_003",
+        "kind": "background",
+        "samples": 13,
+        "alerts": 0,
+        "events": 0,
+        "repeated": 0,
+        "notices": 0,
+        "first_alert_s": null,
+        "first_notice_s": null,
+        "wait_s": null,
+        "notice_times_s": [],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_004",
+        "kind": "background",
+        "samples": 30,
+        "alerts": 0,
+        "events": 0,
+        "repeated": 0,
+        "notices": 0,
+        "first_alert_s": null,
+        "first_notice_s": null,
+        "wait_s": null,
+        "notice_times_s": [],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_005",
+        "kind": "background",
+        "samples": 20,
+        "alerts": 0,
+        "events": 0,
+        "repeated": 0,
+        "notices": 0,
+        "first_alert_s": null,
+        "first_notice_s": null,
+        "wait_s": null,
+        "notice_times_s": [],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_006",
+        "kind": "ongoing",
+        "samples": 61,
+        "alerts": 60,
+        "events": 1,
+        "repeated": 1,
+        "notices": 1,
+        "first_alert_s": 0,
+        "first_notice_s": 1.0010000000000001,
+        "wait_s": 1.0010000000000001,
+        "notice_times_s": [
+          1.0010000000000001
+        ],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_007",
+        "kind": "ongoing",
+        "samples": 19,
+        "alerts": 19,
+        "events": 1,
+        "repeated": 1,
+        "notices": 1,
+        "first_alert_s": 0,
+        "first_notice_s": 1.001,
+        "wait_s": 1.001,
+        "notice_times_s": [
+          1.001
+        ],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_008",
+        "kind": "ongoing",
+        "samples": 14,
+        "alerts": 14,
+        "events": 1,
+        "repeated": 1,
+        "notices": 0,
+        "first_alert_s": 0,
+        "first_notice_s": null,
+        "wait_s": null,
+        "notice_times_s": [],
+        "blocked_s": [
+          1.001
+        ]
+      },
+      {
+        "clip": "video_009",
+        "kind": "ongoing",
+        "samples": 13,
+        "alerts": 10,
+        "events": 1,
+        "repeated": 1,
+        "notices": 1,
+        "first_alert_s": 0,
+        "first_notice_s": 1,
+        "wait_s": 1,
+        "notice_times_s": [
+          1
+        ],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_010",
+        "kind": "ongoing",
+        "samples": 60,
+        "alerts": 3,
+        "events": 2,
+        "repeated": 1,
+        "notices": 1,
+        "first_alert_s": 46.01263333333333,
+        "first_notice_s": 48.014633333333336,
+        "wait_s": 2.0020000000000024,
+        "notice_times_s": [
+          48.014633333333336
+        ],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_011",
+        "kind": "ongoing",
+        "samples": 60,
+        "alerts": 45,
+        "events": 4,
+        "repeated": 3,
+        "notices": 1,
+        "first_alert_s": 1.0010000000000001,
+        "first_notice_s": 32.999633333333335,
+        "wait_s": 31.998633333333334,
+        "notice_times_s": [
+          32.999633333333335
+        ],
+        "blocked_s": [
+          7.007000000000001,
+          55.98926666666667
+        ]
+      },
+      {
+        "clip": "video_012",
+        "kind": "ongoing",
+        "samples": 26,
+        "alerts": 26,
+        "events": 1,
+        "repeated": 1,
+        "notices": 0,
+        "first_alert_s": 0,
+        "first_notice_s": null,
+        "wait_s": null,
+        "notice_times_s": [],
+        "blocked_s": [
+          1.001
+        ]
+      },
+      {
+        "clip": "video_013",
+        "kind": "ongoing",
+        "samples": 27,
+        "alerts": 27,
+        "events": 1,
+        "repeated": 1,
+        "notices": 1,
+        "first_alert_s": 0,
+        "first_notice_s": 1.001,
+        "wait_s": 1.001,
+        "notice_times_s": [
+          1.001
+        ],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_014",
+        "kind": "ongoing",
+        "samples": 41,
+        "alerts": 36,
+        "events": 1,
+        "repeated": 1,
+        "notices": 0,
+        "first_alert_s": 0,
+        "first_notice_s": null,
+        "wait_s": null,
+        "notice_times_s": [],
+        "blocked_s": [
+          1.0010000000000001
+        ]
+      },
+      {
+        "clip": "video_015",
+        "kind": "ongoing",
+        "samples": 12,
+        "alerts": 12,
+        "events": 1,
+        "repeated": 1,
+        "notices": 1,
+        "first_alert_s": 0,
+        "first_notice_s": 1.0010000000000001,
+        "wait_s": 1.0010000000000001,
+        "notice_times_s": [
+          1.0010000000000001
+        ],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_016",
+        "kind": "ongoing",
+        "samples": 10,
+        "alerts": 0,
+        "events": 0,
+        "repeated": 0,
+        "notices": 0,
+        "first_alert_s": null,
+        "first_notice_s": null,
+        "wait_s": null,
+        "notice_times_s": [],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_017",
+        "kind": "ongoing",
+        "samples": 12,
+        "alerts": 11,
+        "events": 1,
+        "repeated": 1,
+        "notices": 0,
+        "first_alert_s": 0,
+        "first_notice_s": null,
+        "wait_s": null,
+        "notice_times_s": [],
+        "blocked_s": [
+          2
+        ]
+      },
+      {
+        "clip": "video_018",
+        "kind": "unlabeled",
+        "samples": 29,
+        "alerts": 27,
+        "events": 1,
+        "repeated": 1,
+        "notices": 1,
+        "first_alert_s": 0,
+        "first_notice_s": 1,
+        "wait_s": 1,
+        "notice_times_s": [
+          1
+        ],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_019",
+        "kind": "unlabeled",
+        "samples": 16,
+        "alerts": 8,
+        "events": 1,
+        "repeated": 1,
+        "notices": 1,
+        "first_alert_s": 4,
+        "first_notice_s": 5,
+        "wait_s": 1,
+        "notice_times_s": [
+          5
+        ],
+        "blocked_s": []
+      },
+      {
+        "clip": "video_020",
+        "kind": "unlabeled",
+        "samples": 25,
+        "alerts": 0,
+        "events": 0,
+        "repeated": 0,
+        "notices": 0,
+        "first_alert_s": null,
+        "first_notice_s": null,
+        "wait_s": null,
+        "notice_times_s": [],
+        "blocked_s": []
+      }
+    ]
+  }
+}

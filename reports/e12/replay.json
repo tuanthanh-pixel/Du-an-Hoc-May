@@ -1,0 +1,182 @@
+[
+  {
+    "clip": "video_001",
+    "kind": "background",
+    "samples": 29,
+    "alerts": 5,
+    "events": 2,
+    "repeated": 1,
+    "notices": 1
+  },
+  {
+    "clip": "video_002",
+    "kind": "background",
+    "samples": 17,
+    "alerts": 12,
+    "events": 1,
+    "repeated": 1,
+    "notices": 1
+  },
+  {
+    "clip": "video_003",
+    "kind": "background",
+    "samples": 13,
+    "alerts": 0,
+    "events": 0,
+    "repeated": 0,
+    "notices": 0
+  },
+  {
+    "clip": "video_004",
+    "kind": "background",
+    "samples": 30,
+    "alerts": 0,
+    "events": 0,
+    "repeated": 0,
+    "notices": 0
+  },
+  {
+    "clip": "video_005",
+    "kind": "background",
+    "samples": 20,
+    "alerts": 0,
+    "events": 0,
+    "repeated": 0,
+    "notices": 0
+  },
+  {
+    "clip": "video_006",
+    "kind": "ongoing",
+    "samples": 61,
+    "alerts": 60,
+    "events": 1,
+    "repeated": 1,
+    "notices": 1
+  },
+  {
+    "clip": "video_007",
+    "kind": "ongoing",
+    "samples": 19,
+    "alerts": 19,
+    "events": 1,
+    "repeated": 1,
+    "notices": 1
+  },
+  {
+    "clip": "video_008",
+    "kind": "ongoing",
+    "samples": 14,
+    "alerts": 14,
+    "events": 1,
+    "repeated": 1,
+    "notices": 1
+  },
+  {
+    "clip": "video_009",
+    "kind": "ongoing",
+    "samples": 13,
+    "alerts": 10,
+    "events": 1,
+    "repeated": 1,
+    "notices": 1
+  },
+  {
+    "clip": "video_010",
+    "kind": "ongoing",
+    "samples": 60,
+    "alerts": 3,
+    "events": 2,
+    "repeated": 1,
+    "notices": 1
+  },
+  {
+    "clip": "video_011",
+    "kind": "ongoing",
+    "samples": 60,
+    "alerts": 45,
+    "events": 4,
+    "repeated": 3,
+    "notices": 2
+  },
+  {
+    "clip": "video_012",
+    "kind": "ongoing",
+    "samples": 26,
+    "alerts": 26,
+    "events": 1,
+    "repeated": 1,
+    "notices": 1
+  },
+  {
+    "clip": "video_013",
+    "kind": "ongoing",
+    "samples": 27,
+    "alerts": 27,
+    "events": 1,
+    "repeated": 1,
+    "notices": 1
+  },
+  {
+    "clip": "video_014",
+    "kind": "ongoing",
+    "samples": 41,
+    "alerts": 36,
+    "events": 1,
+    "repeated": 1,
+    "notices": 1
+  },
+  {
+    "clip": "video_015",
+    "kind": "ongoing",
+    "samples": 12,
+    "alerts": 12,
+    "events": 1,
+    "repeated": 1,
+    "notices": 1
+  },
+  {
+    "clip": "video_016",
+    "kind": "ongoing",
+    "samples": 10,
+    "alerts": 0,
+    "events": 0,
+    "repeated": 0,
+    "notices": 0
+  },
+  {
+    "clip": "video_017",
+    "kind": "ongoing",
+    "samples": 12,
+    "alerts": 11,
+    "events": 1,
+    "repeated": 1,
+    "notices": 1
+  },
+  {
+    "clip": "video_018",
+    "kind": "unlabeled",
+    "samples": 29,
+    "alerts": 27,
+    "events": 1,
+    "repeated": 1,
+    "notices": 1
+  },
+  {
+    "clip": "video_019",
+    "kind": "unlabeled",
+    "samples": 16,
+    "alerts": 8,
+    "events": 1,
+    "repeated": 1,
+    "notices": 1
+  },
+  {
+    "clip": "video_020",
+    "kind": "unlabeled",
+    "samples": 25,
+    "alerts": 0,
+    "events": 0,
+    "repeated": 0,
+    "notices": 0
+  }
+]

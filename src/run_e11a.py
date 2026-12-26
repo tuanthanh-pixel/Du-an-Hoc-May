@@ -62,6 +62,11 @@ def read_archive(path):
             raise ValueError("Missing E10 tables")
         raw = z.read("frames.csv")
         metrics = json.loads(z.read("metrics.json"))
+    return read_tables(raw, metrics)
+
+
+def read_tables(raw, metrics):
+    """Validate the same E10 tables from either a ZIP or an archived report."""
     if metrics["sampling_hz"] != 1 or metrics["threshold"] != THRESHOLD:
         raise ValueError("Expected locked E8 at 1 Hz")
     reader = csv.DictReader(io.StringIO(raw.decode("utf-8-sig")))
