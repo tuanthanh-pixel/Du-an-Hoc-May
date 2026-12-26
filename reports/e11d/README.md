@@ -50,4 +50,4 @@ Tệp `E11d_results_auto_rgb.json` xác nhận tùy chọn trên, cùng mã băm
 
 - Bản RGB đã chốt · [Kết quả trình duyệt](rgb/webgpu_rgb.json) · [Thống kê tính lại](rgb/metrics.json) · [Theo ảnh](rgb/by_image.csv)
 - Lượt đầu · [Kết quả trình duyệt](webgpu_original.json) · [Thống kê tính lại](metrics.json) · [Theo ảnh](by_image.csv) · [Thử nghiệm ICC](icc_probe.json)
-- [Hướng dẫn chạy](../../docs/e11d.md)
+- [Hướng dẫn chạy](../../docs/deployment/onnx.md)

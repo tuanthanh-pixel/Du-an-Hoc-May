@@ -7,4 +7,4 @@ Ngày 26/12/2026, [Canh Rừng](https://canh-rung.pages.dev/) chạy trên Cloud
 - Dùng mô hình và cấu hình tải từ trang chính, chạy ONNX Runtime Web trên WASM bằng Node với RGB của ảnh AoF04430. Kết quả khớp PyTorch theo giới hạn E11d, có cảnh báo và hai hộp. Không gửi ảnh lên Cloudflare.
 - Chưa thao tác trực tiếp giao diện, webcam hoặc video trên tên miền công khai. Kiểm tra này không đo thời gian hoạt động dài hạn.
 
-[Kiểm tra tệp và HTTP](checks.json) · [Kết quả WASM](wasm.json) · [Quy trình cập nhật](../../docs/e11e.md)
+[Kiểm tra tệp và HTTP](checks.json) · [Kết quả WASM](wasm.json) · [Quy trình cập nhật](../../docs/deployment/cloudflare.md)

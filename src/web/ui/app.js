@@ -518,7 +518,7 @@ function selectMode(next) {
     $("examples").hidden = mode!=="image" || !config?.samples.length;
     $("videoMode").hidden = mode!=="video" || !!browserAI;
     $("clips").hidden = mode!=="video" || !config?.videos?.length;
-    if (mode==="rtsp" && !config?.rtsp) $("placeholder").textContent="Chưa cấu hình E9_RTSP_URL. Xem docs/e9.md để kết nối camera.";
+    if (mode==="rtsp" && !config?.rtsp) $("placeholder").textContent="Chưa cấu hình E9_RTSP_URL. Xem docs/deployment/local.md để kết nối camera.";
 }
 
 function openFile(file) {

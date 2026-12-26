@@ -51,4 +51,4 @@ Gói `runs/e11a/E11a_results.zip` qua kiểm tra CRC. SHA-256 của 20 clip, che
 
 - [Kết quả đủ 9 quy tắc](with_risks/metrics.json), [theo clip](with_risks/clips.csv), [theo mẫu](with_risks/frames.csv).
 - [Điểm từng hộp gốc](risk_export/frames.csv), [metadata lần chạy bổ sung](risk_export/metrics.json), [7 phương án trên E10 ban đầu](replay/metrics.json).
-- [Quy trình, tham số và lệnh tái lập](../../docs/e11a.md).
+- [Quy trình, tham số và lệnh tái lập](../../docs/evaluation/video.md).

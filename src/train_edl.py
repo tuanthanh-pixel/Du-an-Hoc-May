@@ -24,17 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 os.environ.setdefault("YOLO_CONFIG_DIR", str(ROOT / "runs" / ".ultralytics"))
 
-from src.edl_beta import BetaEDLYOLO  # noqa: E402
-from src.edl_model import EDLYOLO  # noqa: E402
-
-
-CONFIGS = {"dirichlet": ROOT / "configs" / "edl_train.yaml", "beta": ROOT / "configs" / "edl_beta_train.yaml"}
-MODEL_CLASSES = {"dirichlet": EDLYOLO, "beta": BetaEDLYOLO}
-DESCRIPTIONS = {
-    "dirichlet": ("YOLO11n with evidential class branch", "Evidential Deep Learning (Dirichlet)", "vacuity = K / sum(alpha)"),
-    "beta": ("YOLO11n with a separate per-class Beta evidence branch", "Evidential Deep Learning (per-class Beta)",
-             "u = 2 / (alpha + beta) of the predicted class"),
-}
+CONFIG = ROOT / "configs" / "edl_beta_train.yaml"
 
 
 def git_revision() -> str | None:
@@ -46,18 +36,18 @@ def git_revision() -> str | None:
         return None
 
 
-def main() -> None:
+def main(argv=None, *, model_class=None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--variant", choices=sorted(CONFIGS), default="beta")
+    parser.add_argument("--variant", choices=("beta",), default="beta", help=argparse.SUPPRESS)
     parser.add_argument("--epochs", type=int)
     parser.add_argument("--imgsz", type=int)
     parser.add_argument("--batch", type=int)
     parser.add_argument("--device", help="Ultralytics device, e.g. 0 or cpu")
     parser.add_argument("--kl-weight", type=float)
     parser.add_argument("--annealing-epochs", type=int)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
-    config = yaml.safe_load(CONFIGS[args.variant].read_text(encoding="utf-8"))
+    config = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
     edl_config = config.pop("edl")
     model_name = config.pop("model")
     for key in ("epochs", "imgsz", "batch", "device"):
@@ -74,7 +64,10 @@ def main() -> None:
 
     from ultralytics import __version__ as ultralytics_version
 
-    model = MODEL_CLASSES[args.variant](model_name, edl_config=edl_config)
+    if model_class is None:
+        from src.edl_beta import BetaEDLYOLO
+        model_class = BetaEDLYOLO
+    model = model_class(model_name, edl_config=edl_config)
     started_utc = datetime.now(timezone.utc).isoformat()
     model.train(**config)
 
@@ -82,9 +75,9 @@ def main() -> None:
     metadata = {
         "started_utc": started_utc,
         "variant": args.variant,
-        "architecture": DESCRIPTIONS[args.variant][0],
-        "uncertainty_method": DESCRIPTIONS[args.variant][1],
-        "uncertainty_score": DESCRIPTIONS[args.variant][2],
+        "architecture": "YOLO11n with a separate per-class Beta evidence branch",
+        "uncertainty_method": "Evidential Deep Learning (per-class Beta)",
+        "uncertainty_score": "u = 2 / (alpha + beta) of the predicted class",
         "ultralytics_version": ultralytics_version,
         "torch_version": torch.__version__,
         "python_version": platform.python_version(),
@@ -95,11 +88,9 @@ def main() -> None:
         "settings": config,
         "test_split_evaluated": False,
         "notes": [
-            "Initial research pilot; tune only on validation.",
-            "YOLO11 has no separate objectness branch; quality-target BCE is applied on every anchor and the assigner uses sigmoid scores.",
-            "Detection confidence for NMS is sigmoid(logit); per-class Beta u and p are retained as extras."
-            if args.variant == "beta"
-            else "Detection confidence for NMS is evidential belief mass; posterior class probability and vacuity are retained as extras.",
+            "Tune only on validation.",
+            "Quality-target BCE is applied on every anchor. The assigner uses sigmoid scores.",
+            "NMS uses sigmoid confidence. Per-class Beta u and p are retained as extras.",
         ],
     }
     metadata_path = save_dir / "edl_experiment_metadata.json"

@@ -1,6 +1,6 @@
 # E13 · Từ quyết định YOLO đến thông báo
 
-Ngày 26/12/2026 · YOLO11n Beta EDL, seed 3407, E8 khóa tại 0,6950797158, E7b hiển thị rủi ro từng hộp. Không huấn luyện, chọn lại ngưỡng hay đọc lại tập test. [Mở chế độ đo](https://canh-rung.pages.dev/?e13=1#video) · [Hướng dẫn](../../docs/e13.md) · [Kết quả từng clip](replay.json).
+Ngày 26/12/2026 · YOLO11n Beta EDL, seed 3407, E8 khóa tại 0,6950797158, E7b hiển thị rủi ro từng hộp. Không huấn luyện, chọn lại ngưỡng hay đọc lại tập test. [Mở chế độ đo](https://canh-rung.pages.dev/?e13=1#video) · [Hướng dẫn](../../docs/evaluation/performance.md) · [Kết quả từng clip](replay.json).
 
 ## Phát lại 534 mẫu trong 20 clip
 

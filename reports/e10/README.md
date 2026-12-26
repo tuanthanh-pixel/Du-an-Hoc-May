@@ -80,4 +80,4 @@ python -m src.run_e10 --check --inputs runs/e10/ready20
 python -m src.run_e10 --inputs runs/e10/ready20 --out runs/e10/evaluation20
 ```
 
-Kỳ vọng 20 clip và 534 mẫu. Trả về `runs/e10/evaluation20/E10_results.zip`. Xem thêm [định nghĩa chỉ số](../../docs/e10.md).
+Kỳ vọng 20 clip và 534 mẫu. Trả về `runs/e10/evaluation20/E10_results.zip`. Xem thêm [định nghĩa chỉ số](../../docs/evaluation/video.md).

@@ -81,7 +81,7 @@ def configure():
     deploy = subprocess.run([wrangler, "pages", "deploy", "runs/e11d/site", "--branch", "main", *flags],
                             cwd=ROOT, env=env)
     if deploy.returncode:
-        raise ValueError("Chưa phát hành được. Xem lệnh phát hành lại trong docs/e12b.md.")
+        raise ValueError("Chưa phát hành được. Xem lệnh phát hành lại trong docs/deployment/telegram.md.")
     print("Mở https://canh-rung.pages.dev/ → Telegram → nhập mã vận hành → Gửi tin thử.")
 
 

@@ -9,7 +9,7 @@
 1. **YOLO11n**, ảnh 640 px, seed 3407, dự đoán vị trí, lớp khói hoặc lửa và confidence. Nhánh Beta học bằng chứng riêng cho mỗi lớp và trả về `u = 2 / (α + β)` của lớp dự đoán. Bằng chứng ít tương ứng với độ bất định cao.
 2. **E8** lấy ứng viên từ confidence 0,01. Hồi quy logistic kết hợp confidence, lớp, số hộp, điểm của các hộp cùng và khác lớp cùng `log(u)`. Cảnh báo khi điểm ảnh đạt ngưỡng đã khóa 0,69508. Xem [hệ số đầy đủ](../e8/demo.json).
 3. **E7b** dùng đặc trưng từ mạng YOLO, hình học, quan hệ giữa hộp và `u` để ước lượng nguy cơ dự đoán sai. Giao diện giữ confidence gốc, hiển thị hộp từ 0,25 và dùng `fp_risk` để người xem cân nhắc.
-4. **Video** lấy mẫu mục tiêu 1 lần/giây. Cảnh báo lặp lại yêu cầu mẫu hiện tại và ít nhất một trong hai mẫu trước cùng báo. Sau ba mẫu yên lặng, đợt cảnh báo kết thúc. [E14](../../docs/e14.md) xử lý đổi nguồn và xếp hàng tin Telegram trong thời gian chờ.
+4. **Video** lấy mẫu mục tiêu 1 lần/giây. Cảnh báo lặp lại yêu cầu mẫu hiện tại và ít nhất một trong hai mẫu trước cùng báo. Sau ba mẫu yên lặng, đợt cảnh báo kết thúc. [Đổi nguồn E14](../../docs/deployment/telegram.md) xử lý đổi nguồn và xếp hàng tin Telegram trong thời gian chờ.
 
 ## 2. Phát hiện đối tượng trên validation
 

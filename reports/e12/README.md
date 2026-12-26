@@ -17,4 +17,4 @@ E12 gộp các mẫu báo thành sự kiện. Mỗi sự kiện đạt mức l�
 
 Ngày 26/12/2026, commit `8c122fb`, [bản Pages a5f62b63](https://a5f62b63.canh-rung.pages.dev/). Cả 17 tệp phục vụ qua HTTPS trên [tên miền chính](https://canh-rung.pages.dev/) khớp bản dựng. Đã qua 21 kiểm thử JavaScript và 3 kiểm thử đóng gói Python, bao gồm âm thanh và IndexedDB giả lập. Chưa kiểm tra trực tiếp loa, webcam hay hiển thị trên thiết bị thật trong lượt phát hành này.
 
-[Chi tiết theo clip](replay.json) · [Đối chiếu HTTPS](checks.json) · [Quy tắc E12](../../docs/e12.md)
+[Chi tiết theo clip](replay.json) · [Đối chiếu HTTPS](checks.json) · [Quy tắc E12](../../docs/deployment/local.md)

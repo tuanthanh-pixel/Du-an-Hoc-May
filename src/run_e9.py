@@ -260,7 +260,7 @@ def main():
     try:
         detector = Detector(args.device)
     except (OSError, ValueError) as exc:
-        parser.error(f"{exc} (docs/e9.md)")
+        parser.error(f"{exc} (docs/deployment/local.md)")
     if args.check:
         print("OK - E1 Beta / E8 / E7b")
         return

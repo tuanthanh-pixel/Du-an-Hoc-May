@@ -1,10 +1,10 @@
 # E8c · Độ bất đồng theo lớp và confidence
 
-> Báo cáo lưu trữ. Lệnh thí nghiệm trong tài liệu này dùng mã trước E15 ở commit `8c60360`. [Xem hướng dẫn](../../docs/e15.md).
+> Báo cáo lưu trữ. Lệnh thí nghiệm trong tài liệu này dùng mã trước E15 ở commit `8c60360`. [Xem hướng dẫn](../../docs/README.md).
 
 **Giữ E8 cho cảnh báo tự động.** Độ bất đồng giúp xếp hạng hộp sai trên toàn bộ tập ứng viên. Chưa thấy lợi ích ổn định khi chia hệ số theo lớp và vùng confidence, giảm báo giả hay ưu tiên ảnh cần xem.
 
-[Thiết kế](../../docs/e8c.md) · [Kết quả từ máy nhóm](validation/README.md) · [Chỉ số và khoảng tin cậy](validation/metrics.json) · [Quyết định từng ảnh](validation/alerts.csv) · [Điểm từng hộp](validation/boxes.csv)
+[Thiết kế](../../docs/model/alternative-methods.md#e8c) · [Kết quả từ máy nhóm](validation/README.md) · [Chỉ số và khoảng tin cậy](validation/metrics.json) · [Quyết định từng ảnh](validation/alerts.csv) · [Điểm từng hộp](validation/boxes.csv)
 
 ## Cảnh báo trên validation
 

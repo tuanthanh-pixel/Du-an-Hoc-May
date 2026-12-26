@@ -1,6 +1,6 @@
 # E14 · Kiểm thử tải trước và cảnh báo khi đổi nguồn
 
-Ngày 26/12/2026 · [Canh Rừng](https://canh-rung.pages.dev/) · [Bản Pages f319405b](https://f319405b.canh-rung.pages.dev/) · mã nguồn `808e11d`. Giữ nguyên ONNX, ngưỡng E8, rủi ro E7b và điều kiện lặp lại. [Hướng dẫn vận hành](../../docs/e14.md).
+Ngày 26/12/2026 · [Canh Rừng](https://canh-rung.pages.dev/) · [Bản Pages f319405b](https://f319405b.canh-rung.pages.dev/) · mã nguồn `808e11d`. Giữ nguyên ONNX, ngưỡng E8, rủi ro E7b và điều kiện lặp lại. [Hướng dẫn vận hành](../../docs/deployment/telegram.md).
 
 ## Phát lại hai phiên E13
 

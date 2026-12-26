@@ -1,8 +1,8 @@
 # E8e · MC-Dropout trên D-Fire validation
 
-> Báo cáo lưu trữ. Lệnh thí nghiệm trong tài liệu này dùng mã trước E15 ở commit `8c60360`. [Xem hướng dẫn](../../docs/e15.md).
+> Báo cáo lưu trữ. Lệnh thí nghiệm trong tài liệu này dùng mã trước E15 ở commit `8c60360`. [Xem hướng dẫn](../../docs/README.md).
 
-**Dừng thử nghiệm MC-Dropout và giữ E8.** Cấu hình chính dùng 10 mẫu và chính sách E. Cả năm lượt hiệu chỉnh đều tìm được ngưỡng, nhưng E8e phát hiện đúng ít hơn 50 ảnh và báo giả nhiều hơn 40 ảnh so với E8. [Tiêu chí đã chốt](../../docs/e8e.md) yêu cầu ít nhất 1.762 ảnh đúng, tối đa 31 báo giả và cải thiện ít nhất một trong hai chỉ số.
+**Dừng thử nghiệm MC-Dropout và giữ E8.** Cấu hình chính dùng 10 mẫu và chính sách E. Cả năm lượt hiệu chỉnh đều tìm được ngưỡng, nhưng E8e phát hiện đúng ít hơn 50 ảnh và báo giả nhiều hơn 40 ảnh so với E8. [Tiêu chí đã chốt](../../docs/model/alternative-methods.md#e8e) yêu cầu ít nhất 1.762 ảnh đúng, tối đa 31 báo giả và cải thiện ít nhất một trong hai chỉ số.
 
 ## Cảnh báo theo ảnh
 
@@ -35,7 +35,7 @@ Trên cùng dự đoán 10 mẫu, so sánh hộp sai với hộp đúng cùng l�
 
 ## Điều kiện chạy và nguồn số liệu
 
-YOLO11n 640 px, seed 3407, batch 11, fine-tune 20 epoch trong khoảng 51 phút trên RTX 3050 Laptop. `DropoutTrainer` (xem [mã trước E15](../../docs/e15.md)) chèn sáu lớp Dropout2d với p = 0,1 vào đầu phát hiện, độc lập với trường dropout mặc định trong YAML. Chỉ có một lượt fine-tune nên chưa tách được tác động của việc học thêm và Dropout khi so với baseline.
+YOLO11n 640 px, seed 3407, batch 11, fine-tune 20 epoch trong khoảng 51 phút trên RTX 3050 Laptop. `DropoutTrainer` (xem [mã trước E15](../../docs/README.md)) chèn sáu lớp Dropout2d với p = 0,1 vào đầu phát hiện, độc lập với trường dropout mặc định trong YAML. Chỉ có một lượt fine-tune nên chưa tách được tác động của việc học thêm và Dropout khi so với baseline.
 
 Trong cùng quy trình đánh giá, baseline đạt mAP50–95 0,3960 và 72,71 FPS. Checkpoint sau fine-tune khi tắt Dropout đạt 0,3869 và 72,66 FPS. Với 10 mẫu đạt 0,3812 và 37,13 FPS. Tốc độ tính từ tiền xử lý đến chọn hộp, chưa gồm đọc ảnh và hiển thị. Không sử dụng test cho E8e.
 

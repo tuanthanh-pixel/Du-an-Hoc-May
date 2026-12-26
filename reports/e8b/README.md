@@ -1,10 +1,10 @@
 # E8b · Deep Ensemble trên D-Fire
 
-> Báo cáo lưu trữ. Lệnh thí nghiệm trong tài liệu này dùng mã trước E15 ở commit `8c60360`. [Xem hướng dẫn](../../docs/e15.md).
+> Báo cáo lưu trữ. Lệnh thí nghiệm trong tài liệu này dùng mã trước E15 ở commit `8c60360`. [Xem hướng dẫn](../../docs/README.md).
 
 Mục tiêu là đo xem độ bất đồng giữa ba YOLO11n chuẩn có giúp nhận biết hộp sai và giảm báo giả sau khi đã biết confidence trung bình hay không. Giữ nguyên demo E8. Chỉ dùng train và validation.
 
-[Chạy E8b trên máy GPU và gửi lại kết quả](../../docs/e8b.md)
+[Thiết kế và kết quả E8b](../../docs/model/alternative-methods.md#e8b)
 
 ## Kết quả đã kiểm tra
 

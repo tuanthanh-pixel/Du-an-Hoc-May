@@ -1,10 +1,10 @@
 # E8d · Đánh giá cảnh báo theo lớp
 
-> Báo cáo lưu trữ. Lệnh thí nghiệm trong tài liệu này dùng mã trước E15 ở commit `8c60360`. [Xem hướng dẫn](../../docs/e15.md).
+> Báo cáo lưu trữ. Lệnh thí nghiệm trong tài liệu này dùng mã trước E15 ở commit `8c60360`. [Xem hướng dẫn](../../docs/README.md).
 
 **Giữ E8 cho demo.** E8 có ít báo giả nhất trong số các phương án đạt mục tiêu recall ảnh 90%. K có recall ảnh cao nhất và phù hợp để tham khảo khi ưu tiên hạn chế bỏ sót. L chưa cho thấy lợi ích bổ sung rõ ràng khi đưa độ bất đồng vào quyết định cảnh báo.
 
-[Thiết kế](../../docs/e8d.md) · [Báo cáo máy nhóm](validation/README.md) · [Chỉ số và bootstrap](validation/metrics.json) · [Bảng đối chiếu](validation_summary.csv) · [Các ảnh khác nhau giữa K và E8](K_vs_E8.csv)
+[Thiết kế](../../docs/model/alternative-methods.md#e8d) · [Báo cáo máy nhóm](validation/README.md) · [Chỉ số và bootstrap](validation/metrics.json) · [Bảng đối chiếu](validation_summary.csv) · [Các ảnh khác nhau giữa K và E8](K_vs_E8.csv)
 
 ## So sánh với E8 trên cùng validation
 

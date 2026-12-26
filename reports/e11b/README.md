@@ -1,6 +1,6 @@
 # E11b · Phân cấp cảnh báo khi xem video
 
-E11b giữ nguyên mô hình YOLO11n Beta EDL, ngưỡng E8 và rủi ro hộp E7b. Dùng [giao diện cục bộ](../../docs/e9.md) để phân biệt lần báo ban đầu và tín hiệu lặp lại. Không chờ đủ phiếu trước khi hiển thị cảnh báo.
+E11b giữ nguyên mô hình YOLO11n Beta EDL, ngưỡng E8 và rủi ro hộp E7b. Dùng [giao diện cục bộ](../../docs/deployment/local.md) để phân biệt lần báo ban đầu và tín hiệu lặp lại. Không chờ đủ phiếu trước khi hiển thị cảnh báo.
 
 ## Đối chiếu trên dữ liệu đã lưu
 

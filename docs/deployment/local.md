@@ -1,4 +1,6 @@
-# E11b · Demo phát hiện khói và lửa trên nền E9
+# Chạy Canh Rừng trên máy cá nhân
+
+Bản Python dùng checkpoint của nhóm và hỗ trợ RTSP. Nếu muốn thử trực tiếp ONNX trong trình duyệt, xem [đóng gói bản web](onnx.md). [Cảnh báo Telegram](telegram.md) cần API của bản Pages.
 
 ## Chạy tại thư mục gốc
 
@@ -40,7 +42,7 @@ Lệnh `--check` kiểm tra nội dung ba tệp bằng SHA-256. Nếu chuyển m
 
 Video, webcam và RTSP hiển thị **Cảnh báo ban đầu** ngay khi E8 báo. Nếu ít nhất một trong hai mẫu trước cũng báo, mẫu đang báo chuyển thành **Cảnh báo lặp lại**. Mẫu hiện tại dưới ngưỡng luôn giữ quyết định E8. Ảnh đơn chỉ dùng E8. Tua, phát lại, đổi nguồn hoặc khoảng cách mẫu trên 2 giây sẽ xóa phiếu cũ. Nhật ký giữ cả các đoạn đã xem trước khi tua.
 
-JSON giữ `decision` của E8 và thêm `alert_level`, `recent` (cũ đến mới), `alert_count`, `vote_2of3` và `sample_s` cho nguồn động. Với video, thời gian tính từ đầu clip. Với camera, `sample_s` dùng đồng hồ đơn điệu của trang và `time` là giờ địa phương. [Đối chiếu 534 mẫu E11a](../reports/e11b/README.md) giải thích giới hạn của hai cấp.
+JSON giữ `decision` của E8 và thêm `alert_level`, `recent` (cũ đến mới), `alert_count`, `vote_2of3` và `sample_s` cho nguồn động. Với video, thời gian tính từ đầu clip. Với camera, `sample_s` dùng đồng hồ đơn điệu của trang và `time` là giờ địa phương. [Đối chiếu 534 mẫu E11a](../../reports/e11b/README.md) giải thích giới hạn của hai cấp.
 
 ### Camera RTSP tùy chọn
 
@@ -53,12 +55,22 @@ python -m src.run_e9
 
 Cần OpenCV hỗ trợ FFmpeg. Máy chủ chỉ nghe trên 127.0.0.1, giữ địa chỉ RTSP bên Python, phục vụ một kết nối camera tại một thời điểm. Giữ thông tin xác thực ngoài Git và tránh chia sẻ nhật ký kết nối chứa URL. Demo không tự lưu kết quả phân tích lên đĩa, gửi Telegram hoặc học lại từ ảnh người dùng.
 
+## Âm báo và lịch sử sự kiện
+
+- Bật **Âm báo** để phát thử hai tiếng bíp. Âm thanh mặc định tắt. Nút **Thử cảnh báo** mở một tin minh họa, không ghi lịch sử và chỉ phát âm khi đang bật.
+- Với video hoặc webcam, cảnh báo đầu tiên tạo sự kiện. Lần đầu chuyển sang cảnh báo lặp lại cập nhật cùng sự kiện bằng khung hình mới, kèm điểm ảnh, confidence, Beta u và rủi ro sai E7b. Nhấn vào sự kiện để xem chi tiết và tải ảnh JPEG. Ảnh tĩnh chỉ tạo mục lịch sử.
+- **Tải JSON** trong phần sự kiện xuất thông tin tối đa 30 sự kiện đang hiển thị. Ảnh được tải riêng. Nhật ký phiên E11b vẫn xuất kết quả từng mẫu và đặt lại khi đổi nguồn.
+- Mặc định dữ liệu mới chỉ nằm trong thẻ đang mở. Bật **Lưu ảnh trên thiết bị** để giữ sự kiện mới và ảnh qua các lần mở trang bằng IndexedDB. Chỉ bật nếu được phép lưu hình ảnh. Có thể xem lại tối đa 30 sự kiện đã lưu trên cùng trình duyệt và địa chỉ website. Tắt tùy chọn không xóa dữ liệu cũ. Nhấn **Xóa** và xác nhận để xóa lịch sử trong thẻ này lẫn bản lưu của website trên trình duyệt này.
+- Đóng trang sẽ dừng phân tích. Không dựa vào bản demo làm kênh báo cháy duy nhất.
+
+Xem [cách gộp sự kiện và đo số đợt báo](../evaluation/video.md) và [quy tắc gửi khi đổi nguồn](telegram.md).
+
 ## Giải thích khi trình bày
 
 - E8 xét ảnh khi có ứng viên từ 0,01. Điểm ảnh từ 0,6950797158 trở lên dẫn tới **Cảnh báo**. Điểm thấp hơn dẫn tới **Cần kiểm tra**. **Không có ứng viên** vẫn có thể là một lần bỏ sót.
 - Hộp hiển thị từ 0,25. E8 có thể cảnh báo khi chưa có hộp hiển thị. Độ tin cậy là điểm YOLO. Bất định là Beta u, tăng khi bằng chứng yếu. Rủi ro sai là ước lượng riêng của E7b. Hai chỉ số này có ý nghĩa khác nhau.
-- Kiểm tra ảnh `AoF04430.jpg` với cả [lệnh cũ](../src/alert_risk.py) và giao diện. Trên máy CPU hiện tại, E8 cảnh báo với một hộp lửa khoảng 68,9% và một hộp khói khoảng 64,5%. Đây là ví dụ minh họa.
-- [Số liệu E8](../reports/e8/README.md) tính theo ảnh. [E10](../reports/e10/README.md) và [E11a](../reports/e11a/README.md) đánh giá thăm dò trên video ngắn. Chưa có mốc khởi phát để đo độ trễ phát hiện. Không dùng demo làm hệ thống báo cháy duy nhất.
+- Kiểm tra ảnh `AoF04430.jpg` với cả [lệnh kiểm tra ảnh](../../src/alert_risk.py) và giao diện. Trên máy CPU hiện tại, E8 cảnh báo với một hộp lửa khoảng 68,9% và một hộp khói khoảng 64,5%. Đây là ví dụ minh họa.
+- [Số liệu E8](../../reports/e8/README.md) tính theo ảnh. [E10](../../reports/e10/README.md) và [E11a](../../reports/e11a/README.md) đánh giá thăm dò trên video ngắn. Chưa có mốc khởi phát để đo độ trễ phát hiện. Không dùng demo làm hệ thống báo cháy duy nhất.
 
 ## Kiểm thử nhẹ
 

@@ -1,6 +1,8 @@
-# E13 · Kiểm thử hệ thống
+# Đo hiệu năng và thời gian phản hồi
 
-Trang chính đã cập nhật [E14](e14.md). Khi phát lại E13 ngoại tuyến, kịch bản liên tục vẫn dùng quy tắc giữ khoảng chờ cũ để tái lập số liệu.
+[Hai phiên thiết bị E13](../../reports/e13/README.md) · [Mô phỏng đổi nguồn E14](../../reports/e14/README.md)
+
+Trang chính đã cập nhật [cơ chế đổi nguồn E14](../deployment/telegram.md). Khi phát lại E13 ngoại tuyến, kịch bản liên tục vẫn dùng quy tắc giữ khoảng chờ cũ để tái lập số liệu.
 
 ## Đo một phiên trên máy nhóm
 
@@ -20,7 +22,7 @@ Tổng hợp một phiên từ thư mục gốc bằng `python -m src.run_e13 --
 
 ## Tái lập bằng số liệu đã lưu
 
-Từ thư mục gốc, dùng Python 3.10+, Node 24 và các thư viện E11d. Không cần PyTorch, GPU hoặc khóa bot để phát lại.
+Từ thư mục gốc, dùng Python 3.10+, Node 24 và các thư viện trong [hướng dẫn ONNX](../deployment/onnx.md). Không cần PyTorch, GPU hoặc khóa bot để phát lại.
 
 ```powershell
 python -m src.run_e13
@@ -28,4 +30,17 @@ python -m unittest discover -s tests -p test_e13.py -v
 node --test tests/test_e11b.js tests/test_e11d.mjs tests/test_e12.js tests/test_e12b.mjs tests/test_e13.js
 ```
 
-Lệnh đầu ghi `runs/e13/replay.json`. So sánh với [báo cáo E13](../reports/e13/README.md). Độ trễ gửi thật phải lấy từ phiên trình duyệt. Không trộn số đo cũ với đồng hồ máy đang phát lại.
+Lệnh đầu ghi `runs/e13/replay.json`. So sánh với [báo cáo E13](../../reports/e13/README.md). Độ trễ gửi thật phải lấy từ phiên trình duyệt. Không trộn số đo cũ với đồng hồ máy đang phát lại.
+
+## Tải trước và hàng đợi khi đổi nguồn
+
+Mở [chế độ đo](https://canh-rung.pages.dev/?e13=1#video), chọn **Tải trước AI**, sau đó phát video. Đợi hết tin chờ rồi tải `E13_results.json`. Lưu tên mới, ví dụ `runs/e14/E13_results_webgpu.json`, để giữ nguyên dữ liệu E13.
+
+```powershell
+python -m src.run_e13 --session runs/e14/E13_results_webgpu.json
+node --test tests/test_e11b.js tests/test_e11d.mjs tests/test_e12.js tests/test_e12b.mjs tests/test_e13.js tests/test_e14.js
+python -m unittest discover -s tests -v
+python -m src.run_e11d --build-only
+```
+
+Thời gian `preparation.elapsed_ms` đo từ khi yêu cầu tải trước đến khi worker sẵn sàng. Nếu chọn tệp trước khi chuẩn bị xong, thời gian chờ còn lại có thể nằm trong `processing_ms`. Không cộng hai số đo khi chúng chồng nhau. Thời gian từ khung xác nhận tới phản hồi gồm thời gian xếp hàng. Một cảnh báo có thể có hai yêu cầu nếu lần đầu bị giới hạn. So sánh theo mã mẫu khi đếm sự kiện.

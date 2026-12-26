@@ -14,7 +14,7 @@ Cập nhật 26/12/2026. Mỗi bảng cần ghi rõ tập dữ liệu, seed, đ�
 |---|---|
 | Dữ liệu, nhãn và rò rỉ | [EDA](eda/eda.md), [danh sách ảnh validation](eda/validation_split.json), [đối chiếu pHash](eda/split_leakage_audit.json) |
 | Baseline YOLO11n | [Cấu hình và môi trường](baseline/experiment_metadata.json), [86 epoch](baseline/results.csv), [test đã chạy](baseline/test_metrics.json) |
-| EDL lần đầu, không học | [100 epoch mAP bằng 0](edl/results_yolo11n_edl_failed.csv), [nguyên nhân và cách sửa](../docs/training-edl.md) |
+| EDL lần đầu, không học | [100 epoch mAP bằng 0](edl/results_yolo11n_edl_failed.csv), [nguyên nhân và cách sửa](../docs/model/alternative-methods.md) |
 | EDL lần 2 và lần 3 | [Chẩn đoán](edl/diagnose_score_function_yolo11n_edl-2.json), [91 epoch](edl/results_yolo11n_edl-3.csv), [test đã chạy](edl/test_metrics_yolo11n_edl.json) |
 | E1 Beta | [86 epoch](edl/results_yolo11n_edl_beta.csv), [so sánh ba mô hình](edl/uncertainty_analysis_val_e1.json), [bootstrap bộ lọc](edl/e1_alert_bootstrap_v2.json) |
 | E1 so với E1c | [Tổng hợp ba seed và giới hạn dữ liệu](edl/confidence_controlled_e1_e1c.md) |
@@ -51,5 +51,5 @@ Recall ở đây tính trên đối tượng. E6 tính recall cảnh báo trên 
 - Tập test ban đầu có 1.979 ảnh gần train và 385 ảnh gần validation. Hai nhóm có thể giao nhau. E6 và E7 chỉ sử dụng validation. E8 khóa cấu hình rồi đánh giá trên 1.963 ảnh sau khi loại các nhóm pHash nối với train hoặc validation. Mọi thay đổi dựa trên kết quả này cần một tập đánh giá độc lập mới.
 - E1c chưa có dự đoán theo hộp hoặc checkpoint tại máy này. Số liệu tổng hợp ba seed trong tài liệu gốc chưa được tái tính. Không sử dụng chúng như số liệu của E6 hoặc E7.
 - Baseline dừng trước epoch đầu chỉ còn [nhật ký](baseline_attempt.json). Khi dọn dự án, đã bỏ thư mục chạy dở và 29 checkpoint định kỳ của ba lần chạy EDL đã kết thúc. Giữ best.pt, last.pt và last_safe.pt của từng lần chạy EDL. Muốn phục hồi trạng thái tại một epoch trung gian đã xóa sẽ cần huấn luyện lại.
-- Đồ thị và hình ví dụ vẫn nằm trong runs/baseline/baseline_yolo11n_ket_qua/bieu_do, runs/proposed và runs/test_evaluation. CSV gốc của E1 nằm trong runs/uncertainty_analysis. Không xóa chúng khi cần tái lập. Xem [ghi chú dọn mã E15](../docs/e15.md) để tra lại các script cũ.
+- Đồ thị và hình ví dụ vẫn nằm trong runs/baseline/baseline_yolo11n_ket_qua/bieu_do, runs/proposed và runs/test_evaluation. CSV gốc của E1 nằm trong runs/uncertainty_analysis. Không xóa chúng khi cần tái lập. Xem [ghi chú dọn mã E15](../docs/README.md) để tra lại các script cũ.
 - Các bản sao JSON mới của baseline test và E1 bootstrap đã thay đường dẫn máy cá nhân bằng đường dẫn tương đối. Các giá trị đo được giữ nguyên.

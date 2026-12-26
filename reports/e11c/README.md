@@ -37,6 +37,6 @@ Hai bên cùng báo khói, có một hộp hiển thị với confidence khoản
 
 ## Dữ liệu và kiểm chứng
 
-- [Quy trình chạy](../../docs/e11c.md), [thông số và số liệu gốc](metrics.json), [toàn bộ đầu ra hai bên sau xử lý](comparisons.json), [đối chiếu theo ảnh](by_image.csv), [kiểm tra vị trí 8154](probe_WEB08127.json).
+- [Quy trình chạy](../../docs/deployment/onnx.md), [thông số và số liệu gốc](metrics.json), [toàn bộ đầu ra hai bên sau xử lý](comparisons.json), [đối chiếu theo ảnh](by_image.csv), [kiểm tra vị trí 8154](probe_WEB08127.json).
 - Đã kiểm tra CRC hai ZIP, mã băm mô hình, checkpoint, cấu hình E8/E7b và 128 ảnh. Đã đối chiếu lại danh sách chọn ảnh, quyết định, sai lệch sau xử lý và tổng hợp từ từng bản ghi. ZIP chỉ lưu cực đại sai lệch đầu ra thô cho từng ảnh. Chỉ chạy lại hai mạng trên ảnh ngoại lệ.
 - SHA-256 của `runs/e11c/E11c_results.zip` là `ec9b16dbe36d9dc09ad65552e7a64c670f93f9bd4b3dd7eb909806b1b4798528`.

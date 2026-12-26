@@ -12,7 +12,7 @@ YOLO11n + Beta EDL phát hiện khói và lửa. E8 quyết định cảnh báo 
 
 ## Chạy từ thư mục gốc
 
-Bản Python cần checkpoint `runs/proposed/yolo11n_edl_beta/weights/best.pt` của nhóm. Cấu hình đã khóa ở `reports/e8/demo.json` và `reports/e7b/demo.json`. Xem [hướng dẫn local](docs/e9.md).
+Bản Python cần checkpoint `runs/proposed/yolo11n_edl_beta/weights/best.pt` của nhóm. Cấu hình đã khóa ở `reports/e8/demo.json` và `reports/e7b/demo.json`. Xem [hướng dẫn local](docs/deployment/local.md).
 
 ```powershell
 python -m src.run_e9
@@ -21,7 +21,7 @@ python -m src.alert_risk --image data/val/images/AoF04430.jpg
 
 Mở [localhost:8765](http://127.0.0.1:8765) sau lệnh đầu. Chạy lệnh thứ hai trong terminal khác để kiểm tra một ảnh.
 
-Bản trình duyệt cần Node.js và `runs/e11c/E11c_inputs.zip`. Xem [hướng dẫn dựng web](docs/e11d.md), [phát hành](docs/e11e.md) và [Telegram](docs/e12b.md).
+Bản trình duyệt cần Node.js và `runs/e11c/E11c_inputs.zip`. Xem [hướng dẫn dựng web](docs/deployment/onnx.md), [phát hành](docs/deployment/cloudflare.md) và [Telegram](docs/deployment/telegram.md).
 
 ```powershell
 npm.cmd ci --prefix src/web/browser --ignore-scripts
@@ -48,4 +48,4 @@ node --test tests/test_e11b.js tests/test_e11d.mjs tests/test_e12.js tests/test_
 python -m src.run_e15
 ```
 
-Lệnh cuối tạo lại bảng và biểu đồ từ số liệu có sẵn. [Hướng dẫn E15](docs/e15.md) ghi các đường dẫn mới và cách tra cứu thử nghiệm đã dừng. Không hiệu chỉnh lại ngưỡng dựa trên kết quả test.
+Lệnh cuối tạo lại bảng và biểu đồ từ số liệu có sẵn. [Mục lục tài liệu](docs/README.md) ghi các đường dẫn mới và cách tra cứu thử nghiệm đã dừng. Không hiệu chỉnh lại ngưỡng dựa trên kết quả test.

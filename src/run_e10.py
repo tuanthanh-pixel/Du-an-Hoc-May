@@ -1,4 +1,4 @@
-"""Offline video benchmark for locked E8. See docs/e10.md for the input layout."""
+"""Offline video benchmark for locked E8. See docs/evaluation/video.md for the input layout."""
 import argparse
 import csv
 import hashlib

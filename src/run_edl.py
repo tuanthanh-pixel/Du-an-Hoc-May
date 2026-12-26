@@ -4,7 +4,7 @@
     python src/run_edl.py            # train thật, hoặc chạy tiếp nếu đang dở
     python src/run_edl.py --status   # chỉ cập nhật báo cáo
     python src/run_edl.py --test     # đánh giá test một lần, chỉ khi train xong và validation ổn
-    Mặc định chạy E1 Beta. Dùng --variant dirichlet để đối chiếu với mô hình cũ.
+    Mô hình huấn luyện là YOLO11n với nhánh Beta EDL theo lớp.
 
 Cấu hình chính nằm trong configs/edl_beta_train.yaml.
 Trừ --test, chỉ dùng train/validation.
@@ -26,20 +26,14 @@ ROOT = Path(__file__).resolve().parents[1]
 os.chdir(ROOT)  # data.yaml dùng đường dẫn tương đối
 sys.path.insert(0, str(ROOT))
 os.environ.setdefault("YOLO_CONFIG_DIR", str(ROOT / "runs" / ".ultralytics"))
-_pre = argparse.ArgumentParser(add_help=False)
-_pre.add_argument("--variant", choices=("dirichlet", "beta"), default="beta")
-VARIANT = _pre.parse_known_args()[0].variant
-BETA = VARIANT == "beta"
-REPORT = ROOT / ("BAO_CAO_TIEN_DO_EDL_BETA.md" if BETA else "BAO_CAO_TIEN_DO_EDL.md")
-STATE = ROOT / "runs" / ("training_state_edl_beta.json" if BETA else "training_state_edl_v3.json")
-TEST_NAME = "yolo11n_edl_beta_test" if BETA else "yolo11n_edl_test"
-LAUNCHER = "CHAY_EDL_BETA.bat" if BETA else "CHAY_EDL.bat"
+REPORT = ROOT / "BAO_CAO_TIEN_DO_EDL_BETA.md"
+STATE = ROOT / "runs" / "training_state_edl_beta.json"
+TEST_NAME = "yolo11n_edl_beta_test"
 GUARD_EPOCH, GUARD_MAP50 = 3, 0.01  # baseline đạt mAP@50 = 0.34 ngay ở epoch 1
 M50, M95 = "metrics/mAP50(B)", "metrics/mAP50-95(B)"
 COLS = [("metrics/precision(B)", "Precision"), ("metrics/recall(B)", "Recall"), (M50, "mAP@50"), (M95, "mAP@50:95"),
-        ("metrics/edl_posterior_class_ece_iou50", "ECE"), ("metrics/edl_vacuity_error_auroc_iou50", "AUROC vacuity")]
-if BETA:
-    COLS += [("metrics/edl_one_minus_p_error_auroc_iou50", "AUROC 1-p")]
+        ("metrics/edl_posterior_class_ece_iou50", "ECE"), ("metrics/edl_vacuity_error_auroc_iou50", "AUROC Beta u"),
+        ("metrics/edl_one_minus_p_error_auroc_iou50", "AUROC 1-p")]
 
 
 def now() -> str:
@@ -92,7 +86,7 @@ def write_report() -> None:
     if status == "đang chạy" and not alive(s.get("pid")):
         status = "bị ngắt giữa chừng"
     rows = read_rows(s.get("run"))
-    out = [f"# Báo cáo tiến độ YOLO11n + EDL{' Beta (E1)' if BETA else ''}", "", f"- Cập nhật: {now()}", f"- Trạng thái: **{status}**",
+    out = ["# Báo cáo tiến độ YOLO11n + Beta EDL", "", f"- Cập nhật: {now()}", f"- Trạng thái: **{status}**",
            f"- Epoch đã xong: **{len(rows)}/{s.get('epochs', '?')}** (dừng sớm nếu 10 epoch liền không cải thiện)"]
     if s.get("run"):
         out += [f"- Batch: {s.get('batch')}, ảnh {s.get('imgsz')} px", f"- Thư mục run: `{s['run']}`"]
@@ -104,9 +98,9 @@ def write_report() -> None:
                 "- Baseline để so (validation, epoch 76): mAP@50:95 = 0.4019, mAP@50 = 0.7173",
                 "", "## 10 epoch gần nhất", "", "| Epoch | " + " | ".join(t for _, t in COLS) + " |", "|" + "---:|" * (len(COLS) + 1)]
         out += [f"| {r['epoch']} | " + " | ".join(f"{float(r.get(k) or 'nan'):.4f}" for k, _ in COLS) + " |" for r in rows[-10:]]
-    tips = {"hoàn thành": "Training đã xong. Xem validation ở trên; nếu ổn thì mở `CHAY_TEST_EDL.bat` để đánh giá test.",
+    tips = {"hoàn thành": "Đã huấn luyện xong. Xem kết quả validation và quy trình trong `docs/evaluation/detection.md`.",
             "đang chạy": "Đang chạy, không mở thêm lần nữa. Ctrl+C để dừng; chỉ mất epoch đang dở."}
-    out += ["", "## Làm gì tiếp", "", tips.get(status, f"Mở `{LAUNCHER}` để chạy hoặc chạy tiếp."), "",
+    out += ["", "## Làm gì tiếp", "", tips.get(status, "Chạy `python src/run_edl.py` để bắt đầu hoặc tiếp tục."), "",
             "Số liệu trên là validation, không phải test.", ""]
     REPORT.write_text("\n".join(out), encoding="utf-8")
 
@@ -185,22 +179,16 @@ def cuda() -> bool:
     return torch.cuda.is_available()
 
 
-def base_class():
-    if BETA:
-        from src.edl_beta import BetaEDLYOLO
-        return BetaEDLYOLO
-    from src.edl_model import EDLYOLO
-    return EDLYOLO
+def mini() -> None:
+    """Chạy một epoch và validation trên máy huấn luyện."""
+    from src.edl_beta import BetaEDLDetectionValidator, BetaEDLYOLO
 
-
-def mini(edl) -> None:
-    """Chạy trọn train + validation + đánh giá cuối trên dữ liệu thật, ở thư mục riêng."""
-    model = base_class()("yolo11n.pt")
+    model = BetaEDLYOLO("yolo11n.pt")
     metrics = model.train(data=str(ROOT / "data.yaml"), epochs=1, fraction=0.01, imgsz=640, batch=8, workers=2, seed=3407,
-                          project=str(ROOT / "runs" / "smoke"), name="edl_beta_mini" if BETA else "edl_mini", exist_ok=True, plots=True)
+                          project=str(ROOT / "runs" / "smoke"), name="edl_beta_mini", exist_ok=True, plots=True)
     summary = getattr(metrics, "edl_summary", None)
-    if not isinstance(model.trainer.validator, edl.EDLDetectionValidator) or not summary:
-        raise SystemExit("SMOKE TEST THẤT BẠI: validation không dùng EDLDetectionValidator.")
+    if not isinstance(model.trainer.validator, BetaEDLDetectionValidator) or not summary:
+        raise SystemExit("SMOKE TEST THẤT BẠI: validation không dùng BetaEDLDetectionValidator.")
     if not all(math.isfinite(float(v)) for v in summary.values()):
         raise SystemExit(f"SMOKE TEST THẤT BẠI: chỉ số không hữu hạn {summary}")
     print(f"SMOKE TEST ĐẠT. {summary}")
@@ -211,7 +199,7 @@ def main() -> None:
     ap.add_argument("--status", action="store_true")
     ap.add_argument("--mini", action="store_true")
     ap.add_argument("--test", action="store_true")
-    ap.add_argument("--variant", choices=("dirichlet", "beta"), default=VARIANT)
+    ap.add_argument("--variant", choices=("beta",), help=argparse.SUPPRESS)
     args, passthrough = ap.parse_known_args()  # tham số còn lại chuyển cho train_edl.py
     if args.status:
         write_report()
@@ -227,16 +215,16 @@ def main() -> None:
         write_report()
         raise SystemExit(f"Lần train EDL này đã hoàn thành. Xem {REPORT.name}.")
 
-    import src.edl_model as edl
     if args.mini:
-        mini(edl)
+        mini()
         return
-    import src.train_edl as train_edl
+    from src import train_edl
+    from src.edl_beta import BetaEDLYOLO
 
     last = resumable(state.get("run"))
     print(f"Chạy tiếp từ {last}" if last else "Bắt đầu lần train mới", flush=True)
 
-    class ResumableEDLYOLO(base_class()):
+    class ResumableEDLYOLO(BetaEDLYOLO):
         def __init__(self, model, edl_config=None, **kwargs):
             super().__init__(str(last) if last else model, edl_config=edl_config, **kwargs)
             self.add_callback("on_train_start", on_start)
@@ -246,12 +234,10 @@ def main() -> None:
         def train(self, **config):
             return super().train(resume=True) if last else super().train(**config)
 
-    train_edl.MODEL_CLASSES[VARIANT] = ResumableEDLYOLO
-    sys.argv = ["train_edl.py", "--variant", VARIANT, *passthrough]
     if os.name == "nt":  # giữ máy không tự ngủ; hết hiệu lực khi tiến trình thoát
         ctypes.windll.kernel32.SetThreadExecutionState(0x80000000 | 0x00000001)
     try:
-        train_edl.main()
+        train_edl.main(passthrough, model_class=ResumableEDLYOLO)
         save_state(status="hoàn thành", pid=None)
     except KeyboardInterrupt:
         save_state(status="tạm dừng", pid=None)

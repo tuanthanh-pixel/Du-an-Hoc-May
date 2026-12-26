@@ -42,7 +42,7 @@ def viewer():
                         '  <script src="/e13.js" defer></script>\n  <script src="/app.js"')
     html = html.replace("E11b", "E14").replace("Đang chuẩn bị ảnh mẫu…", "Đang mở ứng dụng…")
     html = html.replace(" Chọn OpenCV trước khi mở tệp để xét lần lượt từng giây.", "")
-    html = html.replace("Máy chủ chỉ dùng nguồn RTSP do người chạy cấu hình. Hướng dẫn cài đặt nằm trong docs/e9.md.",
+    html = html.replace("Máy chủ chỉ dùng nguồn RTSP do người chạy cấu hình. Hướng dẫn cài đặt nằm trong docs/deployment/local.md.",
                         "Mô hình chạy ngay trong trình duyệt. Lần đầu cần tải khoảng 34 MiB. "
                         "Telegram chỉ nhận thông tin khi người vận hành bật gửi thật. "
                         "Gửi ảnh cần bật riêng. Đóng trang sẽ dừng phân tích.")
