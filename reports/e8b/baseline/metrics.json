@@ -1,0 +1,202 @@
+{
+  "split": "validation",
+  "images": 3274,
+  "groups": 2090,
+  "target": 0.9,
+  "bootstrap": 1000,
+  "checkpoint_sha256": [
+    "79b3144dc80dfa2f800f85198000452c550b5a742d78861939f7814ed84338b6"
+  ],
+  "timing": {
+    "device": "NVIDIA GeForce GTX 1650",
+    "peak_allocated_mib": 53.0419921875,
+    "fps": {
+      "A": 38.18467897619411
+    }
+  },
+  "A": {
+    "boxes": 26048,
+    "tp": 3928,
+    "policies": {
+      "A": {
+        "false_alarms": 85,
+        "fpr": 0.06381381381381382,
+        "recall": 0.9001029866117405,
+        "image_recall": 0.9155509783728115,
+        "fire_recall": 0.9504310344827587,
+        "smoke_recall": 0.8840250142126208,
+        "fire_only": 0.9398907103825137,
+        "smoke_only": 0.8254437869822485,
+        "visible_recall": 0.8522142121524202,
+        "box_precision": 0.6670990056204064,
+        "alerts_without_visible_box": 21,
+        "target_met": true,
+        "review": 502,
+        "no_candidate": 909,
+        "missed_no_correct_candidate": 95,
+        "missed_by_gate": 99,
+        "recall_ceiling": 0.951081359423275,
+        "folds": [
+          {
+            "fold": 0,
+            "calibration_feasible": true,
+            "threshold": 0.3153008222579956,
+            "false_alarms": 24,
+            "fpr": 0.09022556390977443,
+            "recall": 0.82560706401766,
+            "image_recall": 0.8520971302428256,
+            "fire_recall": 0.9621621621621622,
+            "smoke_recall": 0.8129496402877698,
+            "fire_only": 0.9166666666666666,
+            "smoke_only": 0.7276119402985075,
+            "visible_recall": 0.7858719646799117,
+            "box_precision": 0.6391650099403579,
+            "alerts_without_visible_box": 0,
+            "target_met": false,
+            "review": 228,
+            "no_candidate": 81,
+            "missed_no_correct_candidate": 46,
+            "missed_by_gate": 33,
+            "recall_ceiling": 0.8984547461368654
+          },
+          {
+            "fold": 1,
+            "calibration_feasible": true,
+            "threshold": 0.3153008222579956,
+            "false_alarms": 5,
+            "fpr": 0.018726591760299626,
+            "recall": 0.8817204301075269,
+            "image_recall": 0.8897849462365591,
+            "fire_recall": 0.946236559139785,
+            "smoke_recall": 0.8597014925373134,
+            "fire_only": 0.918918918918919,
+            "smoke_only": 0.7849462365591398,
+            "visible_recall": 0.8333333333333334,
+            "box_precision": 0.7045454545454546,
+            "alerts_without_visible_box": 0,
+            "target_met": false,
+            "review": 94,
+            "no_candidate": 209,
+            "missed_no_correct_candidate": 11,
+            "missed_by_gate": 33,
+            "recall_ceiling": 0.9704301075268817
+          },
+          {
+            "fold": 2,
+            "calibration_feasible": true,
+            "threshold": 0.3384188711643219,
+            "false_alarms": 6,
+            "fpr": 0.02247191011235955,
+            "recall": 0.9139784946236559,
+            "image_recall": 0.9247311827956989,
+            "fire_recall": 0.9351351351351351,
+            "smoke_recall": 0.9017857142857143,
+            "fire_only": 0.9444444444444444,
+            "smoke_only": 0.8449197860962567,
+            "visible_recall": 0.8736559139784946,
+            "box_precision": 0.6916666666666667,
+            "alerts_without_visible_box": 0,
+            "target_met": true,
+            "review": 72,
+            "no_candidate": 217,
+            "missed_no_correct_candidate": 13,
+            "missed_by_gate": 19,
+            "recall_ceiling": 0.9650537634408602
+          },
+          {
+            "fold": 3,
+            "calibration_feasible": true,
+            "threshold": 0.16526231169700623,
+            "false_alarms": 10,
+            "fpr": 0.03759398496240601,
+            "recall": 0.9624664879356568,
+            "image_recall": 0.9731903485254692,
+            "fire_recall": 0.9623655913978495,
+            "smoke_recall": 0.9494047619047619,
+            "fire_only": 0.972972972972973,
+            "smoke_only": 0.93048128342246,
+            "visible_recall": 0.900804289544236,
+            "box_precision": 0.6626637554585153,
+            "alerts_without_visible_box": 10,
+            "target_met": true,
+            "review": 55,
+            "no_candidate": 211,
+            "missed_no_correct_candidate": 11,
+            "missed_by_gate": 3,
+            "recall_ceiling": 0.9705093833780161
+          },
+          {
+            "fold": 4,
+            "calibration_feasible": true,
+            "threshold": 0.17330163717269897,
+            "false_alarms": 40,
+            "fpr": 0.15037593984962405,
+            "recall": 0.9327956989247311,
+            "image_recall": 0.9516129032258065,
+            "fire_recall": 0.946236559139785,
+            "smoke_recall": 0.9134328358208955,
+            "fire_only": 0.9459459459459459,
+            "smoke_only": 0.8817204301075269,
+            "visible_recall": 0.8817204301075269,
+            "box_precision": 0.6420704845814978,
+            "alerts_without_visible_box": 11,
+            "target_met": true,
+            "review": 53,
+            "no_candidate": 191,
+            "missed_no_correct_candidate": 14,
+            "missed_by_gate": 11,
+            "recall_ceiling": 0.9623655913978495
+          }
+        ]
+      }
+    },
+    "conditional": {
+      "all": {
+        "pairs": 136675,
+        "A": {
+          "estimate": 0.5531296872141943,
+          "valid": 1000,
+          "ci95": [
+            0.5081725017573764,
+            0.6051489684928122
+          ]
+        }
+      },
+      "smoke": {
+        "pairs": 40124,
+        "A": {
+          "estimate": 0.6835808992124415,
+          "valid": 1000,
+          "ci95": [
+            0.6426877286369995,
+            0.7259466883027959
+          ]
+        }
+      },
+      "fire": {
+        "pairs": 96551,
+        "A": {
+          "estimate": 0.49891767045395696,
+          "valid": 1000,
+          "ci95": [
+            0.4525217368008651,
+            0.5459119515902465
+          ]
+        }
+      },
+      "display": {
+        "pairs": 6703,
+        "A": {
+          "estimate": 0.5094733701327764,
+          "valid": 1000,
+          "ci95": [
+            0.48225679090416385,
+            0.5388177796028462
+          ]
+        }
+      }
+    },
+    "spearman_vs_one_minus_confidence": {}
+  },
+  "paired": {}
+}

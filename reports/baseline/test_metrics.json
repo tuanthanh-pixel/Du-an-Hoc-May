@@ -1,0 +1,18 @@
+{
+  "split": "test",
+  "weights": "runs/baseline/baseline_yolo11n_ket_qua/best.pt",
+  "ultralytics_version": "8.4.239",
+  "torch_version": "2.6.0+cpu",
+  "imgsz": 640,
+  "device": "cpu",
+  "images": 4306,
+  "instances": 5189,
+  "inference_ms_per_image": 23.4,
+  "metrics": {
+    "precision": 0.7786663406594256,
+    "recall": 0.6899906751677702,
+    "mAP50": 0.7642416109269756,
+    "mAP50_95": 0.4384000580545588
+  },
+  "save_dir": "runs/test_evaluation/baseline_yolo11n_test"
+}

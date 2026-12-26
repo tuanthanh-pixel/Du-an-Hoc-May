@@ -1,0 +1,27 @@
+{
+  "images": 128,
+  "matched": 128,
+  "passed": 126,
+  "decision_counts": {
+    "alert": 89,
+    "review": 19,
+    "no_candidate": 20
+  },
+  "boxes": 226,
+  "alert_without_visible_box": 9,
+  "boundary_passed": 32,
+  "max_errors": {
+    "confidence": 0.03048008680343628,
+    "beta_u": 0.002535594627261162,
+    "fp_risk": 0.03133116800378877,
+    "xyxy": 3.6764633178711392,
+    "background_risk": 0.0007391793386158918
+  },
+  "elapsed_median": 60.549999952316284,
+  "total_median": 72.85000002384186,
+  "elapsed_p95": 119.41499998569489,
+  "device": "webgpu",
+  "mode": "validation",
+  "source_sha256": "544c17795750e2b274987e078bdd3973c3e87e1aebc506f5e98fcca11eece388",
+  "model_sha256": "308a7d591c636132fe0c6172f847b86297aa316f06c595ac2894e8d63cdcedea"
+}

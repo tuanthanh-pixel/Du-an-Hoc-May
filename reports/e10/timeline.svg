@@ -1,0 +1,693 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1110 928" width="1110" height="928" role="img" aria-labelledby="title desc">
+<title id="title">E10 · Cảnh báo theo thời gian trên 20 clip</title><desc id="desc">Mỗi ô là một mẫu tại giây tương ứng. Hai clip nền có cảnh báo. 11 trong 12 clip đang cháy có ít nhất một cảnh báo.</desc>
+<style>text{font-family:Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}.cell:hover{stroke:#102f32;stroke-width:2}</style><rect width="1110" height="928" fill="#fafbf9"/>
+<text x="30" y="42" font-size="27" font-weight="700" fill="#203d40" text-anchor="start">E10   /   Diễn biến cảnh báo trên 20 video</text>
+<text x="30" y="72" font-size="16" font-weight="400" fill="#436065" text-anchor="start">YOLO11n Beta EDL  ·  E8  ·  534 mẫu  ·  Mỗi ô ứng với một lần phân tích ở tần số 1 Hz</text>
+<rect x="30" y="94" width="15" height="15" rx="2" fill="#c54a29" class="bg"></rect>
+<text x="53" y="107" font-size="15" font-weight="600" fill="#203d40" text-anchor="start">Cảnh báo</text>
+<rect x="185" y="94" width="15" height="15" rx="2" fill="#efbd58" class="bg"></rect>
+<text x="208" y="107" font-size="15" font-weight="600" fill="#203d40" text-anchor="start">Cần kiểm tra</text>
+<rect x="385" y="94" width="15" height="15" rx="2" fill="#bdccda" class="bg"></rect>
+<text x="408" y="107" font-size="15" font-weight="600" fill="#203d40" text-anchor="start">Không có ứng viên</text>
+<text x="669" y="107" font-size="15" font-weight="500" fill="#203d40" text-anchor="start">•   Cảnh báo không có hộp hiển thị</text>
+<text x="31" y="146" font-size="14" font-weight="650" fill="#203d40" text-anchor="start">Mã clip</text>
+<text x="151" y="146" font-size="13" font-weight="500" fill="#415b60" text-anchor="middle">0 s</text>
+<text x="211" y="146" font-size="13" font-weight="500" fill="#415b60" text-anchor="middle">5 s</text>
+<text x="271" y="146" font-size="13" font-weight="500" fill="#415b60" text-anchor="middle">10 s</text>
+<text x="331" y="146" font-size="13" font-weight="500" fill="#415b60" text-anchor="middle">15 s</text>
+<text x="391" y="146" font-size="13" font-weight="500" fill="#415b60" text-anchor="middle">20 s</text>
+<text x="451" y="146" font-size="13" font-weight="500" fill="#415b60" text-anchor="middle">25 s</text>
+<text x="511" y="146" font-size="13" font-weight="500" fill="#415b60" text-anchor="middle">30 s</text>
+<text x="571" y="146" font-size="13" font-weight="500" fill="#415b60" text-anchor="middle">35 s</text>
+<text x="631" y="146" font-size="13" font-weight="500" fill="#415b60" text-anchor="middle">40 s</text>
+<text x="691" y="146" font-size="13" font-weight="500" fill="#415b60" text-anchor="middle">45 s</text>
+<text x="751" y="146" font-size="13" font-weight="500" fill="#415b60" text-anchor="middle">50 s</text>
+<text x="811" y="146" font-size="13" font-weight="500" fill="#415b60" text-anchor="middle">55 s</text>
+<text x="871" y="146" font-size="13" font-weight="500" fill="#415b60" text-anchor="middle">60 s</text>
+<text x="971" y="146" font-size="14" font-weight="650" fill="#203d40" text-anchor="end">Báo / mẫu</text>
+<text x="1075" y="146" font-size="14" font-weight="650" fill="#203d40" text-anchor="end">Số đợt</text>
+<rect x="22" y="157" width="1066" height="27" rx="2" fill="#e0ece7" class="bg"></rect>
+<text x="31" y="176" font-size="13" font-weight="700" fill="#194b43" text-anchor="start">NỀN   ·   5 clip</text>
+<text x="31" y="206" font-size="15" font-weight="550" fill="#203d40" text-anchor="start">video_001</text>
+<rect x="145" y="189" width="731" height="21" rx="2" fill="#eff2f2" class="bg"></rect>
+<rect x="145" y="189" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_001 · 0.00 s · Cảnh báo · Điểm 0.9691 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="157" y="189" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_001 · 1.00 s · Cảnh báo · Điểm 0.8616 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="169" y="189" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_001 · 2.00 s · Cảnh báo · Điểm 0.9478 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="181" y="189" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_001 · 3.00 s · Cảnh báo · Điểm 0.8600 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<circle cx="186.5" cy="199.5" r="2" fill="white" pointer-events="none"/>
+<rect x="193" y="189" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_001 · 4.00 s · Cần kiểm tra · Điểm 0.5101 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="205" y="189" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_001 · 5.00 s · Cần kiểm tra · Điểm 0.1576 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="217" y="189" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_001 · 6.01 s · Cần kiểm tra · Điểm 0.1569 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="229" y="189" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_001 · 7.01 s · Cảnh báo · Điểm 0.7847 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<circle cx="234.5" cy="199.5" r="2" fill="white" pointer-events="none"/>
+<rect x="241" y="189" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_001 · 8.01 s · Cần kiểm tra · Điểm 0.3907 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="253" y="189" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_001 · 9.01 s · Cần kiểm tra · Điểm 0.3699 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="265" y="189" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_001 · 10.01 s · Cần kiểm tra · Điểm 0.5173 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="277" y="189" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_001 · 11.01 s · Cần kiểm tra · Điểm 0.5766 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="289" y="189" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_001 · 12.01 s · Cần kiểm tra · Điểm 0.3028 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="301" y="189" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_001 · 13.01 s · Cần kiểm tra · Điểm 0.5505 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="313" y="189" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_001 · 14.01 s · Cần kiểm tra · Điểm 0.2765 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="325" y="189" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_001 · 15.02 s · Cần kiểm tra · Điểm 0.0200 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="337" y="189" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_001 · 16.02 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="349" y="189" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_001 · 16.98 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="361" y="189" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_001 · 17.98 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="373" y="189" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_001 · 18.99 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="385" y="189" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_001 · 19.99 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="397" y="189" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_001 · 20.99 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="409" y="189" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_001 · 21.99 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="421" y="189" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_001 · 22.99 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="433" y="189" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_001 · 23.99 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="445" y="189" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_001 · 24.99 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="457" y="189" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_001 · 25.99 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="469" y="189" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_001 · 26.99 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="481" y="189" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_001 · 27.99 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<text x="971" y="206" font-size="15" font-weight="600" fill="#203d40" text-anchor="end">5 / 29</text>
+<text x="1075" y="206" font-size="15" font-weight="500" fill="#203d40" text-anchor="end">2</text>
+<text x="31" y="235" font-size="15" font-weight="550" fill="#203d40" text-anchor="start">video_002</text>
+<rect x="145" y="218" width="731" height="21" rx="2" fill="#eff2f2" class="bg"></rect>
+<rect x="145" y="218" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_002 · 0.00 s · Cảnh báo · Điểm 0.9786 · Hộp khói 2 · Hộp lửa 0</title></rect>
+<rect x="157" y="218" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_002 · 1.00 s · Cảnh báo · Điểm 0.9499 · Hộp khói 3 · Hộp lửa 0</title></rect>
+<rect x="169" y="218" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_002 · 2.00 s · Cảnh báo · Điểm 0.9570 · Hộp khói 3 · Hộp lửa 0</title></rect>
+<rect x="181" y="218" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_002 · 3.00 s · Cảnh báo · Điểm 0.9569 · Hộp khói 3 · Hộp lửa 0</title></rect>
+<rect x="193" y="218" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_002 · 4.00 s · Cảnh báo · Điểm 0.8785 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="205" y="218" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_002 · 5.00 s · Cảnh báo · Điểm 0.9084 · Hộp khói 2 · Hộp lửa 0</title></rect>
+<rect x="217" y="218" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_002 · 6.01 s · Cảnh báo · Điểm 0.9214 · Hộp khói 2 · Hộp lửa 0</title></rect>
+<rect x="229" y="218" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_002 · 7.01 s · Cần kiểm tra · Điểm 0.6462 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="241" y="218" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_002 · 8.01 s · Cảnh báo · Điểm 0.7252 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="253" y="218" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_002 · 9.01 s · Cảnh báo · Điểm 0.8089 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="265" y="218" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_002 · 10.01 s · Cần kiểm tra · Điểm 0.4914 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="277" y="218" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_002 · 11.01 s · Cảnh báo · Điểm 0.7924 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="289" y="218" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_002 · 12.01 s · Cần kiểm tra · Điểm 0.5947 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="301" y="218" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_002 · 13.01 s · Cảnh báo · Điểm 0.7029 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<circle cx="306.5" cy="228.5" r="2" fill="white" pointer-events="none"/>
+<rect x="313" y="218" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_002 · 14.01 s · Cần kiểm tra · Điểm 0.6050 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="325" y="218" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_002 · 15.02 s · Cần kiểm tra · Điểm 0.1131 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="337" y="218" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_002 · 16.02 s · Cảnh báo · Điểm 0.8648 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<text x="971" y="235" font-size="15" font-weight="600" fill="#203d40" text-anchor="end">12 / 17</text>
+<text x="1075" y="235" font-size="15" font-weight="500" fill="#203d40" text-anchor="end">5</text>
+<text x="31" y="264" font-size="15" font-weight="550" fill="#203d40" text-anchor="start">video_003</text>
+<rect x="145" y="247" width="731" height="21" rx="2" fill="#eff2f2" class="bg"></rect>
+<rect x="145" y="247" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_003 · 0.00 s · Cần kiểm tra · Điểm 0.0091 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="157" y="247" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_003 · 1.00 s · Cần kiểm tra · Điểm 0.0021 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="169" y="247" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_003 · 2.00 s · Cần kiểm tra · Điểm 0.0092 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="181" y="247" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_003 · 3.00 s · Cần kiểm tra · Điểm 0.0010 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="193" y="247" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_003 · 4.00 s · Cần kiểm tra · Điểm 0.0018 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="205" y="247" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_003 · 5.00 s · Cần kiểm tra · Điểm 0.0015 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="217" y="247" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_003 · 6.01 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="229" y="247" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_003 · 7.01 s · Cần kiểm tra · Điểm 0.0008 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="241" y="247" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_003 · 8.01 s · Cần kiểm tra · Điểm 0.0063 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="253" y="247" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_003 · 9.01 s · Cần kiểm tra · Điểm 0.0022 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="265" y="247" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_003 · 10.01 s · Cần kiểm tra · Điểm 0.0023 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="277" y="247" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_003 · 11.01 s · Cần kiểm tra · Điểm 0.0007 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="289" y="247" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_003 · 12.01 s · Cần kiểm tra · Điểm 0.0008 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<text x="971" y="264" font-size="15" font-weight="600" fill="#203d40" text-anchor="end">0 / 13</text>
+<text x="1075" y="264" font-size="15" font-weight="500" fill="#203d40" text-anchor="end">0</text>
+<text x="31" y="293" font-size="15" font-weight="550" fill="#203d40" text-anchor="start">video_004</text>
+<rect x="145" y="276" width="731" height="21" rx="2" fill="#eff2f2" class="bg"></rect>
+<rect x="145" y="276" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_004 · 0.00 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="157" y="276" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_004 · 1.00 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="169" y="276" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_004 · 2.00 s · Cần kiểm tra · Điểm 0.0013 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="181" y="276" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_004 · 3.00 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="193" y="276" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_004 · 4.00 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="205" y="276" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_004 · 5.00 s · Cần kiểm tra · Điểm 0.3677 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="217" y="276" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_004 · 6.01 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="229" y="276" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_004 · 7.01 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="241" y="276" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_004 · 8.01 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="253" y="276" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_004 · 9.01 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="265" y="276" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_004 · 10.01 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="277" y="276" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_004 · 11.01 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="289" y="276" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_004 · 12.01 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="301" y="276" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_004 · 13.01 s · Cần kiểm tra · Điểm 0.1039 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="313" y="276" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_004 · 14.01 s · Cần kiểm tra · Điểm 0.0476 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="325" y="276" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_004 · 15.02 s · Cần kiểm tra · Điểm 0.0037 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="337" y="276" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_004 · 16.02 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="349" y="276" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_004 · 16.98 s · Cần kiểm tra · Điểm 0.0667 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="361" y="276" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_004 · 17.98 s · Cần kiểm tra · Điểm 0.0357 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="373" y="276" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_004 · 18.99 s · Cần kiểm tra · Điểm 0.0181 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="385" y="276" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_004 · 19.99 s · Cần kiểm tra · Điểm 0.0320 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="397" y="276" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_004 · 20.99 s · Cần kiểm tra · Điểm 0.4601 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="409" y="276" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_004 · 21.99 s · Cần kiểm tra · Điểm 0.0187 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="421" y="276" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_004 · 22.99 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="433" y="276" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_004 · 23.99 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="445" y="276" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_004 · 24.99 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="457" y="276" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_004 · 25.99 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="469" y="276" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_004 · 26.99 s · Cần kiểm tra · Điểm 0.0148 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="481" y="276" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_004 · 27.99 s · Cần kiểm tra · Điểm 0.0764 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="493" y="276" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_004 · 29.00 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<text x="971" y="293" font-size="15" font-weight="600" fill="#203d40" text-anchor="end">0 / 30</text>
+<text x="1075" y="293" font-size="15" font-weight="500" fill="#203d40" text-anchor="end">0</text>
+<text x="31" y="322" font-size="15" font-weight="550" fill="#203d40" text-anchor="start">video_005</text>
+<rect x="145" y="305" width="731" height="21" rx="2" fill="#eff2f2" class="bg"></rect>
+<rect x="145" y="305" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_005 · 0.00 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="157" y="305" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_005 · 1.00 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="169" y="305" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_005 · 2.00 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="181" y="305" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_005 · 3.00 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="193" y="305" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_005 · 4.00 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="205" y="305" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_005 · 5.00 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="217" y="305" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_005 · 6.00 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="229" y="305" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_005 · 7.00 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="241" y="305" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_005 · 8.00 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="253" y="305" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_005 · 9.00 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="265" y="305" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_005 · 10.00 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="277" y="305" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_005 · 11.00 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="289" y="305" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_005 · 12.00 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="301" y="305" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_005 · 13.00 s · Cần kiểm tra · Điểm 0.2380 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="313" y="305" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_005 · 14.00 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="325" y="305" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_005 · 15.00 s · Cần kiểm tra · Điểm 0.0047 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="337" y="305" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_005 · 16.00 s · Cần kiểm tra · Điểm 0.0202 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="349" y="305" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_005 · 17.00 s · Cần kiểm tra · Điểm 0.0180 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="361" y="305" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_005 · 18.00 s · Cần kiểm tra · Điểm 0.0322 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="373" y="305" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_005 · 19.00 s · Cần kiểm tra · Điểm 0.1330 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<text x="971" y="322" font-size="15" font-weight="600" fill="#203d40" text-anchor="end">0 / 20</text>
+<text x="1075" y="322" font-size="15" font-weight="500" fill="#203d40" text-anchor="end">0</text>
+<rect x="22" y="340" width="1066" height="27" rx="2" fill="#e0ece7" class="bg"></rect>
+<text x="31" y="359" font-size="13" font-weight="700" fill="#194b43" text-anchor="start">ĐÃ CÓ KHÓI HOẶC LỬA   ·   12 clip</text>
+<text x="31" y="389" font-size="15" font-weight="550" fill="#203d40" text-anchor="start">video_006</text>
+<rect x="145" y="372" width="731" height="21" rx="2" fill="#eff2f2" class="bg"></rect>
+<rect x="145" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 0.00 s · Cảnh báo · Điểm 0.9168 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="157" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 1.00 s · Cảnh báo · Điểm 0.9028 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="169" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 2.00 s · Cảnh báo · Điểm 0.9171 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="181" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 3.00 s · Cảnh báo · Điểm 0.8917 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<circle cx="186.5" cy="382.5" r="2" fill="white" pointer-events="none"/>
+<rect x="193" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 4.00 s · Cảnh báo · Điểm 0.9613 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="205" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 5.00 s · Cảnh báo · Điểm 0.7138 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<circle cx="210.5" cy="382.5" r="2" fill="white" pointer-events="none"/>
+<rect x="217" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 6.01 s · Cảnh báo · Điểm 0.9317 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="229" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 7.01 s · Cảnh báo · Điểm 0.9638 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<circle cx="234.5" cy="382.5" r="2" fill="white" pointer-events="none"/>
+<rect x="241" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 8.01 s · Cảnh báo · Điểm 0.9502 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<circle cx="246.5" cy="382.5" r="2" fill="white" pointer-events="none"/>
+<rect x="253" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 9.01 s · Cảnh báo · Điểm 0.9536 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="265" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 10.01 s · Cảnh báo · Điểm 0.9781 · Hộp khói 2 · Hộp lửa 0</title></rect>
+<rect x="277" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 11.01 s · Cảnh báo · Điểm 0.9949 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="289" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 12.01 s · Cảnh báo · Điểm 0.9890 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="301" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 13.01 s · Cảnh báo · Điểm 0.9902 · Hộp khói 3 · Hộp lửa 0</title></rect>
+<rect x="313" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 14.01 s · Cảnh báo · Điểm 0.9838 · Hộp khói 3 · Hộp lửa 0</title></rect>
+<rect x="325" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 15.02 s · Cảnh báo · Điểm 0.9817 · Hộp khói 3 · Hộp lửa 0</title></rect>
+<rect x="337" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 16.02 s · Cảnh báo · Điểm 0.9645 · Hộp khói 2 · Hộp lửa 0</title></rect>
+<rect x="349" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 16.98 s · Cảnh báo · Điểm 0.9881 · Hộp khói 3 · Hộp lửa 0</title></rect>
+<rect x="361" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 17.98 s · Cảnh báo · Điểm 0.9786 · Hộp khói 4 · Hộp lửa 0</title></rect>
+<rect x="373" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 18.99 s · Cảnh báo · Điểm 0.9961 · Hộp khói 2 · Hộp lửa 0</title></rect>
+<rect x="385" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 19.99 s · Cảnh báo · Điểm 0.9949 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="397" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 20.99 s · Cảnh báo · Điểm 0.9145 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="409" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 21.99 s · Cảnh báo · Điểm 0.9869 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="421" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 22.99 s · Cảnh báo · Điểm 0.9723 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="433" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 23.99 s · Cảnh báo · Điểm 0.9607 · Hộp khói 2 · Hộp lửa 0</title></rect>
+<rect x="445" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 24.99 s · Cảnh báo · Điểm 0.9833 · Hộp khói 2 · Hộp lửa 0</title></rect>
+<rect x="457" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 25.99 s · Cảnh báo · Điểm 0.9875 · Hộp khói 3 · Hộp lửa 0</title></rect>
+<rect x="469" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 26.99 s · Cảnh báo · Điểm 0.9768 · Hộp khói 2 · Hộp lửa 0</title></rect>
+<rect x="481" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 27.99 s · Cảnh báo · Điểm 0.9896 · Hộp khói 3 · Hộp lửa 0</title></rect>
+<rect x="493" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 29.00 s · Cảnh báo · Điểm 0.9765 · Hộp khói 4 · Hộp lửa 0</title></rect>
+<rect x="505" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 30.00 s · Cảnh báo · Điểm 0.9722 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="517" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 31.00 s · Cảnh báo · Điểm 0.9813 · Hộp khói 2 · Hộp lửa 0</title></rect>
+<rect x="529" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 32.00 s · Cảnh báo · Điểm 0.9763 · Hộp khói 4 · Hộp lửa 0</title></rect>
+<rect x="541" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 33.00 s · Cảnh báo · Điểm 0.8114 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<circle cx="546.5" cy="382.5" r="2" fill="white" pointer-events="none"/>
+<rect x="553" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 34.00 s · Cảnh báo · Điểm 0.8553 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<circle cx="558.5" cy="382.5" r="2" fill="white" pointer-events="none"/>
+<rect x="565" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 35.00 s · Cảnh báo · Điểm 0.8971 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="577" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 36.00 s · Cảnh báo · Điểm 0.9516 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="589" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 37.00 s · Cảnh báo · Điểm 0.9809 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="601" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 38.00 s · Cảnh báo · Điểm 0.9572 · Hộp khói 2 · Hộp lửa 0</title></rect>
+<rect x="613" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 39.01 s · Cảnh báo · Điểm 0.9754 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="625" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 40.01 s · Cảnh báo · Điểm 0.9726 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="637" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 41.01 s · Cảnh báo · Điểm 0.8772 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<circle cx="642.5" cy="382.5" r="2" fill="white" pointer-events="none"/>
+<rect x="649" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 42.01 s · Cảnh báo · Điểm 0.9040 · Hộp khói 2 · Hộp lửa 0</title></rect>
+<rect x="661" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 43.01 s · Cảnh báo · Điểm 0.8536 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="673" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 44.01 s · Cảnh báo · Điểm 0.9209 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="685" y="372" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_006 · 45.01 s · Cần kiểm tra · Điểm 0.6048 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="697" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 46.01 s · Cảnh báo · Điểm 0.9141 · Hộp khói 2 · Hộp lửa 0</title></rect>
+<rect x="709" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 47.01 s · Cảnh báo · Điểm 0.9653 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="721" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 48.01 s · Cảnh báo · Điểm 0.9905 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="733" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 49.02 s · Cảnh báo · Điểm 0.9329 · Hộp khói 3 · Hộp lửa 0</title></rect>
+<rect x="745" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 50.02 s · Cảnh báo · Điểm 0.9235 · Hộp khói 2 · Hộp lửa 0</title></rect>
+<rect x="757" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 50.98 s · Cảnh báo · Điểm 0.8569 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="769" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 51.99 s · Cảnh báo · Điểm 0.7831 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<circle cx="774.5" cy="382.5" r="2" fill="white" pointer-events="none"/>
+<rect x="781" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 52.99 s · Cảnh báo · Điểm 0.9341 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<circle cx="786.5" cy="382.5" r="2" fill="white" pointer-events="none"/>
+<rect x="793" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 53.99 s · Cảnh báo · Điểm 0.9172 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="805" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 54.99 s · Cảnh báo · Điểm 0.7517 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<circle cx="810.5" cy="382.5" r="2" fill="white" pointer-events="none"/>
+<rect x="817" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 55.99 s · Cảnh báo · Điểm 0.9007 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="829" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 56.99 s · Cảnh báo · Điểm 0.9648 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<circle cx="834.5" cy="382.5" r="2" fill="white" pointer-events="none"/>
+<rect x="841" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 57.99 s · Cảnh báo · Điểm 0.8632 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<circle cx="846.5" cy="382.5" r="2" fill="white" pointer-events="none"/>
+<rect x="853" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 58.99 s · Cảnh báo · Điểm 0.9716 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="865" y="372" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_006 · 59.99 s · Cảnh báo · Điểm 0.9170 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<text x="971" y="389" font-size="15" font-weight="600" fill="#203d40" text-anchor="end">60 / 61</text>
+<text x="1075" y="389" font-size="15" font-weight="500" fill="#203d40" text-anchor="end">2</text>
+<text x="31" y="418" font-size="15" font-weight="550" fill="#203d40" text-anchor="start">video_007</text>
+<rect x="145" y="401" width="731" height="21" rx="2" fill="#eff2f2" class="bg"></rect>
+<rect x="145" y="401" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_007 · 0.00 s · Cảnh báo · Điểm 0.9914 · Hộp khói 2 · Hộp lửa 0</title></rect>
+<rect x="157" y="401" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_007 · 1.00 s · Cảnh báo · Điểm 0.9892 · Hộp khói 3 · Hộp lửa 0</title></rect>
+<rect x="169" y="401" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_007 · 2.00 s · Cảnh báo · Điểm 0.9918 · Hộp khói 3 · Hộp lửa 0</title></rect>
+<rect x="181" y="401" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_007 · 3.00 s · Cảnh báo · Điểm 0.9906 · Hộp khói 2 · Hộp lửa 0</title></rect>
+<rect x="193" y="401" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_007 · 4.00 s · Cảnh báo · Điểm 0.9924 · Hộp khói 2 · Hộp lửa 0</title></rect>
+<rect x="205" y="401" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_007 · 5.00 s · Cảnh báo · Điểm 0.9926 · Hộp khói 3 · Hộp lửa 0</title></rect>
+<rect x="217" y="401" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_007 · 6.01 s · Cảnh báo · Điểm 0.9943 · Hộp khói 4 · Hộp lửa 0</title></rect>
+<rect x="229" y="401" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_007 · 7.01 s · Cảnh báo · Điểm 0.9941 · Hộp khói 3 · Hộp lửa 0</title></rect>
+<rect x="241" y="401" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_007 · 8.01 s · Cảnh báo · Điểm 0.9931 · Hộp khói 3 · Hộp lửa 0</title></rect>
+<rect x="253" y="401" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_007 · 9.01 s · Cảnh báo · Điểm 0.9966 · Hộp khói 3 · Hộp lửa 0</title></rect>
+<rect x="265" y="401" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_007 · 10.01 s · Cảnh báo · Điểm 0.9927 · Hộp khói 2 · Hộp lửa 0</title></rect>
+<rect x="277" y="401" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_007 · 11.01 s · Cảnh báo · Điểm 0.9616 · Hộp khói 2 · Hộp lửa 0</title></rect>
+<rect x="289" y="401" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_007 · 12.01 s · Cảnh báo · Điểm 0.9926 · Hộp khói 2 · Hộp lửa 0</title></rect>
+<rect x="301" y="401" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_007 · 13.01 s · Cảnh báo · Điểm 0.9845 · Hộp khói 2 · Hộp lửa 0</title></rect>
+<rect x="313" y="401" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_007 · 14.01 s · Cảnh báo · Điểm 0.9696 · Hộp khói 3 · Hộp lửa 0</title></rect>
+<rect x="325" y="401" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_007 · 15.01 s · Cảnh báo · Điểm 0.9772 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="337" y="401" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_007 · 16.02 s · Cảnh báo · Điểm 0.9821 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="349" y="401" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_007 · 17.02 s · Cảnh báo · Điểm 0.9893 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="361" y="401" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_007 · 18.02 s · Cảnh báo · Điểm 0.9913 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<text x="971" y="418" font-size="15" font-weight="600" fill="#203d40" text-anchor="end">19 / 19</text>
+<text x="1075" y="418" font-size="15" font-weight="500" fill="#203d40" text-anchor="end">1</text>
+<text x="31" y="447" font-size="15" font-weight="550" fill="#203d40" text-anchor="start">video_008</text>
+<rect x="145" y="430" width="731" height="21" rx="2" fill="#eff2f2" class="bg"></rect>
+<rect x="145" y="430" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_008 · 0.00 s · Cảnh báo · Điểm 0.9968 · Hộp khói 2 · Hộp lửa 2</title></rect>
+<rect x="157" y="430" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_008 · 1.00 s · Cảnh báo · Điểm 0.9925 · Hộp khói 3 · Hộp lửa 2</title></rect>
+<rect x="169" y="430" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_008 · 2.00 s · Cảnh báo · Điểm 0.9944 · Hộp khói 1 · Hộp lửa 2</title></rect>
+<rect x="181" y="430" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_008 · 3.00 s · Cảnh báo · Điểm 0.9964 · Hộp khói 1 · Hộp lửa 2</title></rect>
+<rect x="193" y="430" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_008 · 4.00 s · Cảnh báo · Điểm 0.9977 · Hộp khói 1 · Hộp lửa 1</title></rect>
+<rect x="205" y="430" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_008 · 5.00 s · Cảnh báo · Điểm 0.9949 · Hộp khói 1 · Hộp lửa 1</title></rect>
+<rect x="217" y="430" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_008 · 6.01 s · Cảnh báo · Điểm 0.9982 · Hộp khói 1 · Hộp lửa 1</title></rect>
+<rect x="229" y="430" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_008 · 7.01 s · Cảnh báo · Điểm 0.9967 · Hộp khói 2 · Hộp lửa 1</title></rect>
+<rect x="241" y="430" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_008 · 8.01 s · Cảnh báo · Điểm 0.9984 · Hộp khói 1 · Hộp lửa 1</title></rect>
+<rect x="253" y="430" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_008 · 9.01 s · Cảnh báo · Điểm 0.9984 · Hộp khói 1 · Hộp lửa 1</title></rect>
+<rect x="265" y="430" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_008 · 10.01 s · Cảnh báo · Điểm 0.9982 · Hộp khói 1 · Hộp lửa 1</title></rect>
+<rect x="277" y="430" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_008 · 11.01 s · Cảnh báo · Điểm 0.9984 · Hộp khói 1 · Hộp lửa 1</title></rect>
+<rect x="289" y="430" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_008 · 12.01 s · Cảnh báo · Điểm 0.9974 · Hộp khói 1 · Hộp lửa 1</title></rect>
+<rect x="301" y="430" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_008 · 13.01 s · Cảnh báo · Điểm 0.9965 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<text x="971" y="447" font-size="15" font-weight="600" fill="#203d40" text-anchor="end">14 / 14</text>
+<text x="1075" y="447" font-size="15" font-weight="500" fill="#203d40" text-anchor="end">1</text>
+<text x="31" y="476" font-size="15" font-weight="550" fill="#203d40" text-anchor="start">video_009</text>
+<rect x="145" y="459" width="731" height="21" rx="2" fill="#eff2f2" class="bg"></rect>
+<rect x="145" y="459" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_009 · 0.00 s · Cảnh báo · Điểm 0.9132 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="157" y="459" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_009 · 1.00 s · Cảnh báo · Điểm 0.8772 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<circle cx="162.5" cy="469.5" r="2" fill="white" pointer-events="none"/>
+<rect x="169" y="459" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_009 · 2.00 s · Cảnh báo · Điểm 0.7146 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<circle cx="174.5" cy="469.5" r="2" fill="white" pointer-events="none"/>
+<rect x="181" y="459" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_009 · 3.00 s · Cảnh báo · Điểm 0.8580 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="193" y="459" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_009 · 4.00 s · Cảnh báo · Điểm 0.7252 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<circle cx="198.5" cy="469.5" r="2" fill="white" pointer-events="none"/>
+<rect x="205" y="459" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_009 · 5.00 s · Cần kiểm tra · Điểm 0.5650 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="217" y="459" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_009 · 6.00 s · Cảnh báo · Điểm 0.8102 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<circle cx="222.5" cy="469.5" r="2" fill="white" pointer-events="none"/>
+<rect x="229" y="459" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_009 · 7.00 s · Cảnh báo · Điểm 0.7226 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<circle cx="234.5" cy="469.5" r="2" fill="white" pointer-events="none"/>
+<rect x="241" y="459" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_009 · 8.00 s · Cảnh báo · Điểm 0.7247 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<circle cx="246.5" cy="469.5" r="2" fill="white" pointer-events="none"/>
+<rect x="253" y="459" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_009 · 9.00 s · Cần kiểm tra · Điểm 0.6813 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="265" y="459" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_009 · 10.00 s · Cần kiểm tra · Điểm 0.6549 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="277" y="459" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_009 · 11.00 s · Cảnh báo · Điểm 0.7402 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<circle cx="282.5" cy="469.5" r="2" fill="white" pointer-events="none"/>
+<rect x="289" y="459" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_009 · 12.00 s · Cảnh báo · Điểm 0.8306 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<circle cx="294.5" cy="469.5" r="2" fill="white" pointer-events="none"/>
+<text x="971" y="476" font-size="15" font-weight="600" fill="#203d40" text-anchor="end">10 / 13</text>
+<text x="1075" y="476" font-size="15" font-weight="500" fill="#203d40" text-anchor="end">3</text>
+<text x="31" y="505" font-size="15" font-weight="550" fill="#203d40" text-anchor="start">video_010</text>
+<rect x="145" y="488" width="731" height="21" rx="2" fill="#eff2f2" class="bg"></rect>
+<rect x="145" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 0.00 s · Cần kiểm tra · Điểm 0.0312 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="157" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 1.00 s · Cần kiểm tra · Điểm 0.4668 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="169" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 2.00 s · Cần kiểm tra · Điểm 0.1551 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="181" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 3.00 s · Cần kiểm tra · Điểm 0.0773 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="193" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 4.00 s · Cần kiểm tra · Điểm 0.2415 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="205" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 5.00 s · Cần kiểm tra · Điểm 0.6823 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="217" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 6.01 s · Cần kiểm tra · Điểm 0.0884 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="229" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 7.01 s · Cần kiểm tra · Điểm 0.0316 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="241" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 8.01 s · Cần kiểm tra · Điểm 0.3326 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="253" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 9.01 s · Cần kiểm tra · Điểm 0.0463 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="265" y="488" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_010 · 10.01 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="277" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 11.01 s · Cần kiểm tra · Điểm 0.0179 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="289" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 12.01 s · Cần kiểm tra · Điểm 0.0368 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="301" y="488" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_010 · 13.01 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="313" y="488" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_010 · 14.01 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="325" y="488" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_010 · 15.02 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="337" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 16.02 s · Cần kiểm tra · Điểm 0.0210 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="349" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 16.98 s · Cần kiểm tra · Điểm 0.2435 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="361" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 17.98 s · Cần kiểm tra · Điểm 0.6660 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="373" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 18.99 s · Cần kiểm tra · Điểm 0.1204 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="385" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 19.99 s · Cần kiểm tra · Điểm 0.2753 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="397" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 20.99 s · Cần kiểm tra · Điểm 0.4595 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="409" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 21.99 s · Cần kiểm tra · Điểm 0.3634 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="421" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 22.99 s · Cần kiểm tra · Điểm 0.0078 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="433" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 23.99 s · Cần kiểm tra · Điểm 0.0666 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="445" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 24.99 s · Cần kiểm tra · Điểm 0.0128 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="457" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 25.99 s · Cần kiểm tra · Điểm 0.0410 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="469" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 26.99 s · Cần kiểm tra · Điểm 0.0191 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="481" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 27.99 s · Cần kiểm tra · Điểm 0.0321 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="493" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 29.00 s · Cần kiểm tra · Điểm 0.0213 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="505" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 30.00 s · Cần kiểm tra · Điểm 0.5968 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="517" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 31.00 s · Cần kiểm tra · Điểm 0.5374 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="529" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 32.00 s · Cần kiểm tra · Điểm 0.4266 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="541" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 33.00 s · Cần kiểm tra · Điểm 0.1402 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="553" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 34.00 s · Cần kiểm tra · Điểm 0.0043 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="565" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 35.00 s · Cần kiểm tra · Điểm 0.0132 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="577" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 36.00 s · Cần kiểm tra · Điểm 0.0064 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="589" y="488" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_010 · 37.00 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="601" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 38.00 s · Cần kiểm tra · Điểm 0.0136 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="613" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 39.01 s · Cần kiểm tra · Điểm 0.0097 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="625" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 40.01 s · Cần kiểm tra · Điểm 0.0362 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="637" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 41.01 s · Cần kiểm tra · Điểm 0.4724 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="649" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 42.01 s · Cần kiểm tra · Điểm 0.1602 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="661" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 43.01 s · Cần kiểm tra · Điểm 0.5587 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="673" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 44.01 s · Cần kiểm tra · Điểm 0.0185 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="685" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 45.01 s · Cần kiểm tra · Điểm 0.3157 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="697" y="488" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_010 · 46.01 s · Cảnh báo · Điểm 0.8257 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<circle cx="702.5" cy="498.5" r="2" fill="white" pointer-events="none"/>
+<rect x="709" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 47.01 s · Cần kiểm tra · Điểm 0.4878 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="721" y="488" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_010 · 48.01 s · Cảnh báo · Điểm 0.7281 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<circle cx="726.5" cy="498.5" r="2" fill="white" pointer-events="none"/>
+<rect x="733" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 49.02 s · Cần kiểm tra · Điểm 0.2416 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="745" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 50.02 s · Cần kiểm tra · Điểm 0.4113 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="757" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 50.98 s · Cần kiểm tra · Điểm 0.1045 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="769" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 51.99 s · Cần kiểm tra · Điểm 0.0283 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="781" y="488" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_010 · 52.99 s · Cảnh báo · Điểm 0.7941 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<circle cx="786.5" cy="498.5" r="2" fill="white" pointer-events="none"/>
+<rect x="793" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 53.99 s · Cần kiểm tra · Điểm 0.5270 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="805" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 54.99 s · Cần kiểm tra · Điểm 0.0049 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="817" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 55.99 s · Cần kiểm tra · Điểm 0.0376 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="829" y="488" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_010 · 56.99 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="841" y="488" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_010 · 57.99 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="853" y="488" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_010 · 58.99 s · Cần kiểm tra · Điểm 0.6311 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<text x="971" y="505" font-size="15" font-weight="600" fill="#203d40" text-anchor="end">3 / 60</text>
+<text x="1075" y="505" font-size="15" font-weight="500" fill="#203d40" text-anchor="end">3</text>
+<text x="31" y="534" font-size="15" font-weight="550" fill="#203d40" text-anchor="start">video_011</text>
+<rect x="145" y="517" width="731" height="21" rx="2" fill="#eff2f2" class="bg"></rect>
+<rect x="145" y="517" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_011 · 0.00 s · Cần kiểm tra · Điểm 0.4046 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="157" y="517" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_011 · 1.00 s · Cảnh báo · Điểm 0.8224 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="169" y="517" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_011 · 2.00 s · Cần kiểm tra · Điểm 0.2469 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="181" y="517" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_011 · 3.00 s · Cần kiểm tra · Điểm 0.2224 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="193" y="517" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_011 · 4.00 s · Cần kiểm tra · Điểm 0.1349 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="205" y="517" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_011 · 5.00 s · Cần kiểm tra · Điểm 0.6411 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="217" y="517" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_011 · 6.01 s · Cảnh báo · Điểm 0.9936 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="229" y="517" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_011 · 7.01 s · Cảnh báo · Điểm 0.9848 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="241" y="517" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_011 · 8.01 s · Cần kiểm tra · Điểm 0.0042 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="253" y="517" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_011 · 9.01 s · Cảnh báo · Điểm 0.8972 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="265" y="517" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_011 · 10.01 s · Cảnh báo · Điểm 0.7767 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="277" y="517" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_011 · 11.01 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="289" y="517" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_011 · 12.01 s · Cảnh báo · Điểm 0.9712 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="301" y="517" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_011 · 13.01 s · Cảnh báo · Điểm 0.9859 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="313" y="517" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_011 · 14.01 s · Cảnh báo · Điểm 0.9921 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="325" y="517" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_011 · 15.02 s · Cảnh báo · Điểm 0.9930 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="337" y="517" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_011 · 16.02 s · Cảnh báo · Điểm 0.9945 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="349" y="517" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_011 · 16.98 s · Cảnh báo · Điểm 0.8116 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<circle cx="354.5" cy="527.5" r="2" fill="white" pointer-events="none"/>
+<rect x="361" y="517" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_011 · 17.98 s · Cảnh báo · Điểm 0.8088 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="373" y="517" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_011 · 18.99 s · Cần kiểm tra · Điểm 0.4194 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="385" y="517" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_011 · 19.99 s · Cảnh báo · Điểm 0.7799 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<circle cx="390.5" cy="527.5" r="2" fill="white" pointer-events="none"/>
+<rect x="397" y="517" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_011 · 20.99 s · Cảnh báo · Điểm 0.8118 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="409" y="517" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_011 · 21.99 s · Cảnh báo · Điểm 0.9969 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="421" y="517" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_011 · 22.99 s · Cảnh báo · Điểm 0.9979 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="433" y="517" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_011 · 23.99 s · Cảnh báo · Điểm 0.9924 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="445" y="517" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_011 · 24.99 s · Cảnh báo · Điểm 0.9485 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="457" y="517" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_011 · 25.99 s · Cảnh báo · Điểm 0.9407 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="469" y="517" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_011 · 26.99 s · Cảnh báo · Điểm 0.8275 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="481" y="517" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_011 · 27.99 s · Cần kiểm tra · Điểm 0.5374 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="493" y="517" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_011 · 29.00 s · Cần kiểm tra · Điểm 0.2796 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="505" y="517" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_011 · 30.00 s · Cần kiểm tra · Điểm 0.0345 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="517" y="517" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_011 · 31.00 s · Cần kiểm tra · Điểm 0.5445 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="529" y="517" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_011 · 32.00 s · Cảnh báo · Điểm 0.9747 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="541" y="517" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_011 · 33.00 s · Cảnh báo · Điểm 0.9278 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="553" y="517" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_011 · 34.00 s · Cảnh báo · Điểm 0.8304 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="565" y="517" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_011 · 35.00 s · Cảnh báo · Điểm 0.9543 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="577" y="517" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_011 · 36.00 s · Cảnh báo · Điểm 0.9262 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<circle cx="582.5" cy="527.5" r="2" fill="white" pointer-events="none"/>
+<rect x="589" y="517" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_011 · 37.00 s · Cảnh báo · Điểm 0.9748 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="601" y="517" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_011 · 38.00 s · Cảnh báo · Điểm 0.9345 · Hộp khói 2 · Hộp lửa 0</title></rect>
+<rect x="613" y="517" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_011 · 39.01 s · Cảnh báo · Điểm 0.9877 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="625" y="517" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_011 · 40.01 s · Cảnh báo · Điểm 0.9917 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="637" y="517" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_011 · 41.01 s · Cảnh báo · Điểm 0.8645 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="649" y="517" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_011 · 42.01 s · Cảnh báo · Điểm 0.9728 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="661" y="517" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_011 · 43.01 s · Cảnh báo · Điểm 0.9729 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="673" y="517" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_011 · 44.01 s · Cảnh báo · Điểm 0.9443 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="685" y="517" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_011 · 45.01 s · Cảnh báo · Điểm 0.8555 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<circle cx="690.5" cy="527.5" r="2" fill="white" pointer-events="none"/>
+<rect x="697" y="517" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_011 · 46.01 s · Cảnh báo · Điểm 0.8912 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="709" y="517" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_011 · 47.01 s · Cảnh báo · Điểm 0.9490 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="721" y="517" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_011 · 48.01 s · Cảnh báo · Điểm 0.7789 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="733" y="517" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_011 · 49.02 s · Cảnh báo · Điểm 0.7847 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="745" y="517" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_011 · 50.02 s · Cảnh báo · Điểm 0.9834 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="757" y="517" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_011 · 50.98 s · Cảnh báo · Điểm 0.9710 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="769" y="517" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_011 · 51.99 s · Cần kiểm tra · Điểm 0.6841 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="781" y="517" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_011 · 52.99 s · Cần kiểm tra · Điểm 0.5447 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="793" y="517" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_011 · 53.99 s · Cần kiểm tra · Điểm 0.3530 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="805" y="517" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_011 · 54.99 s · Cảnh báo · Điểm 0.9942 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="817" y="517" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_011 · 55.99 s · Cảnh báo · Điểm 0.9695 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="829" y="517" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_011 · 56.99 s · Cảnh báo · Điểm 0.9949 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="841" y="517" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_011 · 57.99 s · Cảnh báo · Điểm 0.9471 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="853" y="517" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_011 · 58.99 s · Cảnh báo · Điểm 0.9686 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<text x="971" y="534" font-size="15" font-weight="600" fill="#203d40" text-anchor="end">45 / 60</text>
+<text x="1075" y="534" font-size="15" font-weight="500" fill="#203d40" text-anchor="end">7</text>
+<text x="31" y="563" font-size="15" font-weight="550" fill="#203d40" text-anchor="start">video_012</text>
+<rect x="145" y="546" width="731" height="21" rx="2" fill="#eff2f2" class="bg"></rect>
+<rect x="145" y="546" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_012 · 0.00 s · Cảnh báo · Điểm 0.9996 · Hộp khói 1 · Hộp lửa 6</title></rect>
+<rect x="157" y="546" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_012 · 1.00 s · Cảnh báo · Điểm 0.9998 · Hộp khói 1 · Hộp lửa 7</title></rect>
+<rect x="169" y="546" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_012 · 2.00 s · Cảnh báo · Điểm 0.9997 · Hộp khói 1 · Hộp lửa 6</title></rect>
+<rect x="181" y="546" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_012 · 3.00 s · Cảnh báo · Điểm 0.9995 · Hộp khói 1 · Hộp lửa 6</title></rect>
+<rect x="193" y="546" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_012 · 4.00 s · Cảnh báo · Điểm 0.9996 · Hộp khói 1 · Hộp lửa 5</title></rect>
+<rect x="205" y="546" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_012 · 5.00 s · Cảnh báo · Điểm 0.9994 · Hộp khói 1 · Hộp lửa 5</title></rect>
+<rect x="217" y="546" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_012 · 6.01 s · Cảnh báo · Điểm 0.9995 · Hộp khói 1 · Hộp lửa 5</title></rect>
+<rect x="229" y="546" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_012 · 7.01 s · Cảnh báo · Điểm 0.9995 · Hộp khói 1 · Hộp lửa 7</title></rect>
+<rect x="241" y="546" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_012 · 8.01 s · Cảnh báo · Điểm 0.9994 · Hộp khói 1 · Hộp lửa 5</title></rect>
+<rect x="253" y="546" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_012 · 9.01 s · Cảnh báo · Điểm 0.9995 · Hộp khói 1 · Hộp lửa 5</title></rect>
+<rect x="265" y="546" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_012 · 10.01 s · Cảnh báo · Điểm 0.9996 · Hộp khói 1 · Hộp lửa 5</title></rect>
+<rect x="277" y="546" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_012 · 11.01 s · Cảnh báo · Điểm 0.9996 · Hộp khói 1 · Hộp lửa 4</title></rect>
+<rect x="289" y="546" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_012 · 12.01 s · Cảnh báo · Điểm 0.9996 · Hộp khói 1 · Hộp lửa 4</title></rect>
+<rect x="301" y="546" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_012 · 13.01 s · Cảnh báo · Điểm 0.9996 · Hộp khói 1 · Hộp lửa 5</title></rect>
+<rect x="313" y="546" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_012 · 14.01 s · Cảnh báo · Điểm 0.9996 · Hộp khói 1 · Hộp lửa 4</title></rect>
+<rect x="325" y="546" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_012 · 15.01 s · Cảnh báo · Điểm 0.9994 · Hộp khói 1 · Hộp lửa 5</title></rect>
+<rect x="337" y="546" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_012 · 16.02 s · Cảnh báo · Điểm 0.9996 · Hộp khói 1 · Hộp lửa 5</title></rect>
+<rect x="349" y="546" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_012 · 17.02 s · Cảnh báo · Điểm 0.9996 · Hộp khói 1 · Hộp lửa 5</title></rect>
+<rect x="361" y="546" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_012 · 18.02 s · Cảnh báo · Điểm 0.9997 · Hộp khói 1 · Hộp lửa 4</title></rect>
+<rect x="373" y="546" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_012 · 19.02 s · Cảnh báo · Điểm 0.9990 · Hộp khói 1 · Hộp lửa 5</title></rect>
+<rect x="385" y="546" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_012 · 20.02 s · Cảnh báo · Điểm 0.9990 · Hộp khói 1 · Hộp lửa 5</title></rect>
+<rect x="397" y="546" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_012 · 20.98 s · Cảnh báo · Điểm 0.9989 · Hộp khói 1 · Hộp lửa 5</title></rect>
+<rect x="409" y="546" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_012 · 21.98 s · Cảnh báo · Điểm 0.9990 · Hộp khói 1 · Hộp lửa 4</title></rect>
+<rect x="421" y="546" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_012 · 22.98 s · Cảnh báo · Điểm 0.9996 · Hộp khói 1 · Hộp lửa 4</title></rect>
+<rect x="433" y="546" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_012 · 23.98 s · Cảnh báo · Điểm 0.9996 · Hộp khói 1 · Hộp lửa 5</title></rect>
+<rect x="445" y="546" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_012 · 24.98 s · Cảnh báo · Điểm 0.9997 · Hộp khói 1 · Hộp lửa 4</title></rect>
+<text x="971" y="563" font-size="15" font-weight="600" fill="#203d40" text-anchor="end">26 / 26</text>
+<text x="1075" y="563" font-size="15" font-weight="500" fill="#203d40" text-anchor="end">1</text>
+<text x="31" y="592" font-size="15" font-weight="550" fill="#203d40" text-anchor="start">video_013</text>
+<rect x="145" y="575" width="731" height="21" rx="2" fill="#eff2f2" class="bg"></rect>
+<rect x="145" y="575" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_013 · 0.00 s · Cảnh báo · Điểm 0.9964 · Hộp khói 2 · Hộp lửa 3</title></rect>
+<rect x="157" y="575" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_013 · 1.00 s · Cảnh báo · Điểm 0.9951 · Hộp khói 1 · Hộp lửa 3</title></rect>
+<rect x="169" y="575" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_013 · 2.00 s · Cảnh báo · Điểm 0.9944 · Hộp khói 1 · Hộp lửa 2</title></rect>
+<rect x="181" y="575" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_013 · 3.00 s · Cảnh báo · Điểm 0.9945 · Hộp khói 1 · Hộp lửa 3</title></rect>
+<rect x="193" y="575" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_013 · 4.00 s · Cảnh báo · Điểm 0.9938 · Hộp khói 1 · Hộp lửa 3</title></rect>
+<rect x="205" y="575" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_013 · 5.00 s · Cảnh báo · Điểm 0.9920 · Hộp khói 2 · Hộp lửa 1</title></rect>
+<rect x="217" y="575" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_013 · 6.01 s · Cảnh báo · Điểm 0.9944 · Hộp khói 2 · Hộp lửa 3</title></rect>
+<rect x="229" y="575" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_013 · 7.01 s · Cảnh báo · Điểm 0.9949 · Hộp khói 0 · Hộp lửa 4</title></rect>
+<rect x="241" y="575" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_013 · 8.01 s · Cảnh báo · Điểm 0.9963 · Hộp khói 1 · Hộp lửa 3</title></rect>
+<rect x="253" y="575" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_013 · 9.01 s · Cảnh báo · Điểm 0.9942 · Hộp khói 1 · Hộp lửa 5</title></rect>
+<rect x="265" y="575" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_013 · 10.01 s · Cảnh báo · Điểm 0.9938 · Hộp khói 1 · Hộp lửa 4</title></rect>
+<rect x="277" y="575" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_013 · 11.01 s · Cảnh báo · Điểm 0.9947 · Hộp khói 1 · Hộp lửa 3</title></rect>
+<rect x="289" y="575" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_013 · 12.01 s · Cảnh báo · Điểm 0.9938 · Hộp khói 1 · Hộp lửa 3</title></rect>
+<rect x="301" y="575" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_013 · 13.01 s · Cảnh báo · Điểm 0.9947 · Hộp khói 2 · Hộp lửa 3</title></rect>
+<rect x="313" y="575" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_013 · 14.01 s · Cảnh báo · Điểm 0.9950 · Hộp khói 1 · Hộp lửa 4</title></rect>
+<rect x="325" y="575" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_013 · 15.01 s · Cảnh báo · Điểm 0.9945 · Hộp khói 1 · Hộp lửa 4</title></rect>
+<rect x="337" y="575" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_013 · 16.02 s · Cảnh báo · Điểm 0.9938 · Hộp khói 0 · Hộp lửa 3</title></rect>
+<rect x="349" y="575" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_013 · 17.02 s · Cảnh báo · Điểm 0.9914 · Hộp khói 1 · Hộp lửa 6</title></rect>
+<rect x="361" y="575" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_013 · 18.02 s · Cảnh báo · Điểm 0.9951 · Hộp khói 1 · Hộp lửa 4</title></rect>
+<rect x="373" y="575" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_013 · 19.02 s · Cảnh báo · Điểm 0.9959 · Hộp khói 1 · Hộp lửa 6</title></rect>
+<rect x="385" y="575" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_013 · 20.02 s · Cảnh báo · Điểm 0.9956 · Hộp khói 1 · Hộp lửa 4</title></rect>
+<rect x="397" y="575" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_013 · 20.98 s · Cảnh báo · Điểm 0.9964 · Hộp khói 2 · Hộp lửa 4</title></rect>
+<rect x="409" y="575" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_013 · 21.98 s · Cảnh báo · Điểm 0.9958 · Hộp khói 1 · Hộp lửa 3</title></rect>
+<rect x="421" y="575" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_013 · 22.98 s · Cảnh báo · Điểm 0.9950 · Hộp khói 1 · Hộp lửa 3</title></rect>
+<rect x="433" y="575" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_013 · 23.98 s · Cảnh báo · Điểm 0.9946 · Hộp khói 1 · Hộp lửa 3</title></rect>
+<rect x="445" y="575" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_013 · 24.98 s · Cảnh báo · Điểm 0.9964 · Hộp khói 1 · Hộp lửa 4</title></rect>
+<rect x="457" y="575" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_013 · 25.98 s · Cảnh báo · Điểm 0.9966 · Hộp khói 1 · Hộp lửa 3</title></rect>
+<text x="971" y="592" font-size="15" font-weight="600" fill="#203d40" text-anchor="end">27 / 27</text>
+<text x="1075" y="592" font-size="15" font-weight="500" fill="#203d40" text-anchor="end">1</text>
+<text x="31" y="621" font-size="15" font-weight="550" fill="#203d40" text-anchor="start">video_014</text>
+<rect x="145" y="604" width="731" height="21" rx="2" fill="#eff2f2" class="bg"></rect>
+<rect x="145" y="604" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_014 · 0.00 s · Cảnh báo · Điểm 0.9917 · Hộp khói 0 · Hộp lửa 2</title></rect>
+<rect x="157" y="604" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_014 · 1.00 s · Cảnh báo · Điểm 0.9797 · Hộp khói 0 · Hộp lửa 1</title></rect>
+<rect x="169" y="604" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_014 · 2.00 s · Cảnh báo · Điểm 0.9846 · Hộp khói 0 · Hộp lửa 2</title></rect>
+<rect x="181" y="604" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_014 · 3.00 s · Cảnh báo · Điểm 0.9958 · Hộp khói 0 · Hộp lửa 2</title></rect>
+<rect x="193" y="604" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_014 · 4.00 s · Cảnh báo · Điểm 0.9882 · Hộp khói 0 · Hộp lửa 1</title></rect>
+<rect x="205" y="604" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_014 · 5.00 s · Cảnh báo · Điểm 0.9496 · Hộp khói 0 · Hộp lửa 1</title></rect>
+<rect x="217" y="604" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_014 · 6.01 s · Cảnh báo · Điểm 0.9504 · Hộp khói 0 · Hộp lửa 3</title></rect>
+<rect x="229" y="604" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_014 · 7.01 s · Cảnh báo · Điểm 0.9655 · Hộp khói 0 · Hộp lửa 2</title></rect>
+<rect x="241" y="604" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_014 · 8.01 s · Cảnh báo · Điểm 0.9529 · Hộp khói 0 · Hộp lửa 1</title></rect>
+<rect x="253" y="604" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_014 · 8.99 s · Cảnh báo · Điểm 0.8960 · Hộp khói 0 · Hộp lửa 2</title></rect>
+<rect x="265" y="604" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_014 · 9.99 s · Cảnh báo · Điểm 0.9564 · Hộp khói 0 · Hộp lửa 1</title></rect>
+<rect x="277" y="604" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_014 · 10.99 s · Cảnh báo · Điểm 0.9370 · Hộp khói 0 · Hộp lửa 1</title></rect>
+<rect x="289" y="604" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_014 · 12.00 s · Cảnh báo · Điểm 0.9387 · Hộp khói 0 · Hộp lửa 1</title></rect>
+<rect x="301" y="604" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_014 · 13.00 s · Cảnh báo · Điểm 0.9489 · Hộp khói 0 · Hộp lửa 1</title></rect>
+<rect x="313" y="604" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_014 · 14.00 s · Cảnh báo · Điểm 0.8474 · Hộp khói 0 · Hộp lửa 2</title></rect>
+<rect x="325" y="604" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_014 · 15.00 s · Cảnh báo · Điểm 0.9710 · Hộp khói 0 · Hộp lửa 2</title></rect>
+<rect x="337" y="604" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_014 · 16.00 s · Cảnh báo · Điểm 0.8971 · Hộp khói 0 · Hộp lửa 2</title></rect>
+<rect x="349" y="604" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_014 · 17.00 s · Cảnh báo · Điểm 0.8998 · Hộp khói 0 · Hộp lửa 2</title></rect>
+<rect x="361" y="604" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_014 · 18.00 s · Cảnh báo · Điểm 0.9407 · Hộp khói 0 · Hộp lửa 2</title></rect>
+<rect x="373" y="604" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_014 · 19.00 s · Cảnh báo · Điểm 0.9380 · Hộp khói 0 · Hộp lửa 2</title></rect>
+<rect x="385" y="604" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_014 · 20.00 s · Cảnh báo · Điểm 0.8239 · Hộp khói 0 · Hộp lửa 1</title></rect>
+<rect x="397" y="604" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_014 · 21.00 s · Cảnh báo · Điểm 0.7317 · Hộp khói 0 · Hộp lửa 1</title></rect>
+<rect x="409" y="604" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_014 · 22.01 s · Cảnh báo · Điểm 0.6982 · Hộp khói 0 · Hộp lửa 2</title></rect>
+<rect x="421" y="604" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_014 · 23.01 s · Cần kiểm tra · Điểm 0.6326 · Hộp khói 0 · Hộp lửa 1</title></rect>
+<rect x="433" y="604" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_014 · 24.01 s · Cảnh báo · Điểm 0.7230 · Hộp khói 0 · Hộp lửa 1</title></rect>
+<rect x="445" y="604" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_014 · 25.01 s · Cảnh báo · Điểm 0.7064 · Hộp khói 0 · Hộp lửa 1</title></rect>
+<rect x="457" y="604" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_014 · 25.99 s · Cảnh báo · Điểm 0.7541 · Hộp khói 0 · Hộp lửa 1</title></rect>
+<rect x="469" y="604" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_014 · 26.99 s · Cảnh báo · Điểm 0.8520 · Hộp khói 0 · Hộp lửa 2</title></rect>
+<rect x="481" y="604" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_014 · 27.99 s · Cảnh báo · Điểm 0.8143 · Hộp khói 0 · Hộp lửa 2</title></rect>
+<rect x="493" y="604" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_014 · 29.00 s · Cảnh báo · Điểm 0.8829 · Hộp khói 0 · Hộp lửa 2</title></rect>
+<rect x="505" y="604" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_014 · 30.00 s · Cảnh báo · Điểm 0.8434 · Hộp khói 0 · Hộp lửa 1</title></rect>
+<rect x="517" y="604" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_014 · 31.00 s · Cần kiểm tra · Điểm 0.2225 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="529" y="604" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_014 · 32.00 s · Cần kiểm tra · Điểm 0.2925 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="541" y="604" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_014 · 33.00 s · Cảnh báo · Điểm 0.7288 · Hộp khói 0 · Hộp lửa 1</title></rect>
+<rect x="553" y="604" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_014 · 34.00 s · Cần kiểm tra · Điểm 0.3124 · Hộp khói 0 · Hộp lửa 1</title></rect>
+<rect x="565" y="604" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_014 · 35.00 s · Cần kiểm tra · Điểm 0.4476 · Hộp khói 0 · Hộp lửa 1</title></rect>
+<rect x="577" y="604" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_014 · 36.00 s · Cảnh báo · Điểm 0.9512 · Hộp khói 0 · Hộp lửa 1</title></rect>
+<rect x="589" y="604" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_014 · 37.00 s · Cảnh báo · Điểm 0.9252 · Hộp khói 0 · Hộp lửa 1</title></rect>
+<rect x="601" y="604" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_014 · 38.00 s · Cảnh báo · Điểm 0.8364 · Hộp khói 0 · Hộp lửa 1</title></rect>
+<rect x="613" y="604" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_014 · 39.01 s · Cảnh báo · Điểm 0.7220 · Hộp khói 0 · Hộp lửa 1</title></rect>
+<rect x="625" y="604" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_014 · 40.01 s · Cảnh báo · Điểm 0.7989 · Hộp khói 0 · Hộp lửa 1</title></rect>
+<text x="971" y="621" font-size="15" font-weight="600" fill="#203d40" text-anchor="end">36 / 41</text>
+<text x="1075" y="621" font-size="15" font-weight="500" fill="#203d40" text-anchor="end">4</text>
+<text x="31" y="650" font-size="15" font-weight="550" fill="#203d40" text-anchor="start">video_015</text>
+<rect x="145" y="633" width="731" height="21" rx="2" fill="#eff2f2" class="bg"></rect>
+<rect x="145" y="633" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_015 · 0.00 s · Cảnh báo · Điểm 0.7231 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<circle cx="150.5" cy="643.5" r="2" fill="white" pointer-events="none"/>
+<rect x="157" y="633" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_015 · 1.00 s · Cảnh báo · Điểm 0.9928 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="169" y="633" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_015 · 2.00 s · Cảnh báo · Điểm 0.9958 · Hộp khói 2 · Hộp lửa 0</title></rect>
+<rect x="181" y="633" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_015 · 3.00 s · Cảnh báo · Điểm 0.9899 · Hộp khói 1 · Hộp lửa 1</title></rect>
+<rect x="193" y="633" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_015 · 4.00 s · Cảnh báo · Điểm 0.9979 · Hộp khói 1 · Hộp lửa 1</title></rect>
+<rect x="205" y="633" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_015 · 5.00 s · Cảnh báo · Điểm 0.9051 · Hộp khói 0 · Hộp lửa 1</title></rect>
+<rect x="217" y="633" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_015 · 6.01 s · Cảnh báo · Điểm 0.9856 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="229" y="633" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_015 · 7.01 s · Cảnh báo · Điểm 0.9929 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="241" y="633" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_015 · 8.01 s · Cảnh báo · Điểm 0.9280 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="253" y="633" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_015 · 9.01 s · Cảnh báo · Điểm 0.9948 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="265" y="633" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_015 · 10.01 s · Cảnh báo · Điểm 0.9358 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<circle cx="270.5" cy="643.5" r="2" fill="white" pointer-events="none"/>
+<rect x="277" y="633" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_015 · 11.01 s · Cảnh báo · Điểm 0.9983 · Hộp khói 2 · Hộp lửa 1</title></rect>
+<text x="971" y="650" font-size="15" font-weight="600" fill="#203d40" text-anchor="end">12 / 12</text>
+<text x="1075" y="650" font-size="15" font-weight="500" fill="#203d40" text-anchor="end">1</text>
+<text x="31" y="679" font-size="15" font-weight="550" fill="#203d40" text-anchor="start">video_016</text>
+<rect x="145" y="662" width="731" height="21" rx="2" fill="#eff2f2" class="bg"></rect>
+<rect x="145" y="662" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_016 · 0.00 s · Cần kiểm tra · Điểm 0.1702 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="157" y="662" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_016 · 1.00 s · Cần kiểm tra · Điểm 0.1245 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="169" y="662" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_016 · 2.00 s · Cần kiểm tra · Điểm 0.0116 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="181" y="662" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_016 · 3.00 s · Cần kiểm tra · Điểm 0.0427 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="193" y="662" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_016 · 4.00 s · Cần kiểm tra · Điểm 0.0240 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="205" y="662" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_016 · 5.00 s · Cần kiểm tra · Điểm 0.0062 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="217" y="662" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_016 · 6.00 s · Cần kiểm tra · Điểm 0.0241 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="229" y="662" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_016 · 7.00 s · Cần kiểm tra · Điểm 0.0115 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="241" y="662" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_016 · 8.00 s · Cần kiểm tra · Điểm 0.0275 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="253" y="662" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_016 · 9.00 s · Cần kiểm tra · Điểm 0.0417 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<text x="971" y="679" font-size="15" font-weight="600" fill="#203d40" text-anchor="end">0 / 10</text>
+<text x="1075" y="679" font-size="15" font-weight="500" fill="#203d40" text-anchor="end">0</text>
+<text x="31" y="708" font-size="15" font-weight="550" fill="#203d40" text-anchor="start">video_017</text>
+<rect x="145" y="691" width="731" height="21" rx="2" fill="#eff2f2" class="bg"></rect>
+<rect x="145" y="691" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_017 · 0.00 s · Cảnh báo · Điểm 0.8409 · Hộp khói 0 · Hộp lửa 1</title></rect>
+<rect x="157" y="691" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_017 · 1.00 s · Cần kiểm tra · Điểm 0.3613 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="169" y="691" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_017 · 2.00 s · Cảnh báo · Điểm 0.9809 · Hộp khói 1 · Hộp lửa 1</title></rect>
+<rect x="181" y="691" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_017 · 3.00 s · Cảnh báo · Điểm 0.9974 · Hộp khói 1 · Hộp lửa 1</title></rect>
+<rect x="193" y="691" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_017 · 4.00 s · Cảnh báo · Điểm 0.9210 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<circle cx="198.5" cy="701.5" r="2" fill="white" pointer-events="none"/>
+<rect x="205" y="691" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_017 · 5.00 s · Cảnh báo · Điểm 0.8039 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<circle cx="210.5" cy="701.5" r="2" fill="white" pointer-events="none"/>
+<rect x="217" y="691" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_017 · 6.00 s · Cảnh báo · Điểm 0.9839 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="229" y="691" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_017 · 7.00 s · Cảnh báo · Điểm 0.9948 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="241" y="691" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_017 · 8.00 s · Cảnh báo · Điểm 0.9954 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="253" y="691" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_017 · 9.00 s · Cảnh báo · Điểm 0.9698 · Hộp khói 2 · Hộp lửa 0</title></rect>
+<rect x="265" y="691" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_017 · 10.00 s · Cảnh báo · Điểm 0.9491 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="277" y="691" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_017 · 11.00 s · Cảnh báo · Điểm 0.9958 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<text x="971" y="708" font-size="15" font-weight="600" fill="#203d40" text-anchor="end">11 / 12</text>
+<text x="1075" y="708" font-size="15" font-weight="500" fill="#203d40" text-anchor="end">2</text>
+<rect x="22" y="726" width="1066" height="27" rx="2" fill="#e0ece7" class="bg"></rect>
+<text x="31" y="745" font-size="13" font-weight="700" fill="#194b43" text-anchor="start">CHƯA RÕ NHÃN   ·   3 clip</text>
+<text x="31" y="775" font-size="15" font-weight="550" fill="#203d40" text-anchor="start">video_018</text>
+<rect x="145" y="758" width="731" height="21" rx="2" fill="#eff2f2" class="bg"></rect>
+<rect x="145" y="758" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_018 · 0.00 s · Cảnh báo · Điểm 0.7831 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<circle cx="150.5" cy="768.5" r="2" fill="white" pointer-events="none"/>
+<rect x="157" y="758" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_018 · 1.00 s · Cảnh báo · Điểm 0.8013 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="169" y="758" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_018 · 2.00 s · Cảnh báo · Điểm 0.9556 · Hộp khói 2 · Hộp lửa 0</title></rect>
+<rect x="181" y="758" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_018 · 3.00 s · Cảnh báo · Điểm 0.8482 · Hộp khói 2 · Hộp lửa 0</title></rect>
+<rect x="193" y="758" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_018 · 4.00 s · Cảnh báo · Điểm 0.8460 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="205" y="758" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_018 · 5.00 s · Cảnh báo · Điểm 0.8355 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="217" y="758" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_018 · 6.00 s · Cảnh báo · Điểm 0.8113 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="229" y="758" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_018 · 7.00 s · Cảnh báo · Điểm 0.7040 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="241" y="758" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_018 · 8.00 s · Cảnh báo · Điểm 0.7042 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="253" y="758" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_018 · 9.00 s · Cảnh báo · Điểm 0.9333 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="265" y="758" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_018 · 10.00 s · Cảnh báo · Điểm 0.9568 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="277" y="758" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_018 · 11.00 s · Cảnh báo · Điểm 0.9517 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="289" y="758" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_018 · 12.00 s · Cảnh báo · Điểm 0.9803 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="301" y="758" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_018 · 13.00 s · Cảnh báo · Điểm 0.9494 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="313" y="758" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_018 · 14.00 s · Cảnh báo · Điểm 0.9639 · Hộp khói 2 · Hộp lửa 0</title></rect>
+<rect x="325" y="758" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_018 · 15.00 s · Cảnh báo · Điểm 0.9873 · Hộp khói 2 · Hộp lửa 0</title></rect>
+<rect x="337" y="758" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_018 · 16.00 s · Cảnh báo · Điểm 0.9731 · Hộp khói 2 · Hộp lửa 0</title></rect>
+<rect x="349" y="758" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_018 · 17.00 s · Cảnh báo · Điểm 0.9744 · Hộp khói 2 · Hộp lửa 0</title></rect>
+<rect x="361" y="758" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_018 · 18.00 s · Cảnh báo · Điểm 0.9677 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="373" y="758" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_018 · 19.00 s · Cảnh báo · Điểm 0.7989 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="385" y="758" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_018 · 20.00 s · Cần kiểm tra · Điểm 0.6216 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="397" y="758" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_018 · 21.00 s · Cảnh báo · Điểm 0.9680 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="409" y="758" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_018 · 22.00 s · Cảnh báo · Điểm 0.7810 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<circle cx="414.5" cy="768.5" r="2" fill="white" pointer-events="none"/>
+<rect x="421" y="758" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_018 · 23.00 s · Cảnh báo · Điểm 0.9715 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="433" y="758" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_018 · 24.00 s · Cảnh báo · Điểm 0.8981 · Hộp khói 2 · Hộp lửa 0</title></rect>
+<rect x="445" y="758" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_018 · 25.00 s · Cảnh báo · Điểm 0.9671 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="457" y="758" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_018 · 26.00 s · Cảnh báo · Điểm 0.7894 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="469" y="758" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_018 · 27.00 s · Cần kiểm tra · Điểm 0.6870 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="481" y="758" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_018 · 28.00 s · Cảnh báo · Điểm 0.8069 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<circle cx="486.5" cy="768.5" r="2" fill="white" pointer-events="none"/>
+<text x="971" y="775" font-size="15" font-weight="600" fill="#203d40" text-anchor="end">27 / 29</text>
+<text x="1075" y="775" font-size="15" font-weight="500" fill="#203d40" text-anchor="end">3</text>
+<text x="31" y="804" font-size="15" font-weight="550" fill="#203d40" text-anchor="start">video_019</text>
+<rect x="145" y="787" width="731" height="21" rx="2" fill="#eff2f2" class="bg"></rect>
+<rect x="145" y="787" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_019 · 0.00 s · Cần kiểm tra · Điểm 0.0023 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="157" y="787" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_019 · 1.00 s · Cần kiểm tra · Điểm 0.0049 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="169" y="787" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_019 · 2.00 s · Cần kiểm tra · Điểm 0.0763 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="181" y="787" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_019 · 3.00 s · Cần kiểm tra · Điểm 0.0907 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="193" y="787" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_019 · 4.00 s · Cảnh báo · Điểm 0.8535 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<circle cx="198.5" cy="797.5" r="2" fill="white" pointer-events="none"/>
+<rect x="205" y="787" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_019 · 5.00 s · Cảnh báo · Điểm 0.8913 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<circle cx="210.5" cy="797.5" r="2" fill="white" pointer-events="none"/>
+<rect x="217" y="787" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_019 · 6.00 s · Cảnh báo · Điểm 0.8553 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="229" y="787" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_019 · 7.00 s · Cảnh báo · Điểm 0.9083 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<circle cx="234.5" cy="797.5" r="2" fill="white" pointer-events="none"/>
+<rect x="241" y="787" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_019 · 8.00 s · Cảnh báo · Điểm 0.9381 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<circle cx="246.5" cy="797.5" r="2" fill="white" pointer-events="none"/>
+<rect x="253" y="787" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_019 · 9.00 s · Cần kiểm tra · Điểm 0.2728 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="265" y="787" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_019 · 10.00 s · Cần kiểm tra · Điểm 0.1645 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="277" y="787" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_019 · 11.00 s · Cảnh báo · Điểm 0.7237 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<circle cx="282.5" cy="797.5" r="2" fill="white" pointer-events="none"/>
+<rect x="289" y="787" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_019 · 12.00 s · Cần kiểm tra · Điểm 0.0592 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="301" y="787" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_019 · 13.00 s · Cảnh báo · Điểm 0.9581 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<rect x="313" y="787" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_019 · 14.00 s · Cần kiểm tra · Điểm 0.4677 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="325" y="787" width="11" height="21" rx="2" fill="#c54a29" class="cell"><title>video_019 · 15.00 s · Cảnh báo · Điểm 0.9533 · Hộp khói 1 · Hộp lửa 0</title></rect>
+<text x="971" y="804" font-size="15" font-weight="600" fill="#203d40" text-anchor="end">8 / 16</text>
+<text x="1075" y="804" font-size="15" font-weight="500" fill="#203d40" text-anchor="end">4</text>
+<text x="31" y="833" font-size="15" font-weight="550" fill="#203d40" text-anchor="start">video_020</text>
+<rect x="145" y="816" width="731" height="21" rx="2" fill="#eff2f2" class="bg"></rect>
+<rect x="145" y="816" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_020 · 0.00 s · Cần kiểm tra · Điểm 0.0071 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="157" y="816" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_020 · 1.00 s · Cần kiểm tra · Điểm 0.0152 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="169" y="816" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_020 · 2.00 s · Cần kiểm tra · Điểm 0.1230 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="181" y="816" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_020 · 3.00 s · Cần kiểm tra · Điểm 0.0307 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="193" y="816" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_020 · 4.00 s · Cần kiểm tra · Điểm 0.4105 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="205" y="816" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_020 · 5.00 s · Cần kiểm tra · Điểm 0.5130 · Hộp khói 0 · Hộp lửa 1</title></rect>
+<rect x="217" y="816" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_020 · 6.01 s · Cần kiểm tra · Điểm 0.4960 · Hộp khói 0 · Hộp lửa 1</title></rect>
+<rect x="229" y="816" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_020 · 7.01 s · Cần kiểm tra · Điểm 0.0105 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="241" y="816" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_020 · 8.01 s · Cần kiểm tra · Điểm 0.0112 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="253" y="816" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_020 · 9.01 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="265" y="816" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_020 · 10.01 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="277" y="816" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_020 · 11.01 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="289" y="816" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_020 · 12.01 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="301" y="816" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_020 · 13.01 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="313" y="816" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_020 · 14.01 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="325" y="816" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_020 · 15.02 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="337" y="816" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_020 · 16.02 s · Cần kiểm tra · Điểm 0.0011 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="349" y="816" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_020 · 16.98 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="361" y="816" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_020 · 17.98 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="373" y="816" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_020 · 18.99 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="385" y="816" width="11" height="21" rx="2" fill="#bdccda" class="cell"><title>video_020 · 19.99 s · Không có ứng viên · Điểm — · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="397" y="816" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_020 · 20.99 s · Cần kiểm tra · Điểm 0.0832 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="409" y="816" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_020 · 21.99 s · Cần kiểm tra · Điểm 0.0168 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="421" y="816" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_020 · 22.99 s · Cần kiểm tra · Điểm 0.1200 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<rect x="433" y="816" width="11" height="21" rx="2" fill="#efbd58" class="cell"><title>video_020 · 23.99 s · Cần kiểm tra · Điểm 0.0154 · Hộp khói 0 · Hộp lửa 0</title></rect>
+<text x="971" y="833" font-size="15" font-weight="600" fill="#203d40" text-anchor="end">0 / 25</text>
+<text x="1075" y="833" font-size="15" font-weight="500" fill="#203d40" text-anchor="end">0</text>
+<text x="30" y="880" font-size="15" font-weight="400" fill="#203d40" text-anchor="start">Sau khi clip kết thúc, phần còn lại của hàng có nền xám nhạt. Một đợt gồm các mẫu cảnh báo liên tiếp.</text>
+<text x="30" y="905" font-size="15" font-weight="400" fill="#203d40" text-anchor="start">Mốc 0 s là lúc bắt đầu clip. Tập này không có mốc khởi phát để đo độ trễ phát hiện.</text>
+</svg>

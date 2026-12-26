@@ -1,0 +1,116 @@
+{
+  "method": "stratified image-cluster bootstrap; reselect thresholds in each training fold",
+  "input": "runs/uncertainty_analysis/e1_detection_details.csv",
+  "mapping": {
+    "validation_images": 3274,
+    "positive_images": 1942,
+    "negative_images": 1332,
+    "detection_rows": 76728,
+    "unique_images_with_detections": 2650,
+    "unmapped_detection_images": 0,
+    "images_without_detection_rows_kept_in_bootstrap": 624
+  },
+  "positive_images": 1942,
+  "negative_images": 1332,
+  "n_bootstrap": 2000,
+  "seed": 3407,
+  "target_recalls": [
+    0.8,
+    0.9
+  ],
+  "folds": 2,
+  "uncertainty_threshold_candidates": "weighted train-fold detection quantiles from 0.05 to 1.00, 25 levels, mapped down to 0.001 grid",
+  "confidence_threshold_selection": "highest image-level TP confidence threshold meeting target training recall",
+  "comparison": {
+    "u": {
+      "0.8": {
+        "method_name": "Confidence + u",
+        "valid_replicates": 2000,
+        "mean_recall_confidence": 0.8225334740094279,
+        "mean_recall_with_uncertainty": 0.8128779711852889,
+        "mean_fpr_confidence_two_fold_mean": 0.02607835831855308,
+        "mean_fpr_uncertainty_two_fold_mean": 0.018699883075949792,
+        "fpr_reduction_two_fold_mean": 0.007378475242603283,
+        "fpr_reduction_two_fold_mean_ci95": [
+          -0.002869440459110476,
+          0.01748161411674329
+        ],
+        "mean_fpr_confidence_pooled": 0.02631887879926832,
+        "mean_fpr_uncertainty_pooled": 0.01884458597171941,
+        "fpr_reduction_pooled": 0.0074742928275489074,
+        "fpr_reduction_pooled_ci95": [
+          -0.003039081894737181,
+          0.017708904014668878
+        ],
+        "bootstrap_fraction_reduction_positive_pooled": 0.9205
+      },
+      "0.9": {
+        "method_name": "Confidence + u",
+        "valid_replicates": 2000,
+        "mean_recall_confidence": 0.9019317221939102,
+        "mean_recall_with_uncertainty": 0.8982525236760521,
+        "mean_fpr_confidence_two_fold_mean": 0.10459727798551724,
+        "mean_fpr_uncertainty_two_fold_mean": 0.10203077531377444,
+        "fpr_reduction_two_fold_mean": 0.0025665026717427903,
+        "fpr_reduction_two_fold_mean_ci95": [
+          -0.007890961262553786,
+          0.015785424598108857
+        ],
+        "mean_fpr_confidence_pooled": 0.10494943585091436,
+        "mean_fpr_uncertainty_pooled": 0.10237686594286421,
+        "fpr_reduction_pooled": 0.002572569908050144,
+        "fpr_reduction_pooled_ci95": [
+          -0.007523664266849334,
+          0.015330996446802091
+        ],
+        "bootstrap_fraction_reduction_positive_pooled": 0.728
+      }
+    },
+    "one_minus_p": {
+      "0.8": {
+        "method_name": "Confidence + 1-p",
+        "valid_replicates": 2000,
+        "mean_recall_confidence": 0.8225334740094279,
+        "mean_recall_with_uncertainty": 0.8137517088164098,
+        "mean_fpr_confidence_two_fold_mean": 0.02607835831855308,
+        "mean_fpr_uncertainty_two_fold_mean": 0.01897555666015206,
+        "fpr_reduction_two_fold_mean": 0.00710280165840102,
+        "fpr_reduction_two_fold_mean_ci95": [
+          -0.0031513573357132363,
+          0.016974378382042268
+        ],
+        "mean_fpr_confidence_pooled": 0.02631887879926832,
+        "mean_fpr_uncertainty_pooled": 0.019115527734718526,
+        "fpr_reduction_pooled": 0.00720335106454979,
+        "fpr_reduction_pooled_ci95": [
+          -0.0032966207234584695,
+          0.017168108400880445
+        ],
+        "bootstrap_fraction_reduction_positive_pooled": 0.9115
+      },
+      "0.9": {
+        "method_name": "Confidence + 1-p",
+        "valid_replicates": 2000,
+        "mean_recall_confidence": 0.9019317221939102,
+        "mean_recall_with_uncertainty": 0.898358380579267,
+        "mean_fpr_confidence_two_fold_mean": 0.10459727798551724,
+        "mean_fpr_uncertainty_two_fold_mean": 0.10214243382776579,
+        "fpr_reduction_two_fold_mean": 0.0024548441577514433,
+        "fpr_reduction_two_fold_mean_ci95": [
+          -0.008263367186705683,
+          0.015281267298546043
+        ],
+        "mean_fpr_confidence_pooled": 0.10494943585091436,
+        "mean_fpr_uncertainty_pooled": 0.10247705984772378,
+        "fpr_reduction_pooled": 0.0024723760031905746,
+        "fpr_reduction_pooled_ci95": [
+          -0.00792746790555171,
+          0.015052063990808757
+        ],
+        "bootstrap_fraction_reduction_positive_pooled": 0.7095
+      }
+    }
+  },
+  "p_value": null,
+  "p_value_note": "Not reported; percentile CI of paired FPR reduction is used for uncertainty, with no separate null test specified."
+}

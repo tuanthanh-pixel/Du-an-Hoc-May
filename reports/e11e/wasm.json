@@ -1,0 +1,16 @@
+{
+  "base": "https://canh-rung.pages.dev/",
+  "source": "AoF04430.jpg",
+  "sha256": "308a7d591c636132fe0c6172f847b86297aa316f06c595ac2894e8d63cdcedea",
+  "device": "wasm",
+  "decision": "alert",
+  "boxes": 2,
+  "errors": {
+    "background_risk": 2.0350021667780993e-9,
+    "confidence": 2.980232238769531e-7,
+    "beta_u": 3.725290298461914e-9,
+    "fp_risk": 1.2439883256831763e-7,
+    "xyxy": 0.0000743865966796875
+  },
+  "issues": []
+}

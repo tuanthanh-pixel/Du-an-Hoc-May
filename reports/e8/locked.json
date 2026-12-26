@@ -1,0 +1,141 @@
+{
+  "models": {
+    "baseline": {
+      "method": "confidence",
+      "features": [],
+      "candidate": 0.01,
+      "thresholds": {
+        "0.9": 0.17330200970172882,
+        "0.8": 0.3879248797893524
+      },
+      "policy": "baseline",
+      "weighted_target": 0.92,
+      "display": 0.25
+    },
+    "confidence": {
+      "method": "confidence",
+      "features": [],
+      "candidate": 0.01,
+      "thresholds": {
+        "0.9": 0.2215763181447982,
+        "0.8": 0.4091731309890747
+      },
+      "policy": "confidence",
+      "weighted_target": 0.92,
+      "display": 0.25
+    },
+    "context": {
+      "method": "context",
+      "features": [
+        "logit_top",
+        "class",
+        "interaction",
+        "same",
+        "other",
+        "count"
+      ],
+      "candidate": 0.01,
+      "coef": [
+        1.414967159574658,
+        -1.651342809635204,
+        0.01406871973674066,
+        0.22190767119327143,
+        0.6706867206708551,
+        0.7200596929940672
+      ],
+      "intercept": 0.6207394970955539,
+      "thresholds": {
+        "0.9": 0.6676900094285165,
+        "0.8": 0.8874543561118454
+      },
+      "policy": "context",
+      "weighted_target": 0.92,
+      "display": 0.25
+    },
+    "e6": {
+      "method": "context_u",
+      "features": [
+        "logit_top",
+        "class",
+        "interaction",
+        "same",
+        "other",
+        "count",
+        "log_u"
+      ],
+      "candidate": 0.01,
+      "coef": [
+        1.028519702522047,
+        -1.5398963931049723,
+        0.019250673919119846,
+        0.14908355363392956,
+        0.6459773724541789,
+        0.67023171308856,
+        -0.7962391856629573
+      ],
+      "intercept": -2.2347463173171715,
+      "thresholds": {
+        "0.9": 0.6950797158083031,
+        "0.8": 0.9059395436304596
+      },
+      "policy": "e6",
+      "weighted_target": null,
+      "display": 0.25
+    },
+    "e8": {
+      "method": "context_u",
+      "features": [
+        "logit_top",
+        "class",
+        "interaction",
+        "same",
+        "other",
+        "count",
+        "log_u"
+      ],
+      "candidate": 0.01,
+      "coef": [
+        1.028519702522047,
+        -1.5398963931049723,
+        0.019250673919119846,
+        0.14908355363392956,
+        0.6459773724541789,
+        0.67023171308856,
+        -0.7962391856629573
+      ],
+      "intercept": -2.2347463173171715,
+      "thresholds": {
+        "0.9": 0.6950797158083031,
+        "0.8": 0.9059395436304596
+      },
+      "policy": "e8",
+      "weighted_target": 0.92,
+      "display": 0.25
+    }
+  },
+  "train_folds": [
+    2,
+    3,
+    4
+  ],
+  "calibration_folds": [
+    0,
+    1
+  ],
+  "primary": "e8",
+  "target": 0.9,
+  "margin": 0.02,
+  "candidate": 0.01,
+  "display": 0.25,
+  "seed": 3407,
+  "checkpoints": {
+    "baseline": "79b3144dc80dfa2f800f85198000452c550b5a742d78861939f7814ed84338b6",
+    "beta": "688517425406920ca63783b295370f6a501f236d68453a6b4bc826a643e6c136"
+  },
+  "e1_csv": "cf365533febd25c84201068e0dac391955f554fe6320582bdb202f940f64470d",
+  "baseline_cache": "306421a1a3e28d074afb4b7359ca9b7b425a7b6810fda04db6662d2ca211b9be",
+  "manifest_sha256": "926e49202f3dbfe48e90af440a17f150a5df421a3563c0d79595898013ac9edd",
+  "imgsz": 640,
+  "nms_iou": 0.7,
+  "nms_conf": 0.001
+}

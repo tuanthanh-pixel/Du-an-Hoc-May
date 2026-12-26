@@ -1,0 +1,173 @@
+[
+  {
+    "name": "NOTICE.txt",
+    "code": 200,
+    "mime": "text/plain",
+    "bytes": 1119,
+    "match": true,
+    "sha256": "6ba0c7f7d6289067e2261e510e4d9e82597be1b7e4261fb35fea26eca65484cf"
+  },
+  {
+    "name": "app.js",
+    "code": 200,
+    "mime": "application/javascript",
+    "bytes": 25394,
+    "match": true,
+    "sha256": "f951d52ea490ed73bb3fd9d901de7451dc14591d03c245a979f68f6ac6041cf9"
+  },
+  {
+    "name": "client.js",
+    "code": 200,
+    "mime": "application/javascript",
+    "bytes": 2596,
+    "match": true,
+    "sha256": "076983b770333e4891253f857cdd2663bf1b30a1da198f6768efd5a754eec422"
+  },
+  {
+    "name": "config.json",
+    "code": 200,
+    "mime": "application/json",
+    "bytes": 1453,
+    "match": true,
+    "sha256": "394a36d7e1ee13b2600658295bd6b3548d200df331cb1b25955a7ef1b983351d"
+  },
+  {
+    "name": "detector.mjs",
+    "code": 200,
+    "mime": "application/javascript",
+    "bytes": 7441,
+    "match": true,
+    "sha256": "62c3fdcb756b048dacab2942f59024ebdf23a179b394c881806cf43887249829"
+  },
+  {
+    "name": "e1_beta.onnx",
+    "code": 200,
+    "mime": "application/octet-stream",
+    "bytes": 10913933,
+    "match": true,
+    "sha256": "308a7d591c636132fe0c6172f847b86297aa316f06c595ac2894e8d63cdcedea"
+  },
+  {
+    "name": "forest.svg",
+    "code": 200,
+    "mime": "image/svg+xml",
+    "bytes": 1718,
+    "match": true,
+    "sha256": "b7aefeba8d0129098113d771aba735d05178f55ffe0affe8bc7ccbc17a111c46"
+  },
+  {
+    "name": "index.html",
+    "code": 200,
+    "mime": "text/html",
+    "bytes": 8365,
+    "match": true,
+    "sha256": "d929601b4c286b329c63c126b158b76c674557acaf18cc62a275ee08b3b543cb",
+    "headers": {
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; media-src 'self' blob:; img-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+      "Permissions-Policy": "camera=(self), microphone=()",
+      "X-Content-Type-Options": "nosniff",
+      "Cross-Origin-Resource-Policy": "same-origin"
+    }
+  },
+  {
+    "name": "ort-wasm-simd-threaded.jsep.mjs",
+    "code": 200,
+    "mime": "application/javascript",
+    "bytes": 49998,
+    "match": true,
+    "sha256": "c7b70c8003f077c62849e15275d0b1f1d1cf1a6dfc63b967400567c7224bfdbe"
+  },
+  {
+    "name": "ort-wasm-simd-threaded.jsep.wasm",
+    "code": 200,
+    "mime": "application/wasm",
+    "bytes": 23824254,
+    "match": true,
+    "sha256": "ac0d8f1cfbf2732420ad78a86072b8507253c63885a61c3fd640b3055256d31d"
+  },
+  {
+    "name": "ort.min.mjs",
+    "code": 200,
+    "mime": "application/javascript",
+    "bytes": 357488,
+    "match": true,
+    "sha256": "6dc76578151f32fab9e44896b189d68a34ce36092b41155f9f797478cebbc4b2"
+  },
+  {
+    "name": "runtime.mjs",
+    "code": 200,
+    "mime": "application/javascript",
+    "bytes": 2266,
+    "match": true,
+    "sha256": "fd499ec768dced38135a03e0bf64390ae735e3bc5e0c40476827a17b433f830d"
+  },
+  {
+    "name": "style.css",
+    "code": 200,
+    "mime": "text/css",
+    "bytes": 10484,
+    "match": true,
+    "sha256": "2a6433720472fc141efb0ceadebcac7d2336359e3402bb2ef273f76f315c5e90"
+  },
+  {
+    "name": "temporal.js",
+    "code": 200,
+    "mime": "application/javascript",
+    "bytes": 1053,
+    "match": true,
+    "sha256": "3c90c4017ef0d9451842f027ff1663f55cfd8e927b7f4b283176f38d72f21af7"
+  },
+  {
+    "name": "worker.mjs",
+    "code": 200,
+    "mime": "application/javascript",
+    "bytes": 825,
+    "match": true,
+    "sha256": "853631221a6c9c5d6fc2ee4f08d8fbcde3165d0fb81230374d478ff1cfb6aad1"
+  },
+  {
+    "name": "verify.html",
+    "code": 200,
+    "mime": "text/html",
+    "bytes": 8365,
+    "match": false,
+    "sha256": "d929601b4c286b329c63c126b158b76c674557acaf18cc62a275ee08b3b543cb",
+    "homepage_fallback": true
+  },
+  {
+    "name": "expected.json",
+    "code": 200,
+    "mime": "text/html",
+    "bytes": 8365,
+    "match": false,
+    "sha256": "d929601b4c286b329c63c126b158b76c674557acaf18cc62a275ee08b3b543cb",
+    "homepage_fallback": true
+  },
+  {
+    "name": "samples/WEB04973.jpg",
+    "code": 200,
+    "mime": "text/html",
+    "bytes": 8365,
+    "match": false,
+    "sha256": "d929601b4c286b329c63c126b158b76c674557acaf18cc62a275ee08b3b543cb",
+    "homepage_fallback": true
+  },
+  {
+    "name": "best.pt",
+    "code": 200,
+    "mime": "text/html",
+    "bytes": 8365,
+    "match": false,
+    "sha256": "d929601b4c286b329c63c126b158b76c674557acaf18cc62a275ee08b3b543cb",
+    "homepage_fallback": true
+  },
+  {
+    "name": "api/info",
+    "code": 200,
+    "mime": "text/html",
+    "bytes": 8365,
+    "match": false,
+    "sha256": "d929601b4c286b329c63c126b158b76c674557acaf18cc62a275ee08b3b543cb",
+    "homepage_fallback": true
+  }
+]

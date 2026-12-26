@@ -1,0 +1,5944 @@
+{
+  "mode": "validation",
+  "preference": "auto",
+  "rows": [
+    {
+      "image": "AoF04430.jpg",
+      "actual": {
+        "width": 780,
+        "height": 405,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.0015604149966720327,
+        "boxes": [
+          {
+            "class": "fire",
+            "confidence": 0.6892691254615784,
+            "beta_u": 0.00621033413335681,
+            "fp_risk": 0.11180987655597474,
+            "xyxy": [
+              344.9567584991455,
+              185.99479579925537,
+              387.118709564209,
+              224.69680309295654
+            ]
+          },
+          {
+            "class": "smoke",
+            "confidence": 0.6450400948524475,
+            "beta_u": 0.009070211090147495,
+            "fp_risk": 0.1919102365152755,
+            "xyxy": [
+              3.805543899536133,
+              6.748203277587891,
+              552.0518703460693,
+              294.1494483947754
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 223.5
+      },
+      "total_ms": 950.7000000476837,
+      "errors": {
+        "background_risk": 3.308048279748732e-10,
+        "confidence": 1.7881393432617188e-7,
+        "beta_u": 4.6566128730773926e-9,
+        "fp_risk": 1.2883290334553266e-7,
+        "xyxy": 0.0000743865966796875
+      },
+      "issues": []
+    },
+    {
+      "image": "AoF02878.jpg",
+      "actual": {
+        "width": 1280,
+        "height": 720,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "review",
+        "background_risk": 0.9920490956207514,
+        "boxes": [],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 97.80000019073486
+      },
+      "total_ms": 118.59999990463257,
+      "errors": {
+        "background_risk": 4.089075389401842e-8
+      },
+      "issues": []
+    },
+    {
+      "image": "AoF04442.jpg",
+      "actual": {
+        "width": 768,
+        "height": 432,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.0005557407542495785,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.8449327945709229,
+            "beta_u": 0.0098190912976861,
+            "fp_risk": 0.056704372566389494,
+            "xyxy": [
+              306.4130859375,
+              5.3136474609375,
+              767.799755859375,
+              189.46611328125
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.7498959898948669,
+            "beta_u": 0.006953776348382235,
+            "fp_risk": 0.12683265227180096,
+            "xyxy": [
+              564.950537109375,
+              190.4466796875,
+              708.430517578125,
+              256.64882812499997
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.6063196063041687,
+            "beta_u": 0.007106394041329622,
+            "fp_risk": 0.24484562936617205,
+            "xyxy": [
+              690.254296875,
+              142.5448974609375,
+              717.09287109375,
+              173.6158447265625
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 75.79999995231628
+      },
+      "total_ms": 86.89999985694885,
+      "errors": {
+        "background_risk": 3.7481129311345285e-12,
+        "confidence": 4.172325134277344e-7,
+        "beta_u": 1.862645149230957e-9,
+        "fp_risk": 2.7567051763544015e-7,
+        "xyxy": 0
+      },
+      "issues": []
+    },
+    {
+      "image": "AoF05949.jpg",
+      "actual": {
+        "width": 663,
+        "height": 400,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.01879850848551412,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.7657368779182434,
+            "beta_u": 0.010695348493754864,
+            "fp_risk": 0.10185846868878168,
+            "xyxy": [
+              468.44203491210936,
+              76.60019302368164,
+              563.5756708145142,
+              191.6069595336914
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 81.40000009536743
+      },
+      "total_ms": 92,
+      "errors": {
+        "background_risk": 4.824905852629513e-8,
+        "confidence": 3.5762786865234375e-7,
+        "beta_u": 1.862645149230957e-9,
+        "fp_risk": 6.17421735960022e-8,
+        "xyxy": 0.00003161430359455153
+      },
+      "issues": []
+    },
+    {
+      "image": "AoF02793.jpg",
+      "actual": {
+        "width": 1280,
+        "height": 720,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "review",
+        "background_risk": 0.6657431957399298,
+        "boxes": [
+          {
+            "class": "fire",
+            "confidence": 0.4413716495037079,
+            "beta_u": 0.04513971135020256,
+            "fp_risk": 0.7304735823881126,
+            "xyxy": [
+              618.4940185546875,
+              209.217041015625,
+              693.1531982421875,
+              225.95556640625
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 77.5
+      },
+      "total_ms": 99.70000004768372,
+      "errors": {
+        "background_risk": 0.0000011533985266876101,
+        "confidence": 5.066394805908203e-7,
+        "beta_u": 1.5273690223693848e-7,
+        "fp_risk": 0.0000011762115523783478,
+        "xyxy": 0
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB01865.jpg",
+      "actual": {
+        "width": 640,
+        "height": 360,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "review",
+        "background_risk": 0.5718015486653585,
+        "boxes": [],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 86.60000014305115
+      },
+      "total_ms": 97,
+      "errors": {
+        "background_risk": 0.000002916872501312895
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB00669.jpg",
+      "actual": {
+        "width": 640,
+        "height": 360,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "review",
+        "background_risk": 0.3159539618742693,
+        "boxes": [],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 78.10000014305115
+      },
+      "total_ms": 89.59999990463257,
+      "errors": {
+        "background_risk": 6.751391266046625e-7
+      },
+      "issues": []
+    },
+    {
+      "image": "AoF03593.jpg",
+      "actual": {
+        "width": 1280,
+        "height": 720,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "review",
+        "background_risk": 0.3966179969715956,
+        "boxes": [],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 76.90000009536743
+      },
+      "total_ms": 96.79999995231628,
+      "errors": {
+        "background_risk": 9.888166386806674e-7
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB02243.jpg",
+      "actual": {
+        "width": 637,
+        "height": 400,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.2679396731858611,
+        "boxes": [],
+        "alert_without_visible_box": true,
+        "device": "webgpu",
+        "elapsed_ms": 59.59999990463257
+      },
+      "total_ms": 68.79999995231628,
+      "errors": {
+        "background_risk": 0.0000028908218451251244
+      },
+      "issues": []
+    },
+    {
+      "image": "AoF05753.jpg",
+      "actual": {
+        "width": 1280,
+        "height": 720,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "review",
+        "background_risk": 0.3221054136563867,
+        "boxes": [],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 57.09999990463257
+      },
+      "total_ms": 70.89999985694885,
+      "errors": {
+        "background_risk": 4.773259721924106e-7
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB00139.jpg",
+      "actual": {
+        "width": 540,
+        "height": 360,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.3048519723041464,
+        "boxes": [],
+        "alert_without_visible_box": true,
+        "device": "webgpu",
+        "elapsed_ms": 51.799999952316284
+      },
+      "total_ms": 59.39999985694885,
+      "errors": {
+        "background_risk": 4.413549221649049e-7
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB03208.jpg",
+      "actual": {
+        "width": 1177,
+        "height": 741,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "review",
+        "background_risk": 0.39284576043318675,
+        "boxes": [],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 53.39999985694885
+      },
+      "total_ms": 63.799999952316284,
+      "errors": {
+        "background_risk": 0.0000019655753845659873
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB01010.jpg",
+      "actual": {
+        "width": 640,
+        "height": 360,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "no_candidate",
+        "background_risk": null,
+        "boxes": [],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 54.200000047683716
+      },
+      "total_ms": 62.200000047683716,
+      "errors": {},
+      "issues": []
+    },
+    {
+      "image": "WEB00801.jpg",
+      "actual": {
+        "width": 640,
+        "height": 360,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "no_candidate",
+        "background_risk": null,
+        "boxes": [],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 53
+      },
+      "total_ms": 58.700000047683716,
+      "errors": {},
+      "issues": []
+    },
+    {
+      "image": "WEB00942.jpg",
+      "actual": {
+        "width": 640,
+        "height": 360,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "no_candidate",
+        "background_risk": null,
+        "boxes": [],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 54.200000047683716
+      },
+      "total_ms": 60.700000047683716,
+      "errors": {},
+      "issues": []
+    },
+    {
+      "image": "AoF03133.jpg",
+      "actual": {
+        "width": 1280,
+        "height": 720,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "no_candidate",
+        "background_risk": null,
+        "boxes": [],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 54.200000047683716
+      },
+      "total_ms": 65.90000009536743,
+      "errors": {},
+      "issues": []
+    },
+    {
+      "image": "AoF03245.jpg",
+      "actual": {
+        "width": 1280,
+        "height": 720,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "review",
+        "background_risk": 0.989478259574529,
+        "boxes": [],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 53.09999990463257
+      },
+      "total_ms": 62.700000047683716,
+      "errors": {
+        "background_risk": 6.112036887717665e-8
+      },
+      "issues": []
+    },
+    {
+      "image": "PublicDataset00878.jpg",
+      "actual": {
+        "width": 990,
+        "height": 640,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "no_candidate",
+        "background_risk": null,
+        "boxes": [],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 53.799999952316284
+      },
+      "total_ms": 69.29999995231628,
+      "errors": {},
+      "issues": []
+    },
+    {
+      "image": "WEB01238.jpg",
+      "actual": {
+        "width": 640,
+        "height": 360,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "review",
+        "background_risk": 0.9658955197512538,
+        "boxes": [],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 53.700000047683716
+      },
+      "total_ms": 61.799999952316284,
+      "errors": {
+        "background_risk": 6.545031596694173e-7
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB00206.jpg",
+      "actual": {
+        "width": 640,
+        "height": 360,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "no_candidate",
+        "background_risk": null,
+        "boxes": [],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 54
+      },
+      "total_ms": 61.60000014305115,
+      "errors": {},
+      "issues": []
+    },
+    {
+      "image": "WEB01296.jpg",
+      "actual": {
+        "width": 640,
+        "height": 360,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "no_candidate",
+        "background_risk": null,
+        "boxes": [],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 52.799999952316284
+      },
+      "total_ms": 60.700000047683716,
+      "errors": {},
+      "issues": []
+    },
+    {
+      "image": "AoF03642.jpg",
+      "actual": {
+        "width": 620,
+        "height": 465,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "no_candidate",
+        "background_risk": null,
+        "boxes": [],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 54.59999990463257
+      },
+      "total_ms": 64.29999995231628,
+      "errors": {},
+      "issues": []
+    },
+    {
+      "image": "WEB01798.jpg",
+      "actual": {
+        "width": 640,
+        "height": 360,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "no_candidate",
+        "background_risk": null,
+        "boxes": [],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 53.69999980926514
+      },
+      "total_ms": 59.799999952316284,
+      "errors": {},
+      "issues": []
+    },
+    {
+      "image": "WEB02479.jpg",
+      "actual": {
+        "width": 550,
+        "height": 412,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "review",
+        "background_risk": 0.9490932450821619,
+        "boxes": [],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 56.09999990463257
+      },
+      "total_ms": 65.90000009536743,
+      "errors": {
+        "background_risk": 2.7283464043570405e-7
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB00631.jpg",
+      "actual": {
+        "width": 640,
+        "height": 360,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "no_candidate",
+        "background_risk": null,
+        "boxes": [],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 57.700000047683716
+      },
+      "total_ms": 65.29999995231628,
+      "errors": {},
+      "issues": []
+    },
+    {
+      "image": "WEB02170.jpg",
+      "actual": {
+        "width": 1920,
+        "height": 1080,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "no_candidate",
+        "background_risk": null,
+        "boxes": [],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 58
+      },
+      "total_ms": 79.59999990463257,
+      "errors": {},
+      "issues": []
+    },
+    {
+      "image": "WEB00276.jpg",
+      "actual": {
+        "width": 640,
+        "height": 360,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "no_candidate",
+        "background_risk": null,
+        "boxes": [],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 55.69999980926514
+      },
+      "total_ms": 62.09999990463257,
+      "errors": {},
+      "issues": []
+    },
+    {
+      "image": "WEB02204.jpg",
+      "actual": {
+        "width": 1280,
+        "height": 720,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "no_candidate",
+        "background_risk": null,
+        "boxes": [],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 55.19999980926514
+      },
+      "total_ms": 67.19999980926514,
+      "errors": {},
+      "issues": []
+    },
+    {
+      "image": "WEB02644.jpg",
+      "actual": {
+        "width": 1024,
+        "height": 768,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "no_candidate",
+        "background_risk": null,
+        "boxes": [],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 54.39999985694885
+      },
+      "total_ms": 66.90000009536743,
+      "errors": {},
+      "issues": []
+    },
+    {
+      "image": "WEB02905.jpg",
+      "actual": {
+        "width": 636,
+        "height": 424,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "no_candidate",
+        "background_risk": null,
+        "boxes": [],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 54.09999990463257
+      },
+      "total_ms": 63.80000019073486,
+      "errors": {},
+      "issues": []
+    },
+    {
+      "image": "WEB01987.jpg",
+      "actual": {
+        "width": 480,
+        "height": 360,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "no_candidate",
+        "background_risk": null,
+        "boxes": [],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 52.60000014305115
+      },
+      "total_ms": 58.5,
+      "errors": {},
+      "issues": []
+    },
+    {
+      "image": "WEB02724.jpg",
+      "actual": {
+        "width": 1024,
+        "height": 557,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "review",
+        "background_risk": 0.992931699765563,
+        "boxes": [],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 53.200000047683716
+      },
+      "total_ms": 62,
+      "errors": {
+        "background_risk": 9.095047159846104e-9
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB03364.jpg",
+      "actual": {
+        "width": 994,
+        "height": 701,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "no_candidate",
+        "background_risk": null,
+        "boxes": [],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 52.5
+      },
+      "total_ms": 62.30000019073486,
+      "errors": {},
+      "issues": []
+    },
+    {
+      "image": "WEB00954.jpg",
+      "actual": {
+        "width": 640,
+        "height": 360,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "no_candidate",
+        "background_risk": null,
+        "boxes": [],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 53.59999990463257
+      },
+      "total_ms": 59.59999990463257,
+      "errors": {},
+      "issues": []
+    },
+    {
+      "image": "WEB00249.jpg",
+      "actual": {
+        "width": 640,
+        "height": 360,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "no_candidate",
+        "background_risk": null,
+        "boxes": [],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 51.89999985694885
+      },
+      "total_ms": 57.700000047683716,
+      "errors": {},
+      "issues": []
+    },
+    {
+      "image": "WEB07258.jpg",
+      "actual": {
+        "width": 620,
+        "height": 348,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "review",
+        "background_risk": 0.3560957333767285,
+        "boxes": [],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 52.200000047683716
+      },
+      "total_ms": 58,
+      "errors": {
+        "background_risk": 1.9926794359026445e-7
+      },
+      "issues": []
+    },
+    {
+      "image": "PublicDataset00289.jpg",
+      "actual": {
+        "width": 480,
+        "height": 360,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.23207288121775704,
+        "boxes": [],
+        "alert_without_visible_box": true,
+        "device": "webgpu",
+        "elapsed_ms": 52.90000009536743
+      },
+      "total_ms": 61.40000009536743,
+      "errors": {
+        "background_risk": 1.9338643264532607e-7
+      },
+      "issues": []
+    },
+    {
+      "image": "PublicDataset00291.jpg",
+      "actual": {
+        "width": 480,
+        "height": 360,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.2557475581897155,
+        "boxes": [],
+        "alert_without_visible_box": true,
+        "device": "webgpu",
+        "elapsed_ms": 54.89999985694885
+      },
+      "total_ms": 61.299999952316284,
+      "errors": {
+        "background_risk": 0.0000010633147765615192
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB08372.jpg",
+      "actual": {
+        "width": 984,
+        "height": 554,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.12477912067749608,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.3524259030818939,
+            "beta_u": 0.023878611624240875,
+            "fp_risk": 0.4421890923486861,
+            "xyxy": [
+              505.3933479309082,
+              129.20930786132814,
+              682.6348915100098,
+              233.42570114135742
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 50.5
+      },
+      "total_ms": 61.200000047683716,
+      "errors": {
+        "background_risk": 5.0447015453869426e-8,
+        "confidence": 1.1920928955078125e-7,
+        "beta_u": 7.450580596923828e-9,
+        "fp_risk": 2.6093553850969897e-7,
+        "xyxy": 0.000046920776384240526
+      },
+      "issues": []
+    },
+    {
+      "image": "PublicDataset00433.jpg",
+      "actual": {
+        "width": 640,
+        "height": 360,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.24569001679227864,
+        "boxes": [],
+        "alert_without_visible_box": true,
+        "device": "webgpu",
+        "elapsed_ms": 51.40000009536743
+      },
+      "total_ms": 57.39999985694885,
+      "errors": {
+        "background_risk": 6.778471728363655e-7
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB07831.jpg",
+      "actual": {
+        "width": 640,
+        "height": 352,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.06601115459837015,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.38994553685188293,
+            "beta_u": 0.019516130909323692,
+            "fp_risk": 0.38729584520527893,
+            "xyxy": [
+              288.2568359375,
+              268.5699157714844,
+              320.5260009765625,
+              281.3269958496094
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 53.5
+      },
+      "total_ms": 60.09999990463257,
+      "errors": {
+        "background_risk": 1.6031791660875427e-7,
+        "confidence": 2.980232238769531e-7,
+        "beta_u": 2.7939677238464355e-8,
+        "fp_risk": 3.2599865606997014e-7,
+        "xyxy": 0
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB09217.jpg",
+      "actual": {
+        "width": 1000,
+        "height": 868,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.2623838219305522,
+        "boxes": [],
+        "alert_without_visible_box": true,
+        "device": "webgpu",
+        "elapsed_ms": 53.700000047683716
+      },
+      "total_ms": 64.10000014305115,
+      "errors": {
+        "background_risk": 6.199573029386229e-7
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB06581.jpg",
+      "actual": {
+        "width": 640,
+        "height": 360,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.09959716648353967,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.8680881261825562,
+            "beta_u": 0.12936148047447205,
+            "fp_risk": 0.1674492057543917,
+            "xyxy": [
+              1.131103515625,
+              6.236328125,
+              640,
+              356.93896484375
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 49.200000047683716
+      },
+      "total_ms": 56,
+      "errors": {
+        "background_risk": 3.338694207766224e-7,
+        "confidence": 0,
+        "beta_u": 3.5762786865234375e-7,
+        "fp_risk": 2.655061275280701e-7,
+        "xyxy": 0.00006103515625
+      },
+      "issues": []
+    },
+    {
+      "image": "AoF05103.jpg",
+      "actual": {
+        "width": 1338,
+        "height": 604,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.06326467782977618,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.39444446563720703,
+            "beta_u": 0.014363957569003105,
+            "fp_risk": 0.35637992346118996,
+            "xyxy": [
+              112.51362476348878,
+              275.08638725280764,
+              582.378786277771,
+              537.8500305175781
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 51.5
+      },
+      "total_ms": 62.09999990463257,
+      "errors": {
+        "background_risk": 2.5176624107725587e-7,
+        "confidence": 8.642673492431641e-7,
+        "beta_u": 1.5832483768463135e-8,
+        "fp_risk": 0.0000010008967898933463,
+        "xyxy": 0.00012760162354652493
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB08817.jpg",
+      "actual": {
+        "width": 637,
+        "height": 352,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.006944183131742165,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.8084200620651245,
+            "beta_u": 0.007195742335170507,
+            "fp_risk": 0.06142909340549685,
+            "xyxy": [
+              36.73824856281281,
+              6.036162686347962,
+              475.5779783248902,
+              287.2024518966675
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 58.09999990463257
+      },
+      "total_ms": 64.89999985694885,
+      "errors": {
+        "background_risk": 8.23827450702197e-10,
+        "confidence": 0,
+        "beta_u": 1.3969838619232178e-9,
+        "fp_risk": 2.0443319148633066e-8,
+        "xyxy": 0
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB08028.jpg",
+      "actual": {
+        "width": 640,
+        "height": 352,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.08898391888951529,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.7478984594345093,
+            "beta_u": 0.13627208769321442,
+            "fp_risk": 0.24470242812798249,
+            "xyxy": [
+              199.8564453125,
+              136.681396484375,
+              464.609375,
+              329.2576904296875
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 55.09999990463257
+      },
+      "total_ms": 60.799999952316284,
+      "errors": {
+        "background_risk": 8.796676520539393e-8,
+        "confidence": 5.960464477539063e-8,
+        "beta_u": 3.129243850708008e-7,
+        "fp_risk": 1.5333322622712586e-7,
+        "xyxy": 0.00006103515625
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB09112.jpg",
+      "actual": {
+        "width": 1255,
+        "height": 680,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "review",
+        "background_risk": 0.7312212650787682,
+        "boxes": [],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 52.10000014305115
+      },
+      "total_ms": 62.299999952316284,
+      "errors": {
+        "background_risk": 7.028074785475624e-7
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB06234.jpg",
+      "actual": {
+        "width": 800,
+        "height": 449,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.04501603157426615,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.4514658749103546,
+            "beta_u": 0.009062070399522781,
+            "fp_risk": 0.3187405531415859,
+            "xyxy": [
+              145.32081604003906,
+              15.112724304199219,
+              410.96134185791016,
+              233.80565643310547
+            ]
+          },
+          {
+            "class": "smoke",
+            "confidence": 0.3733055889606476,
+            "beta_u": 0.017624730244278908,
+            "fp_risk": 0.7403626319218175,
+            "xyxy": [
+              262.403621673584,
+              64.68988418579102,
+              409.42588806152344,
+              235.11863708496094
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 50.700000047683716
+      },
+      "total_ms": 58.10000014305115,
+      "errors": {
+        "background_risk": 1.498092289109465e-7,
+        "confidence": 0.0000019669532775878906,
+        "beta_u": 2.0489096641540527e-8,
+        "fp_risk": 0.0000013291308285090508,
+        "xyxy": 0.0000762939453125
+      },
+      "issues": []
+    },
+    {
+      "image": "PublicDataset00735.jpg",
+      "actual": {
+        "width": 480,
+        "height": 360,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.04871253616468507,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.7368184328079224,
+            "beta_u": 0.03728274255990982,
+            "fp_risk": 0.1921756478877752,
+            "xyxy": [
+              0,
+              163.87591552734375,
+              479.8146057128906,
+              290.9339904785156
+            ]
+          },
+          {
+            "class": "smoke",
+            "confidence": 0.5481478571891785,
+            "beta_u": 0.03712262585759163,
+            "fp_risk": 0.7005875885497586,
+            "xyxy": [
+              0,
+              14.466053009033203,
+              480,
+              293.3636169433594
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 55.299999952316284
+      },
+      "total_ms": 66.20000004768372,
+      "errors": {
+        "background_risk": 2.5048358753831934e-7,
+        "confidence": 0.0000016093254089355469,
+        "beta_u": 1.1548399925231934e-7,
+        "fp_risk": 0.0000012109491994705124,
+        "xyxy": 0.0000457763671875
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB08618.jpg",
+      "actual": {
+        "width": 1260,
+        "height": 680,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.055654496606663995,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.7216893434524536,
+            "beta_u": 0.011283003725111485,
+            "fp_risk": 0.12782195530674167,
+            "xyxy": [
+              553.4018783569336,
+              328.28990364074707,
+              649.9655570983887,
+              465.9503974914551
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 62.39999985694885
+      },
+      "total_ms": 73.20000004768372,
+      "errors": {
+        "background_risk": 3.941749482372359e-8,
+        "confidence": 1.7881393432617188e-7,
+        "beta_u": 3.725290298461914e-9,
+        "fp_risk": 6.80395846330839e-8,
+        "xyxy": 0.0001201629638671875
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB08438.jpg",
+      "actual": {
+        "width": 640,
+        "height": 360,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.003219903190358142,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.7943457961082458,
+            "beta_u": 0.009945585392415524,
+            "fp_risk": 0.08038441326716383,
+            "xyxy": [
+              0.05401611328125,
+              4.4107666015625,
+              369.45513916015625,
+              112.62680053710938
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 53.700000047683716
+      },
+      "total_ms": 60.200000047683716,
+      "errors": {
+        "background_risk": 3.2464431143353067e-9,
+        "confidence": 1.7881393432617188e-7,
+        "beta_u": 1.862645149230957e-9,
+        "fp_risk": 1.0427957863878845e-7,
+        "xyxy": 0.00006103515625
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB06283.jpg",
+      "actual": {
+        "width": 750,
+        "height": 500,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.012124039034342116,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.8674147725105286,
+            "beta_u": 0.0056326682679355145,
+            "fp_risk": 0.037684472652000034,
+            "xyxy": [
+              13.581061363220215,
+              74.63992238044739,
+              428.59389781951904,
+              282.0685386657715
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 53.5
+      },
+      "total_ms": 62.40000009536743,
+      "errors": {
+        "background_risk": 4.07015632308827e-9,
+        "confidence": 5.960464477539063e-8,
+        "beta_u": 1.862645149230957e-9,
+        "fp_risk": 6.695489718211434e-9,
+        "xyxy": 0.000035762786865234375
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB07131.jpg",
+      "actual": {
+        "width": 800,
+        "height": 434,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.25182215601582825,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.40251192450523376,
+            "beta_u": 0.029794789850711823,
+            "fp_risk": 0.4802417195776997,
+            "xyxy": [
+              323.2228469848633,
+              132.98885345458984,
+              365.4177474975586,
+              203.63910675048828
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 53.799999952316284
+      },
+      "total_ms": 62.200000047683716,
+      "errors": {
+        "background_risk": 5.656048949198578e-7,
+        "confidence": 4.172325134277344e-7,
+        "beta_u": 7.450580596923828e-9,
+        "fp_risk": 3.599195043113568e-7,
+        "xyxy": 0.00003814697265625
+      },
+      "issues": []
+    },
+    {
+      "image": "PublicDataset00322.jpg",
+      "actual": {
+        "width": 480,
+        "height": 360,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.07991396793245609,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.41561785340309143,
+            "beta_u": 0.0156397707760334,
+            "fp_risk": 0.3532861685161328,
+            "xyxy": [
+              127.45193481445312,
+              68.72623443603516,
+              457.40858459472656,
+              171.45899963378906
+            ]
+          },
+          {
+            "class": "smoke",
+            "confidence": 0.31103062629699707,
+            "beta_u": 0.025998443365097046,
+            "fp_risk": 0.8066417208163444,
+            "xyxy": [
+              125.88139343261719,
+              16.86661720275879,
+              479.9266662597656,
+              173.0716094970703
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 55.90000009536743
+      },
+      "total_ms": 62.299999952316284,
+      "errors": {
+        "background_risk": 3.2855736908921074e-8,
+        "confidence": 7.748603820800781e-7,
+        "beta_u": 6.891787052154541e-8,
+        "fp_risk": 4.495354986033817e-7,
+        "xyxy": 0.0001373291015625
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB09062.jpg",
+      "actual": {
+        "width": 640,
+        "height": 360,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.16886174309301827,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.33152827620506287,
+            "beta_u": 0.040029704570770264,
+            "fp_risk": 0.5995851840040434,
+            "xyxy": [
+              221.5963897705078,
+              126.89633178710938,
+              386.80584716796875,
+              205.99923706054688
+            ]
+          },
+          {
+            "class": "smoke",
+            "confidence": 0.3057478368282318,
+            "beta_u": 0.022065654397010803,
+            "fp_risk": 0.8144437435127785,
+            "xyxy": [
+              284.899658203125,
+              144.26791381835938,
+              386.6632080078125,
+              204.74050903320312
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 55.799999952316284
+      },
+      "total_ms": 61.60000014305115,
+      "errors": {
+        "background_risk": 7.33165704813743e-7,
+        "confidence": 8.046627044677734e-7,
+        "beta_u": 5.587935447692871e-8,
+        "fp_risk": 9.91814505413302e-7,
+        "xyxy": 0.000030517578125
+      },
+      "issues": []
+    },
+    {
+      "image": "PublicDataset00348.jpg",
+      "actual": {
+        "width": 480,
+        "height": 360,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "no_candidate",
+        "background_risk": null,
+        "boxes": [],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 52.89999985694885
+      },
+      "total_ms": 59.799999952316284,
+      "errors": {},
+      "issues": []
+    },
+    {
+      "image": "WEB09341.jpg",
+      "actual": {
+        "width": 1032,
+        "height": 774,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.059856173860471484,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.629429280757904,
+            "beta_u": 0.011724883690476418,
+            "fp_risk": 0.16839495291738982,
+            "xyxy": [
+              688.4563041687012,
+              344.5446189880371,
+              896.7422126770019,
+              521.128328704834
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 54.30000019073486
+      },
+      "total_ms": 66.5,
+      "errors": {
+        "background_risk": 4.7525710478169e-8,
+        "confidence": 1.1920928955078125e-7,
+        "beta_u": 4.6566128730773926e-9,
+        "fp_risk": 6.060432722332365e-8,
+        "xyxy": 0.00004920959474929987
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB07120.jpg",
+      "actual": {
+        "width": 1280,
+        "height": 720,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.015537590398709389,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.46980926394462585,
+            "beta_u": 0.013262128457427025,
+            "fp_risk": 0.3640273596837833,
+            "xyxy": [
+              639.85693359375,
+              64.20880126953125,
+              806.349609375,
+              308.34228515625
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 52.200000047683716
+      },
+      "total_ms": 64.5,
+      "errors": {
+        "background_risk": 7.270688462401864e-8,
+        "confidence": 0.0000013709068298339844,
+        "beta_u": 1.210719347000122e-8,
+        "fp_risk": 0.0000011947180644789057,
+        "xyxy": 0.0001220703125
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB06096.jpg",
+      "actual": {
+        "width": 1280,
+        "height": 853,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.004374674760675101,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.5038651823997498,
+            "beta_u": 0.008190404623746872,
+            "fp_risk": 0.24707128208593465,
+            "xyxy": [
+              124.2535400390625,
+              170.17196655273438,
+              685.0548095703125,
+              442.7774658203125
+            ]
+          },
+          {
+            "class": "smoke",
+            "confidence": 0.30257242918014526,
+            "beta_u": 0.021684421226382256,
+            "fp_risk": 0.8153407326380554,
+            "xyxy": [
+              322.64404296875,
+              172.99615478515625,
+              682.41650390625,
+              436.36541748046875
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 54.200000047683716
+      },
+      "total_ms": 71.10000014305115,
+      "errors": {
+        "background_risk": 1.0897545088539573e-9,
+        "confidence": 5.364418029785156e-7,
+        "beta_u": 2.9802322387695312e-8,
+        "fp_risk": 4.155314348164296e-7,
+        "xyxy": 0.0001220703125
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB07385.jpg",
+      "actual": {
+        "width": 1159,
+        "height": 769,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.08029846843180488,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.31448695063591003,
+            "beta_u": 0.016683034598827362,
+            "fp_risk": 0.4822121452274619,
+            "xyxy": [
+              243.7945318698883,
+              411.4950925827026,
+              485.46305804252626,
+              583.8544734954834
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 52.59999990463257
+      },
+      "total_ms": 64.70000004768372,
+      "errors": {
+        "background_risk": 4.3482034861597185e-7,
+        "confidence": 4.470348358154297e-7,
+        "beta_u": 1.6763806343078613e-8,
+        "fp_risk": 4.786499886444417e-7,
+        "xyxy": 0.00005526542665279521
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB06447.jpg",
+      "actual": {
+        "width": 800,
+        "height": 450,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.012926265625705313,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.7722614407539368,
+            "beta_u": 0.00847744569182396,
+            "fp_risk": 0.1137527571270196,
+            "xyxy": [
+              291.2791633605957,
+              4.247589111328125,
+              580.0308227539062,
+              127.77862548828125
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 55.700000047683716
+      },
+      "total_ms": 63.59999990463257,
+      "errors": {
+        "background_risk": 7.25061466422261e-9,
+        "confidence": 1.1920928955078125e-7,
+        "beta_u": 9.313225746154785e-10,
+        "fp_risk": 5.727956797763056e-8,
+        "xyxy": 0.000019073486328125
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB08127.jpg",
+      "actual": {
+        "width": 848,
+        "height": 480,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.028979051691566116,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.6443092226982117,
+            "beta_u": 0.00921713374555111,
+            "fp_risk": 0.135792027127431,
+            "xyxy": [
+              271.34752960205077,
+              10.54933395385742,
+              748.5470397949218,
+              301.48088760375975
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 53.89999985694885
+      },
+      "total_ms": 61.89999985694885,
+      "errors": {
+        "background_risk": 1.7303318777805998e-9,
+        "confidence": 4.172325134277344e-7,
+        "beta_u": 2.1420419216156006e-8,
+        "fp_risk": 4.852307367020359e-8,
+        "xyxy": 0.001617431640625
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB07616.jpg",
+      "actual": {
+        "width": 1328,
+        "height": 647,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.027640340117380258,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.8034318685531616,
+            "beta_u": 0.0139628816395998,
+            "fp_risk": 0.07677344526044472,
+            "xyxy": [
+              193.94778289794922,
+              175.1186840057373,
+              957.9401382446289,
+              518.0476104736329
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 53.10000014305115
+      },
+      "total_ms": 63.299999952316284,
+      "errors": {
+        "background_risk": 5.353489629378316e-8,
+        "confidence": 5.960464477539063e-8,
+        "beta_u": 2.0489096641540527e-8,
+        "fp_risk": 5.55871856322554e-8,
+        "xyxy": 0.00012664794917327526
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB07527.jpg",
+      "actual": {
+        "width": 980,
+        "height": 552,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.012820461797691252,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.8708704113960266,
+            "beta_u": 0.008149643428623676,
+            "fp_risk": 0.043421638323198564,
+            "xyxy": [
+              301.2093939781189,
+              14.97786617279053,
+              759.4098110198976,
+              408.80538463592535
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 78.10000014305115
+      },
+      "total_ms": 87.5,
+      "errors": {
+        "background_risk": 2.0642135445392285e-8,
+        "confidence": 5.960464477539063e-8,
+        "beta_u": 1.3969838619232178e-8,
+        "fp_risk": 6.5654808256709885e-9,
+        "xyxy": 0.00004673004150390625
+      },
+      "issues": []
+    },
+    {
+      "image": "PublicDataset00528.jpg",
+      "actual": {
+        "width": 640,
+        "height": 360,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.00826236442107231,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.9181869029998779,
+            "beta_u": 0.006990989204496145,
+            "fp_risk": 0.025340884222100235,
+            "xyxy": [
+              0.205322265625,
+              10.621231079101562,
+              637.4588623046875,
+              262.0072021484375
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 98.09999990463257
+      },
+      "total_ms": 110.70000004768372,
+      "errors": {
+        "background_risk": 6.693082754694046e-9,
+        "confidence": 1.1920928955078125e-7,
+        "beta_u": 2.7939677238464355e-9,
+        "fp_risk": 2.5724976482344175e-8,
+        "xyxy": 0.0000152587890625
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB08862.jpg",
+      "actual": {
+        "width": 640,
+        "height": 360,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.0035160149678127306,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.855995237827301,
+            "beta_u": 0.007260298356413841,
+            "fp_risk": 0.08351811782284724,
+            "xyxy": [
+              285.0791015625,
+              7.592681884765625,
+              639.8005981445312,
+              167.16558837890625
+            ]
+          },
+          {
+            "class": "smoke",
+            "confidence": 0.7620222568511963,
+            "beta_u": 0.008950908668339252,
+            "fp_risk": 0.12925673787491432,
+            "xyxy": [
+              31.392623901367188,
+              6.675811767578125,
+              197.0116424560547,
+              154.8282470703125
+            ]
+          },
+          {
+            "class": "smoke",
+            "confidence": 0.29809144139289856,
+            "beta_u": 0.03251657262444496,
+            "fp_risk": 0.8442663458475722,
+            "xyxy": [
+              81.51948547363281,
+              7.5660400390625,
+              198.1879425048828,
+              155.552978515625
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 90.09999990463257
+      },
+      "total_ms": 103.70000004768372,
+      "errors": {
+        "background_risk": 3.819433769258751e-9,
+        "confidence": 0.000003129243850708008,
+        "beta_u": 1.4901161193847656e-7,
+        "fp_risk": 0.0000015977646193876538,
+        "xyxy": 0.000152587890625
+      },
+      "issues": []
+    },
+    {
+      "image": "AoF04546.jpg",
+      "actual": {
+        "width": 1874,
+        "height": 928,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.25031172140860447,
+        "boxes": [
+          {
+            "class": "fire",
+            "confidence": 0.7083104252815247,
+            "beta_u": 0.013072418048977852,
+            "fp_risk": 0.2527652400781657,
+            "xyxy": [
+              277.5524587869644,
+              402.04993476867674,
+              337.5392564058304,
+              437.5684627532959
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 72.90000009536743
+      },
+      "total_ms": 102.20000004768372,
+      "errors": {
+        "background_risk": 3.812223328125697e-7,
+        "confidence": 4.76837158203125e-7,
+        "beta_u": 4.6566128730773926e-9,
+        "fp_risk": 4.704959917223306e-7,
+        "xyxy": 0.00002233982087318509
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB04733.jpg",
+      "actual": {
+        "width": 640,
+        "height": 360,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.29738766436132225,
+        "boxes": [
+          {
+            "class": "fire",
+            "confidence": 0.4831700026988983,
+            "beta_u": 0.011173897422850132,
+            "fp_risk": 0.40726738074443913,
+            "xyxy": [
+              269.54742431640625,
+              263.53961181640625,
+              292.23846435546875,
+              284.68914794921875
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 61.90000009536743
+      },
+      "total_ms": 70.5,
+      "errors": {
+        "background_risk": 3.277975744175876e-7,
+        "confidence": 3.5762786865234375e-7,
+        "beta_u": 9.313225746154785e-10,
+        "fp_risk": 4.2936429911488716e-7,
+        "xyxy": 0.000030517578125
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB03787.jpg",
+      "actual": {
+        "width": 1280,
+        "height": 960,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "review",
+        "background_risk": 0.306549538899085,
+        "boxes": [
+          {
+            "class": "fire",
+            "confidence": 0.2738894820213318,
+            "beta_u": 0.026840532198548317,
+            "fp_risk": 0.5759355711946954,
+            "xyxy": [
+              422.269287109375,
+              394.3486328125,
+              692.2845458984375,
+              834.728759765625
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 76.70000004768372
+      },
+      "total_ms": 112.69999980926514,
+      "errors": {
+        "background_risk": 0.000002340666866884611,
+        "confidence": 0.0000016987323760986328,
+        "beta_u": 4.0978193283081055e-8,
+        "fp_risk": 0.000003278091788017079,
+        "xyxy": 0.000091552734375
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB05685.jpg",
+      "actual": {
+        "width": 1920,
+        "height": 1080,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "review",
+        "background_risk": 0.3527204940615283,
+        "boxes": [
+          {
+            "class": "fire",
+            "confidence": 0.4430585205554962,
+            "beta_u": 0.02292933128774166,
+            "fp_risk": 0.46781226585266944,
+            "xyxy": [
+              1052.2095336914062,
+              429.6796875,
+              1436.20751953125,
+              1072.49560546875
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 80.20000004768372
+      },
+      "total_ms": 117.79999995231628,
+      "errors": {
+        "background_risk": 8.711752286227892e-8,
+        "confidence": 1.1920928955078125e-7,
+        "beta_u": 2.9802322387695312e-8,
+        "fp_risk": 1.66420178748794e-7,
+        "xyxy": 0.0003662109375
+      },
+      "issues": []
+    },
+    {
+      "image": "AoF04584.jpg",
+      "actual": {
+        "width": 1262,
+        "height": 780,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "review",
+        "background_risk": 0.3569002984177805,
+        "boxes": [
+          {
+            "class": "fire",
+            "confidence": 0.6100315451622009,
+            "beta_u": 0.01505871582776308,
+            "fp_risk": 0.39767314045462965,
+            "xyxy": [
+              1088.5638210296631,
+              122.29566583633422,
+              1126.2114208221435,
+              174.84895086288452
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 62.90000009536743
+      },
+      "total_ms": 82.70000004768372,
+      "errors": {
+        "background_risk": 3.733147559970007e-7,
+        "confidence": 1.1920928955078125e-7,
+        "beta_u": 1.210719347000122e-8,
+        "fp_risk": 3.488038650134584e-7,
+        "xyxy": 0
+      },
+      "issues": []
+    },
+    {
+      "image": "AoF04559.jpg",
+      "actual": {
+        "width": 869,
+        "height": 357,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "review",
+        "background_risk": 0.38221617319872914,
+        "boxes": [
+          {
+            "class": "fire",
+            "confidence": 0.44843077659606934,
+            "beta_u": 0.014734720811247826,
+            "fp_risk": 0.5039405215457902,
+            "xyxy": [
+              18.11539958715439,
+              294.05019216537477,
+              81.63198128938674,
+              328.06685943603514
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 61.5
+      },
+      "total_ms": 72.5,
+      "errors": {
+        "background_risk": 7.222084452696009e-7,
+        "confidence": 2.384185791015625e-7,
+        "beta_u": 0,
+        "fp_risk": 5.456631184674876e-7,
+        "xyxy": 0.00008287429812980918
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB04260.jpg",
+      "actual": {
+        "width": 1366,
+        "height": 768,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.147168670263764,
+        "boxes": [
+          {
+            "class": "fire",
+            "confidence": 0.6029113531112671,
+            "beta_u": 0.009856853634119034,
+            "fp_risk": 0.21580806970615152,
+            "xyxy": [
+              618.5548761367797,
+              320.46186790466305,
+              699.827092552185,
+              477.4176357269287
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 75.90000009536743
+      },
+      "total_ms": 108.90000009536743,
+      "errors": {
+        "background_risk": 1.3323103653650747e-7,
+        "confidence": 1.7881393432617188e-7,
+        "beta_u": 0,
+        "fp_risk": 1.406375960133488e-7,
+        "xyxy": 0
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB07190.jpg",
+      "actual": {
+        "width": 999,
+        "height": 637,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.16082298769666392,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.39428651332855225,
+            "beta_u": 0.029343973845243454,
+            "fp_risk": 0.4642905797385498,
+            "xyxy": [
+              352.2807475090027,
+              289.17053146362304,
+              509.8114860534668,
+              384.66419849395754
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 81.59999990463257
+      },
+      "total_ms": 120.40000009536743,
+      "errors": {
+        "background_risk": 8.553092861740552e-7,
+        "confidence": 0.0000011920928955078125,
+        "beta_u": 4.0978193283081055e-8,
+        "fp_risk": 0.000001312710224077307,
+        "xyxy": 0.00009527206418624701
+      },
+      "issues": []
+    },
+    {
+      "image": "PublicDataset00037.jpg",
+      "actual": {
+        "width": 540,
+        "height": 360,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.00988045350395339,
+        "boxes": [
+          {
+            "class": "fire",
+            "confidence": 0.5916252136230469,
+            "beta_u": 0.01244268100708723,
+            "fp_risk": 0.20007948412121768,
+            "xyxy": [
+              260.3769807815552,
+              144.35901260375977,
+              282.1012258529663,
+              158.99898147583008
+            ]
+          },
+          {
+            "class": "smoke",
+            "confidence": 0.3781881630420685,
+            "beta_u": 0.0830865353345871,
+            "fp_risk": 0.6294007945310403,
+            "xyxy": [
+              200.5509910583496,
+              20.441059112548828,
+              539.7388000488281,
+              166.17157745361328
+            ]
+          },
+          {
+            "class": "smoke",
+            "confidence": 0.3684471547603607,
+            "beta_u": 0.020667169243097305,
+            "fp_risk": 0.5879101204425388,
+            "xyxy": [
+              89.9452292919159,
+              120.13742923736572,
+              253.20940589904785,
+              155.70192432403564
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 77.60000014305115
+      },
+      "total_ms": 90.80000019073486,
+      "errors": {
+        "background_risk": 1.8627708597840353e-8,
+        "confidence": 4.172325134277344e-7,
+        "beta_u": 2.5331974029541016e-7,
+        "fp_risk": 5.04382851818086e-7,
+        "xyxy": 0.000102996826171875
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB07905.jpg",
+      "actual": {
+        "width": 640,
+        "height": 360,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.026016425349878025,
+        "boxes": [
+          {
+            "class": "fire",
+            "confidence": 0.46070921421051025,
+            "beta_u": 0.011743150651454926,
+            "fp_risk": 0.3524111472049569,
+            "xyxy": [
+              356.42156982421875,
+              216.59918212890625,
+              369.24957275390625,
+              231.49993896484375
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 80
+      },
+      "total_ms": 96.79999995231628,
+      "errors": {
+        "background_risk": 1.3125489251031297e-7,
+        "confidence": 4.470348358154297e-7,
+        "beta_u": 2.2351741790771484e-8,
+        "fp_risk": 6.599895499004305e-7,
+        "xyxy": 0.000030517578125
+      },
+      "issues": []
+    },
+    {
+      "image": "PublicDataset01029.jpg",
+      "actual": {
+        "width": 534,
+        "height": 401,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.001154458859806029,
+        "boxes": [
+          {
+            "class": "fire",
+            "confidence": 0.7569850087165833,
+            "beta_u": 0.014786642976105213,
+            "fp_risk": 0.1108728036785237,
+            "xyxy": [
+              84.34727125167846,
+              171.5717968940735,
+              287.16341743469235,
+              292.2571841239929
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.6745980381965637,
+            "beta_u": 0.013248073868453503,
+            "fp_risk": 0.1427826496245893,
+            "xyxy": [
+              420.4496801376343,
+              185.17950897216795,
+              533.9160226821899,
+              370.1482852935791
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.5629931688308716,
+            "beta_u": 0.008065477013587952,
+            "fp_risk": 0.23919583683887413,
+            "xyxy": [
+              186.15505142211913,
+              58.51103067398071,
+              226.83561973571776,
+              144.8187063217163
+            ]
+          },
+          {
+            "class": "smoke",
+            "confidence": 0.42232272028923035,
+            "beta_u": 0.020436452701687813,
+            "fp_risk": 0.4261109425465257,
+            "xyxy": [
+              434.1758720397949,
+              5.300858116149902,
+              533.961499786377,
+              240.70695133209227
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.34702056646347046,
+            "beta_u": 0.02014540322124958,
+            "fp_risk": 0.4843068935906373,
+            "xyxy": [
+              306.19571285247804,
+              232.84730587005615,
+              339.1524049758911,
+              285.81259975433346
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.3380776643753052,
+            "beta_u": 0.016507474705576897,
+            "fp_risk": 0.4902641196140586,
+            "xyxy": [
+              72.57606010437011,
+              98.07236824035644,
+              127.20445117950439,
+              147.8154335975647
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.28940513730049133,
+            "beta_u": 0.015818685293197632,
+            "fp_risk": 0.5266467088312835,
+            "xyxy": [
+              433.99538955688473,
+              86.17713904380798,
+              496.5498847961426,
+              114.0280713558197
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 81.40000009536743
+      },
+      "total_ms": 89.5,
+      "errors": {
+        "background_risk": 8.320816258233776e-10,
+        "confidence": 5.960464477539062e-7,
+        "beta_u": 2.2351741790771484e-8,
+        "fp_risk": 4.802285656912986e-7,
+        "xyxy": 0.00002546310429352161
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB05482.jpg",
+      "actual": {
+        "width": 198,
+        "height": 360,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.134717747602088,
+        "boxes": [
+          {
+            "class": "fire",
+            "confidence": 0.8273133635520935,
+            "beta_u": 0.019677825272083282,
+            "fp_risk": 0.15244095177084138,
+            "xyxy": [
+              98.12269020080566,
+              67.89228057861328,
+              191.26594734191895,
+              175.9259433746338
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 104.89999985694885
+      },
+      "total_ms": 111.20000004768372,
+      "errors": {
+        "background_risk": 1.5817441623156014e-7,
+        "confidence": 5.960464477539063e-8,
+        "beta_u": 7.450580596923828e-9,
+        "fp_risk": 1.0029940222811007e-7,
+        "xyxy": 0.0000171661376953125
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB03893.jpg",
+      "actual": {
+        "width": 1280,
+        "height": 720,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.005223767057214945,
+        "boxes": [
+          {
+            "class": "fire",
+            "confidence": 0.7211733460426331,
+            "beta_u": 0.012537525035440922,
+            "fp_risk": 0.10900552510493866,
+            "xyxy": [
+              291.654296875,
+              111.67514038085938,
+              872.65771484375,
+              437.8360595703125
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.5955935120582581,
+            "beta_u": 0.010173631832003593,
+            "fp_risk": 0.16857556430090137,
+            "xyxy": [
+              219.43417358398438,
+              518.909423828125,
+              392.1453552246094,
+              574.6405029296875
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.4497371017932892,
+            "beta_u": 0.01678619347512722,
+            "fp_risk": 0.33949805961890456,
+            "xyxy": [
+              634.0172119140625,
+              507.90557861328125,
+              877.4337158203125,
+              565.3068237304688
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 64.29999995231628
+      },
+      "total_ms": 84.39999985694885,
+      "errors": {
+        "background_risk": 2.7666758883881926e-9,
+        "confidence": 4.76837158203125e-7,
+        "beta_u": 5.587935447692871e-9,
+        "fp_risk": 3.4886437139114435e-7,
+        "xyxy": 0.0001220703125
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB05354.jpg",
+      "actual": {
+        "width": 202,
+        "height": 360,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.1021267831093694,
+        "boxes": [
+          {
+            "class": "fire",
+            "confidence": 0.7209082245826721,
+            "beta_u": 0.021638810634613037,
+            "fp_risk": 0.16877262247070335,
+            "xyxy": [
+              3.9063262939453125,
+              0,
+              108.5940170288086,
+              254.04719924926758
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.695960283279419,
+            "beta_u": 0.018497249111533165,
+            "fp_risk": 0.46084537968159267,
+            "xyxy": [
+              2.8270740509033203,
+              0,
+              72.00214576721191,
+              251.1958351135254
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 98.39999985694885
+      },
+      "total_ms": 105.5,
+      "errors": {
+        "background_risk": 1.0312137843637714e-7,
+        "confidence": 2.384185791015625e-7,
+        "beta_u": 5.587935447692871e-9,
+        "fp_risk": 1.244125193977652e-7,
+        "xyxy": 0.000034332275390625
+      },
+      "issues": []
+    },
+    {
+      "image": "PublicDataset00025.jpg",
+      "actual": {
+        "width": 640,
+        "height": 360,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.11847166183116709,
+        "boxes": [
+          {
+            "class": "fire",
+            "confidence": 0.758621871471405,
+            "beta_u": 0.015124953351914883,
+            "fp_risk": 0.15194216398554394,
+            "xyxy": [
+              56.78070068359375,
+              175.1820068359375,
+              325.55328369140625,
+              233.20355224609375
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.2920835614204407,
+            "beta_u": 0.028610507026314735,
+            "fp_risk": 0.6009496621105506,
+            "xyxy": [
+              356.4239501953125,
+              216.06484985351562,
+              373.382568359375,
+              230.90078735351562
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 94.5
+      },
+      "total_ms": 103.29999995231628,
+      "errors": {
+        "background_risk": 3.1966687308315755e-7,
+        "confidence": 0.0000010728836059570312,
+        "beta_u": 6.891787052154541e-8,
+        "fp_risk": 0.0000013870322063125329,
+        "xyxy": 0.000030517578125
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB05574.jpg",
+      "actual": {
+        "width": 1280,
+        "height": 720,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.0003342068902864037,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.8183472752571106,
+            "beta_u": 0.006877853535115719,
+            "fp_risk": 0.05148327681714615,
+            "xyxy": [
+              57.5177001953125,
+              13.68707275390625,
+              1046.9019775390625,
+              530.8020629882812
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.7388331294059753,
+            "beta_u": 0.00842201430350542,
+            "fp_risk": 0.13040037327658693,
+            "xyxy": [
+              524.929443359375,
+              384.659423828125,
+              733.78125,
+              512.125244140625
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.7254582643508911,
+            "beta_u": 0.007783310022205114,
+            "fp_risk": 0.13827146917205935,
+            "xyxy": [
+              207.99578857421875,
+              316.342041015625,
+              394.50811767578125,
+              514.6767578125
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.3124810457229614,
+            "beta_u": 0.014381534419953823,
+            "fp_risk": 0.528296106302836,
+            "xyxy": [
+              778.6697998046875,
+              497.2042236328125,
+              844.3331298828125,
+              555.8258056640625
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 91.39999985694885
+      },
+      "total_ms": 115.59999990463257,
+      "errors": {
+        "background_risk": 1.663891247005722e-10,
+        "confidence": 4.76837158203125e-7,
+        "beta_u": 6.51925802230835e-9,
+        "fp_risk": 6.4415055911482e-7,
+        "xyxy": 0.00006103515625
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB08679.jpg",
+      "actual": {
+        "width": 640,
+        "height": 360,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.021856812143546178,
+        "boxes": [
+          {
+            "class": "fire",
+            "confidence": 0.38892579078674316,
+            "beta_u": 0.01444081962108612,
+            "fp_risk": 0.4273620966567736,
+            "xyxy": [
+              0,
+              209.12753295898438,
+              67.15849304199219,
+              267.8523254394531
+            ]
+          },
+          {
+            "class": "smoke",
+            "confidence": 0.3623180091381073,
+            "beta_u": 0.033621322363615036,
+            "fp_risk": 0.5135446528534751,
+            "xyxy": [
+              0.5849609375,
+              17.81072998046875,
+              450.08282470703125,
+              256.1351318359375
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.32464006543159485,
+            "beta_u": 0.020741861313581467,
+            "fp_risk": 0.4812199502701733,
+            "xyxy": [
+              296.48101806640625,
+              139.3134765625,
+              422.04168701171875,
+              221.5518798828125
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 118.60000014305115
+      },
+      "total_ms": 126.40000009536743,
+      "errors": {
+        "background_risk": 6.78316257607392e-8,
+        "confidence": 5.662441253662109e-7,
+        "beta_u": 1.4901161193847656e-7,
+        "fp_risk": 7.599030071858692e-7,
+        "xyxy": 0.00006103515625
+      },
+      "issues": []
+    },
+    {
+      "image": "AoF04516.jpg",
+      "actual": {
+        "width": 1875,
+        "height": 915,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.02016191228965525,
+        "boxes": [
+          {
+            "class": "fire",
+            "confidence": 0.8657408356666565,
+            "beta_u": 0.0053916024044156075,
+            "fp_risk": 0.05795531884288818,
+            "xyxy": [
+              1309.0808987617493,
+              188.3496344089508,
+              1447.306215763092,
+              306.0195744037628
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.7955368161201477,
+            "beta_u": 0.006644928362220526,
+            "fp_risk": 0.08753883345691504,
+            "xyxy": [
+              1441.5643215179443,
+              330.4404616355896,
+              1515.8788561820984,
+              420.10849714279175
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 101.5
+      },
+      "total_ms": 137.5,
+      "errors": {
+        "background_risk": 6.429057886059297e-8,
+        "confidence": 3.5762786865234375e-7,
+        "beta_u": 4.656612873077393e-10,
+        "fp_risk": 1.5193683633452082e-7,
+        "xyxy": 0
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB04973.jpg",
+      "actual": {
+        "width": 508,
+        "height": 812,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.004388812938647013,
+        "boxes": [
+          {
+            "class": "fire",
+            "confidence": 0.8155340552330017,
+            "beta_u": 0.013094567693769932,
+            "fp_risk": 0.06434439078794052,
+            "xyxy": [
+              160.10683736801147,
+              292.2305122375488,
+              390.6130764007568,
+              473.4347129821777
+            ]
+          },
+          {
+            "class": "smoke",
+            "confidence": 0.34708458185195923,
+            "beta_u": 0.030791735276579857,
+            "fp_risk": 0.42746130360651113,
+            "xyxy": [
+              11.21942367553711,
+              1.6872655868530273,
+              394.15921096801753,
+              518.1805688858032
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 104
+      },
+      "total_ms": 133.39999985694885,
+      "errors": {
+        "background_risk": 0.0007391793386158918,
+        "confidence": 0.03048008680343628,
+        "beta_u": 0.002535594627261162,
+        "fp_risk": 0.03133116800378877,
+        "xyxy": 3.6764633178711392
+      },
+      "issues": [
+        "confidence",
+        "beta_u",
+        "fp_risk",
+        "xyxy"
+      ]
+    },
+    {
+      "image": "WEB04851.jpg",
+      "actual": {
+        "width": 640,
+        "height": 360,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.13571854491916502,
+        "boxes": [],
+        "alert_without_visible_box": true,
+        "device": "webgpu",
+        "elapsed_ms": 98.40000009536743
+      },
+      "total_ms": 110.70000004768372,
+      "errors": {
+        "background_risk": 7.633348664271011e-8
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB05690.jpg",
+      "actual": {
+        "width": 1920,
+        "height": 1080,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.0025688087370523416,
+        "boxes": [
+          {
+            "class": "fire",
+            "confidence": 0.7191102504730225,
+            "beta_u": 0.01244400069117546,
+            "fp_risk": 0.14973931814471075,
+            "xyxy": [
+              1247.7892456054688,
+              434.7402648925781,
+              1429.3181762695312,
+              492.6902160644531
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.6265894770622253,
+            "beta_u": 0.012084126472473145,
+            "fp_risk": 0.2434038522629698,
+            "xyxy": [
+              1106.9051513671875,
+              442.531494140625,
+              1193.277099609375,
+              477.62548828125
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.5792719721794128,
+            "beta_u": 0.015247968025505543,
+            "fp_risk": 0.24080587426586608,
+            "xyxy": [
+              912.0215148925781,
+              425.3456726074219,
+              1035.2974548339844,
+              458.5201721191406
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.5399065613746643,
+            "beta_u": 0.012072185054421425,
+            "fp_risk": 0.23987706873733183,
+            "xyxy": [
+              617.13720703125,
+              391.32769775390625,
+              875.0276184082031,
+              471.15234375
+            ]
+          },
+          {
+            "class": "smoke",
+            "confidence": 0.45636364817619324,
+            "beta_u": 0.020053952932357788,
+            "fp_risk": 0.4210811079796798,
+            "xyxy": [
+              553.0505218505859,
+              260.6923828125,
+              1081.6056518554688,
+              461.4071044921875
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 115.39999985694885
+      },
+      "total_ms": 161.20000004768372,
+      "errors": {
+        "background_risk": 7.152909375918171e-10,
+        "confidence": 4.172325134277344e-7,
+        "beta_u": 1.0244548320770264e-8,
+        "fp_risk": 2.68525261137853e-7,
+        "xyxy": 0.000091552734375
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB03881.jpg",
+      "actual": {
+        "width": 485,
+        "height": 310,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.0030679427508160106,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.5304932594299316,
+            "beta_u": 0.03192999213933945,
+            "fp_risk": 0.3540912892633311,
+            "xyxy": [
+              5.515833377838135,
+              2.973404586315155,
+              485,
+              136.13481307029724
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.3480009138584137,
+            "beta_u": 0.024284975603222847,
+            "fp_risk": 0.41623337767816126,
+            "xyxy": [
+              12.235591411590576,
+              62.16983389854431,
+              278.7057132720947,
+              168.60747647285461
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 95.90000009536743
+      },
+      "total_ms": 105,
+      "errors": {
+        "background_risk": 1.0436063124785733e-8,
+        "confidence": 2.980232238769531e-7,
+        "beta_u": 5.21540641784668e-8,
+        "fp_risk": 1.5323781632492484e-7,
+        "xyxy": 0.000046253204345703125
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB04379.jpg",
+      "actual": {
+        "width": 502,
+        "height": 335,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.0689719660536432,
+        "boxes": [
+          {
+            "class": "fire",
+            "confidence": 0.8173013925552368,
+            "beta_u": 0.017392419278621674,
+            "fp_risk": 0.10138370133051111,
+            "xyxy": [
+              282.58957328796384,
+              37.471966886520384,
+              387.98900642395023,
+              264.8852663040161
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 104.89999985694885
+      },
+      "total_ms": 111.80000019073486,
+      "errors": {
+        "background_risk": 1.2805831373086107e-7,
+        "confidence": 4.76837158203125e-7,
+        "beta_u": 1.1175870895385742e-8,
+        "fp_risk": 2.7364514953998054e-7,
+        "xyxy": 0.000011968612668056267
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB05399.jpg",
+      "actual": {
+        "width": 480,
+        "height": 360,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.0047246628316341965,
+        "boxes": [
+          {
+            "class": "fire",
+            "confidence": 0.8238668441772461,
+            "beta_u": 0.01592055708169937,
+            "fp_risk": 0.07197838509567078,
+            "xyxy": [
+              171.81463623046875,
+              155.18980407714844,
+              341.84715270996094,
+              258.1362762451172
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.6299614906311035,
+            "beta_u": 0.012656152248382568,
+            "fp_risk": 0.19641859225638858,
+            "xyxy": [
+              326.52081298828125,
+              5.601848602294922,
+              375.6225128173828,
+              112.49092483520508
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.5185441374778748,
+            "beta_u": 0.022026047110557556,
+            "fp_risk": 0.29709667162884945,
+            "xyxy": [
+              422.6840515136719,
+              3.7428817749023438,
+              477.34442138671875,
+              76.94096374511719
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 124.69999980926514
+      },
+      "total_ms": 135.20000004768372,
+      "errors": {
+        "background_risk": 2.1067527833373845e-8,
+        "confidence": 5.960464477539062e-7,
+        "beta_u": 2.60770320892334e-8,
+        "fp_risk": 4.606855110722563e-7,
+        "xyxy": 0.000034332275390625
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB04652.jpg",
+      "actual": {
+        "width": 960,
+        "height": 580,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.012425251261226844,
+        "boxes": [
+          {
+            "class": "fire",
+            "confidence": 0.3822450339794159,
+            "beta_u": 0.011853659525513649,
+            "fp_risk": 0.3781116751187785,
+            "xyxy": [
+              446.0116882324219,
+              314.0093078613281,
+              518.8160705566406,
+              352.6257019042969
+            ]
+          },
+          {
+            "class": "smoke",
+            "confidence": 0.272280752658844,
+            "beta_u": 0.03139469400048256,
+            "fp_risk": 0.5746787245321736,
+            "xyxy": [
+              421.0238342285156,
+              4.467041015625,
+              960,
+              180.27969360351562
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 106.09999990463257
+      },
+      "total_ms": 123.89999985694885,
+      "errors": {
+        "background_risk": 5.782151424327253e-10,
+        "confidence": 3.8743019104003906e-7,
+        "beta_u": 1.4901161193847656e-8,
+        "fp_risk": 5.09891493249981e-7,
+        "xyxy": 0.000091552734375
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB04186.jpg",
+      "actual": {
+        "width": 980,
+        "height": 653,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.0020731710596968433,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.5231354236602783,
+            "beta_u": 0.06127654388546944,
+            "fp_risk": 0.37367809822500786,
+            "xyxy": [
+              0,
+              6.963336944580079,
+              975.6262550354005,
+              543.1343936920166
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.5195392966270447,
+            "beta_u": 0.01088983565568924,
+            "fp_risk": 0.32664070815579016,
+            "xyxy": [
+              494.04084014892584,
+              187.58714389801028,
+              550.1081047058105,
+              222.3756036758423
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.400150865316391,
+            "beta_u": 0.010753436014056206,
+            "fp_risk": 0.36744340348732574,
+            "xyxy": [
+              328.3427486419678,
+              291.96668243408203,
+              569.4278926849365,
+              433.39365768432623
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.37631163001060486,
+            "beta_u": 0.021806778386235237,
+            "fp_risk": 0.7573929501277274,
+            "xyxy": [
+              322.6618242263794,
+              250.5849876403809,
+              741.5591688156129,
+              433.48823928833013
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.334610253572464,
+            "beta_u": 0.014209366403520107,
+            "fp_risk": 0.6026991011319187,
+            "xyxy": [
+              619.9676942825317,
+              252.02118873596194,
+              744.0432443618776,
+              366.21726036071783
+            ]
+          },
+          {
+            "class": "smoke",
+            "confidence": 0.33454689383506775,
+            "beta_u": 0.055572509765625,
+            "fp_risk": 0.8480886636635339,
+            "xyxy": [
+              298.87796211242676,
+              8.208365440368652,
+              980,
+              527.2309923171997
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.30024197697639465,
+            "beta_u": 0.011656000278890133,
+            "fp_risk": 0.5413046721767907,
+            "xyxy": [
+              103.90013504028322,
+              192.7922630310059,
+              151.8341760635376,
+              215.77091979980472
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.28626078367233276,
+            "beta_u": 0.01654493249952793,
+            "fp_risk": 0.5471396416804937,
+            "xyxy": [
+              407.3061447143555,
+              238.33797836303714,
+              437.8146934509278,
+              260.3557720184326
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.28586965799331665,
+            "beta_u": 0.01635252684354782,
+            "fp_risk": 0.5312212980281856,
+            "xyxy": [
+              232.47917604446414,
+              476.02603530883795,
+              266.11555337905884,
+              506.5057983398438
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.2679447531700134,
+            "beta_u": 0.01839267648756504,
+            "fp_risk": 0.5424095156429889,
+            "xyxy": [
+              96.82373476028444,
+              515.1767444610596,
+              169.23525190353394,
+              571.8270130157471
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 117.79999995231628
+      },
+      "total_ms": 139.90000009536743,
+      "errors": {
+        "background_risk": 6.460536217112178e-9,
+        "confidence": 0.0000025033950805664062,
+        "beta_u": 2.2724270820617676e-7,
+        "fp_risk": 0.0000025827627614383175,
+        "xyxy": 0.0000934600830078125
+      },
+      "issues": []
+    },
+    {
+      "image": "AoF04499.jpg",
+      "actual": {
+        "width": 1898,
+        "height": 928,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.0054767465363440015,
+        "boxes": [
+          {
+            "class": "fire",
+            "confidence": 0.8267802000045776,
+            "beta_u": 0.006224027369171381,
+            "fp_risk": 0.07510902927651175,
+            "xyxy": [
+              1660.2401021957398,
+              190.1507923126221,
+              1804.338271522522,
+              349.769801902771
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.5831035375595093,
+            "beta_u": 0.01837647147476673,
+            "fp_risk": 0.29128821986689146,
+            "xyxy": [
+              1823.8823629379274,
+              382.24144077301025,
+              1889.3024141311646,
+              419.32840595245364
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 121.40000009536743
+      },
+      "total_ms": 142.20000004768372,
+      "errors": {
+        "background_risk": 1.1755539430780004e-8,
+        "confidence": 1.7881393432617188e-7,
+        "beta_u": 7.450580596923828e-9,
+        "fp_risk": 2.18975427124235e-7,
+        "xyxy": 0.00009050369260421576
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB04875.jpg",
+      "actual": {
+        "width": 640,
+        "height": 360,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.0012639642782340532,
+        "boxes": [
+          {
+            "class": "fire",
+            "confidence": 0.7829046249389648,
+            "beta_u": 0.0116654671728611,
+            "fp_risk": 0.10931101899619222,
+            "xyxy": [
+              72.7344970703125,
+              155.72064208984375,
+              215.47177124023438,
+              241.230224609375
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.7585525512695312,
+            "beta_u": 0.016290122643113136,
+            "fp_risk": 0.12758084751304766,
+            "xyxy": [
+              297.629638671875,
+              163.2591552734375,
+              486.86517333984375,
+              269.8187255859375
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.617451012134552,
+            "beta_u": 0.00815481599420309,
+            "fp_risk": 0.2128587674428527,
+            "xyxy": [
+              474.49176025390625,
+              268.13140869140625,
+              505.79803466796875,
+              289.03692626953125
+            ]
+          },
+          {
+            "class": "smoke",
+            "confidence": 0.5991175770759583,
+            "beta_u": 0.017549658194184303,
+            "fp_risk": 0.2756502838118937,
+            "xyxy": [
+              369.18450927734375,
+              154.0345458984375,
+              566.7913208007812,
+              244.47509765625
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.5226395130157471,
+            "beta_u": 0.016737086698412895,
+            "fp_risk": 0.3452997358805451,
+            "xyxy": [
+              614.076171875,
+              260.9765625,
+              634.3226318359375,
+              279.00616455078125
+            ]
+          },
+          {
+            "class": "smoke",
+            "confidence": 0.3068338632583618,
+            "beta_u": 0.05497749149799347,
+            "fp_risk": 0.8965134447236024,
+            "xyxy": [
+              313.1324462890625,
+              154.6795654296875,
+              566.4125366210938,
+              254.2127685546875
+            ]
+          },
+          {
+            "class": "smoke",
+            "confidence": 0.272568017244339,
+            "beta_u": 0.03685230389237404,
+            "fp_risk": 0.7203002614962979,
+            "xyxy": [
+              598.4859619140625,
+              161.78759765625,
+              639.716552734375,
+              217.2998046875
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 126.09999990463257
+      },
+      "total_ms": 140.90000009536743,
+      "errors": {
+        "background_risk": 5.924083446018358e-10,
+        "confidence": 4.172325134277344e-7,
+        "beta_u": 5.587935447692871e-8,
+        "fp_risk": 2.8846688238104434e-7,
+        "xyxy": 0.00006103515625
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB03742.jpg",
+      "actual": {
+        "width": 1200,
+        "height": 799,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.02704819091375421,
+        "boxes": [
+          {
+            "class": "fire",
+            "confidence": 0.6713603734970093,
+            "beta_u": 0.02777048945426941,
+            "fp_risk": 0.14555650525010055,
+            "xyxy": [
+              450.6332015991211,
+              331.75174713134766,
+              1011.5238189697266,
+              607.3886489868164
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.36455628275871277,
+            "beta_u": 0.012581867165863514,
+            "fp_risk": 0.36738691277348534,
+            "xyxy": [
+              176.7960548400879,
+              540.7478713989258,
+              290.47250747680664,
+              585.4162216186523
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.2988114655017853,
+            "beta_u": 0.018761735409498215,
+            "fp_risk": 0.5617840915012104,
+            "xyxy": [
+              858.4676742553711,
+              332.2625541687012,
+              1000.9080505371094,
+              456.51323318481445
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 106.59999990463257
+      },
+      "total_ms": 133.59999990463257,
+      "errors": {
+        "background_risk": 5.1910833298585146e-8,
+        "confidence": 6.258487701416016e-7,
+        "beta_u": 4.284083843231201e-8,
+        "fp_risk": 0.0000010066861247937098,
+        "xyxy": 0.00011444091796875
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB05460.jpg",
+      "actual": {
+        "width": 720,
+        "height": 405,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.051511430910781475,
+        "boxes": [
+          {
+            "class": "fire",
+            "confidence": 0.5838562250137329,
+            "beta_u": 0.014114406891167164,
+            "fp_risk": 0.19647744768277042,
+            "xyxy": [
+              281.29600524902344,
+              152.49627685546875,
+              333.6255340576172,
+              173.06460571289062
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 110.29999995231628
+      },
+      "total_ms": 121.79999995231628,
+      "errors": {
+        "background_risk": 5.434609007259894e-8,
+        "confidence": 1.7881393432617188e-7,
+        "beta_u": 2.1420419216156006e-8,
+        "fp_risk": 3.6865494879023686e-8,
+        "xyxy": 0
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB04154.jpg",
+      "actual": {
+        "width": 1280,
+        "height": 720,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "review",
+        "background_risk": 0.3293298777338808,
+        "boxes": [
+          {
+            "class": "fire",
+            "confidence": 0.41088590025901794,
+            "beta_u": 0.013599551282823086,
+            "fp_risk": 0.5277597414603816,
+            "xyxy": [
+              373.6707763671875,
+              448.1575927734375,
+              535.2071533203125,
+              691.431884765625
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 99.09999990463257
+      },
+      "total_ms": 124.59999990463257,
+      "errors": {
+        "background_risk": 0.0000012027033245987084,
+        "confidence": 0.0000012516975402832031,
+        "beta_u": 1.30385160446167e-8,
+        "fp_risk": 0.0000018844742313284257,
+        "xyxy": 0.0001220703125
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB04215.jpg",
+      "actual": {
+        "width": 940,
+        "height": 509,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.060830730152399815,
+        "boxes": [
+          {
+            "class": "fire",
+            "confidence": 0.5576536059379578,
+            "beta_u": 0.022936679422855377,
+            "fp_risk": 0.2525073985884433,
+            "xyxy": [
+              377.19300079345703,
+              10.386762619018555,
+              637.6026268005371,
+              303.6550531387329
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.4823327660560608,
+            "beta_u": 0.012957052327692509,
+            "fp_risk": 0.2919816174771718,
+            "xyxy": [
+              717.2560482025146,
+              206.511323928833,
+              764.535472869873,
+              325.0814208984375
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 88.60000014305115
+      },
+      "total_ms": 99.09999990463257,
+      "errors": {
+        "background_risk": 2.3705253215933197e-7,
+        "confidence": 7.152557373046875e-7,
+        "beta_u": 1.30385160446167e-8,
+        "fp_risk": 6.186084817727533e-7,
+        "xyxy": 0.0000896453857421875
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB09189.jpg",
+      "actual": {
+        "width": 800,
+        "height": 800,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "review",
+        "background_risk": 0.3142328937255219,
+        "boxes": [],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 116.29999995231628
+      },
+      "total_ms": 134.79999995231628,
+      "errors": {
+        "background_risk": 0.0000019208745387633286
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB04564.jpg",
+      "actual": {
+        "width": 1200,
+        "height": 675,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.1365709585692214,
+        "boxes": [
+          {
+            "class": "fire",
+            "confidence": 0.49175533652305603,
+            "beta_u": 0.1508122831583023,
+            "fp_risk": 0.39715430841184707,
+            "xyxy": [
+              410.29995918273926,
+              148.30026626586914,
+              1199.9867248535156,
+              526.9319343566895
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 101.5
+      },
+      "total_ms": 125,
+      "errors": {
+        "background_risk": 0.0000023674947717822192,
+        "confidence": 0.0000025033950805664062,
+        "beta_u": 0.0000020116567611694336,
+        "fp_risk": 0.000004311497067810421,
+        "xyxy": 0.000171661376953125
+      },
+      "issues": []
+    },
+    {
+      "image": "AoF04562.jpg",
+      "actual": {
+        "width": 1061,
+        "height": 769,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.15389629554844897,
+        "boxes": [],
+        "alert_without_visible_box": true,
+        "device": "webgpu",
+        "elapsed_ms": 124.70000004768372
+      },
+      "total_ms": 155.30000019073486,
+      "errors": {
+        "background_risk": 2.7358522447507028e-8
+      },
+      "issues": []
+    },
+    {
+      "image": "AoF05083.jpg",
+      "actual": {
+        "width": 1280,
+        "height": 720,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.10210056640685516,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.33132338523864746,
+            "beta_u": 0.022715773433446884,
+            "fp_risk": 0.5281148412615586,
+            "xyxy": [
+              418.11785888671875,
+              191.08367919921875,
+              673.0562133789062,
+              370.14227294921875
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 92
+      },
+      "total_ms": 118.19999980926514,
+      "errors": {
+        "background_risk": 1.5778768291951906e-8,
+        "confidence": 2.086162567138672e-7,
+        "beta_u": 0,
+        "fp_risk": 2.5032583139683595e-7,
+        "xyxy": 0.00006103515625
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB06754.jpg",
+      "actual": {
+        "width": 1280,
+        "height": 720,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.07377949361638914,
+        "boxes": [],
+        "alert_without_visible_box": true,
+        "device": "webgpu",
+        "elapsed_ms": 88.10000014305115
+      },
+      "total_ms": 114,
+      "errors": {
+        "background_risk": 1.1300828040017308e-7
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB07313.jpg",
+      "actual": {
+        "width": 1050,
+        "height": 525,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.05650718136730426,
+        "boxes": [
+          {
+            "class": "fire",
+            "confidence": 0.3694048225879669,
+            "beta_u": 0.01441210601478815,
+            "fp_risk": 0.4123152128469504,
+            "xyxy": [
+              450.526750087738,
+              379.82411384582514,
+              498.18908929824823,
+              408.07582855224604
+            ]
+          },
+          {
+            "class": "smoke",
+            "confidence": 0.2521696984767914,
+            "beta_u": 0.022778326645493507,
+            "fp_risk": 0.5432962298974061,
+            "xyxy": [
+              285.58701038360596,
+              10.295963287353514,
+              676.290578842163,
+              420.9606027603149
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 84.80000019073486
+      },
+      "total_ms": 99.89999985694885,
+      "errors": {
+        "background_risk": 6.784851377394929e-7,
+        "confidence": 0.0000033676624298095703,
+        "beta_u": 1.8812716007232666e-7,
+        "fp_risk": 0.000004169807170217865,
+        "xyxy": 0.00010013580322265625
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB08537.jpg",
+      "actual": {
+        "width": 1024,
+        "height": 683,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.03665417377045588,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.8596814274787903,
+            "beta_u": 0.02524312026798725,
+            "fp_risk": 0.08144684919434064,
+            "xyxy": [
+              0.602490234375,
+              7.57098388671875,
+              539.3357421875,
+              371.1595703125
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 88.29999995231628
+      },
+      "total_ms": 104.70000004768372,
+      "errors": {
+        "background_risk": 2.2292354073805143e-8,
+        "confidence": 0,
+        "beta_u": 2.9802322387695312e-8,
+        "fp_risk": 2.8490760861643594e-8,
+        "xyxy": 0.00009765625009094947
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB05663.jpg",
+      "actual": {
+        "width": 1032,
+        "height": 581,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.024469889066355055,
+        "boxes": [
+          {
+            "class": "fire",
+            "confidence": 0.756791353225708,
+            "beta_u": 0.02501043677330017,
+            "fp_risk": 0.0985840324706867,
+            "xyxy": [
+              27.513970184326173,
+              139.74139652252197,
+              475.1341381072998,
+              406.59870529174805
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 96.30000019073486
+      },
+      "total_ms": 113.10000014305115,
+      "errors": {
+        "background_risk": 3.6847745743529003e-8,
+        "confidence": 1.7881393432617188e-7,
+        "beta_u": 1.1175870895385742e-8,
+        "fp_risk": 1.327312395549285e-7,
+        "xyxy": 0.00007381439209552809
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB04862.jpg",
+      "actual": {
+        "width": 1280,
+        "height": 720,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.00015156836927621153,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.7900761365890503,
+            "beta_u": 0.0071764555759727955,
+            "fp_risk": 0.10135767245401006,
+            "xyxy": [
+              158.06640625,
+              71.8582763671875,
+              1280,
+              710.4910888671875
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.677332878112793,
+            "beta_u": 0.013385618105530739,
+            "fp_risk": 0.21006770372965056,
+            "xyxy": [
+              778.00927734375,
+              131.32601928710938,
+              1101.1494140625,
+              394.6873779296875
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.5647906064987183,
+            "beta_u": 0.009301375597715378,
+            "fp_risk": 0.28142278689046796,
+            "xyxy": [
+              318.5269775390625,
+              504.3292236328125,
+              362.9571533203125,
+              532.408203125
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.5282604694366455,
+            "beta_u": 0.012404496781527996,
+            "fp_risk": 0.37294786914947686,
+            "xyxy": [
+              414.25225830078125,
+              458.17034912109375,
+              446.38360595703125,
+              473.21893310546875
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.457952082157135,
+            "beta_u": 0.012818248942494392,
+            "fp_risk": 0.37991779539693404,
+            "xyxy": [
+              1230.79736328125,
+              471.3834228515625,
+              1272.294677734375,
+              501.3941650390625
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.41480597853660583,
+            "beta_u": 0.013938607648015022,
+            "fp_risk": 0.382686264351928,
+            "xyxy": [
+              1189.5771484375,
+              570.5769653320312,
+              1266.8212890625,
+              614.5619506835938
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.36140546202659607,
+            "beta_u": 0.01795823685824871,
+            "fp_risk": 0.5154095301340184,
+            "xyxy": [
+              559.98828125,
+              413.8927001953125,
+              591.384033203125,
+              431.0252685546875
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.2596099376678467,
+            "beta_u": 0.022079618647694588,
+            "fp_risk": 0.6620212493530936,
+            "xyxy": [
+              965.6175537109375,
+              473.9930419921875,
+              986.9967041015625,
+              487.4569091796875
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 93.29999995231628
+      },
+      "total_ms": 115.5,
+      "errors": {
+        "background_risk": 4.8261394880455555e-11,
+        "confidence": 5.364418029785156e-7,
+        "beta_u": 1.4901161193847656e-8,
+        "fp_risk": 3.9850256694506925e-7,
+        "xyxy": 0.000030517578125
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB04745.jpg",
+      "actual": {
+        "width": 640,
+        "height": 360,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.0013324274221139243,
+        "boxes": [
+          {
+            "class": "fire",
+            "confidence": 0.7240803837776184,
+            "beta_u": 0.012366757728159428,
+            "fp_risk": 0.2002467215734367,
+            "xyxy": [
+              602.9853515625,
+              95.60107421875,
+              636.236328125,
+              117.17984008789062
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.7079495787620544,
+            "beta_u": 0.009095294401049614,
+            "fp_risk": 0.13087636222412957,
+            "xyxy": [
+              352.5830078125,
+              141.01348876953125,
+              517.0350341796875,
+              184.32305908203125
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.6452037692070007,
+            "beta_u": 0.008220823481678963,
+            "fp_risk": 0.22492737894087855,
+            "xyxy": [
+              243.12005615234375,
+              120.9263916015625,
+              259.2563171386719,
+              139.2181396484375
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.626224160194397,
+            "beta_u": 0.00839467067271471,
+            "fp_risk": 0.18782167004682115,
+            "xyxy": [
+              206.90145874023438,
+              154.03131103515625,
+              256.66241455078125,
+              191.36859130859375
+            ]
+          },
+          {
+            "class": "smoke",
+            "confidence": 0.5854437351226807,
+            "beta_u": 0.009980890899896622,
+            "fp_risk": 0.273567504678236,
+            "xyxy": [
+              54.510162353515625,
+              19.29949951171875,
+              267.7637634277344,
+              158.0238037109375
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.43645644187927246,
+            "beta_u": 0.01276402734220028,
+            "fp_risk": 0.41969758728826134,
+            "xyxy": [
+              186.89224243164062,
+              138.71282958984375,
+              201.71359252929688,
+              159.19549560546875
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.3778187334537506,
+            "beta_u": 0.020037543028593063,
+            "fp_risk": 0.7665908349034128,
+            "xyxy": [
+              352.170654296875,
+              152.59219360351562,
+              508.802490234375,
+              184.32125854492188
+            ]
+          },
+          {
+            "class": "smoke",
+            "confidence": 0.3072943687438965,
+            "beta_u": 0.028660502284765244,
+            "fp_risk": 0.6237349019855095,
+            "xyxy": [
+              351.0198974609375,
+              124.95333862304688,
+              508.7919921875,
+              177.67721557617188
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 70.90000009536743
+      },
+      "total_ms": 77.40000009536743,
+      "errors": {
+        "background_risk": 1.2949996630595706e-9,
+        "confidence": 5.364418029785156e-7,
+        "beta_u": 1.4901161193847656e-8,
+        "fp_risk": 3.3017672929069874e-7,
+        "xyxy": 0.00006103515625
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB06903.jpg",
+      "actual": {
+        "width": 1280,
+        "height": 720,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.0001535790350319921,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.8915383219718933,
+            "beta_u": 0.012281429022550583,
+            "fp_risk": 0.0365881748983965,
+            "xyxy": [
+              1.1634521484375,
+              8.31304931640625,
+              1279.4173583984375,
+              512.3392944335938
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.7141491174697876,
+            "beta_u": 0.007065882906317711,
+            "fp_risk": 0.16969420766936827,
+            "xyxy": [
+              912.3294677734375,
+              216.13519287109375,
+              1010.7283935546875,
+              258.39581298828125
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.5644034743309021,
+            "beta_u": 0.008298949338495731,
+            "fp_risk": 0.2839280565601231,
+            "xyxy": [
+              122.42131042480469,
+              419.02777099609375,
+              167.5187225341797,
+              473.08831787109375
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.5027208924293518,
+            "beta_u": 0.009568126872181892,
+            "fp_risk": 0.3408640218025598,
+            "xyxy": [
+              1181.2574462890625,
+              131.7467041015625,
+              1247.7349853515625,
+              151.7691650390625
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.42402923107147217,
+            "beta_u": 0.012687732465565205,
+            "fp_risk": 0.4486876350453186,
+            "xyxy": [
+              1106.9451904296875,
+              154.68673706054688,
+              1138.5303955078125,
+              175.65585327148438
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.3429417014122009,
+            "beta_u": 0.024370528757572174,
+            "fp_risk": 0.5913314549367943,
+            "xyxy": [
+              848.431884765625,
+              270.6353759765625,
+              868.7900390625,
+              282.0352783203125
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.3026580214500427,
+            "beta_u": 0.02318120375275612,
+            "fp_risk": 0.6282106033708823,
+            "xyxy": [
+              802.4036865234375,
+              284.7774658203125,
+              829.6556396484375,
+              300.6561279296875
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.30090445280075073,
+            "beta_u": 0.024149034172296524,
+            "fp_risk": 0.6589365339324627,
+            "xyxy": [
+              62.21624755859375,
+              312.478271484375,
+              80.39877319335938,
+              329.09814453125
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 106.79999995231628
+      },
+      "total_ms": 128.59999990463257,
+      "errors": {
+        "background_risk": 6.721601053527593e-11,
+        "confidence": 3.2782554626464844e-7,
+        "beta_u": 3.166496753692627e-8,
+        "fp_risk": 4.1580109844119306e-7,
+        "xyxy": 0.0001220703125
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB05037.jpg",
+      "actual": {
+        "width": 640,
+        "height": 352,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.0010841585837305656,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.7781776189804077,
+            "beta_u": 0.007844047620892525,
+            "fp_risk": 0.06939922749677274,
+            "xyxy": [
+              58.001953125,
+              5.99627685546875,
+              612.411376953125,
+              258.25738525390625
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.7287799119949341,
+            "beta_u": 0.011666370555758476,
+            "fp_risk": 0.0992937814593412,
+            "xyxy": [
+              75.35870361328125,
+              173.5321044921875,
+              349.78167724609375,
+              259.170654296875
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 104.10000014305115
+      },
+      "total_ms": 115.20000004768372,
+      "errors": {
+        "background_risk": 1.968330942681007e-9,
+        "confidence": 2.980232238769531e-7,
+        "beta_u": 9.313225746154785e-10,
+        "fp_risk": 9.094584352276058e-8,
+        "xyxy": 0.0001220703125
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB06300.jpg",
+      "actual": {
+        "width": 640,
+        "height": 480,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.0015030629800379947,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.8635063767433167,
+            "beta_u": 0.023776328191161156,
+            "fp_risk": 0.05636688885402452,
+            "xyxy": [
+              1.18695068359375,
+              6.11279296875,
+              614.4823608398438,
+              370.52020263671875
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.30443719029426575,
+            "beta_u": 0.016701774671673775,
+            "fp_risk": 0.555046899940961,
+            "xyxy": [
+              197.67770385742188,
+              353.2828063964844,
+              209.06118774414062,
+              365.9089050292969
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 118.70000004768372
+      },
+      "total_ms": 132,
+      "errors": {
+        "background_risk": 3.2885780765212758e-9,
+        "confidence": 1.7881393432617188e-7,
+        "beta_u": 1.30385160446167e-8,
+        "fp_risk": 5.772042521723364e-8,
+        "xyxy": 0.00006103515625
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB05017.jpg",
+      "actual": {
+        "width": 640,
+        "height": 360,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.00042379534570446964,
+        "boxes": [
+          {
+            "class": "fire",
+            "confidence": 0.8936322331428528,
+            "beta_u": 0.006904978305101395,
+            "fp_risk": 0.05308805466617894,
+            "xyxy": [
+              412.107666015625,
+              83.40202331542969,
+              544.08154296875,
+              216.43988037109375
+            ]
+          },
+          {
+            "class": "smoke",
+            "confidence": 0.8460578918457031,
+            "beta_u": 0.005546922329813242,
+            "fp_risk": 0.1147206532478553,
+            "xyxy": [
+              269.5457763671875,
+              3.715423583984375,
+              562.2435302734375,
+              182.42901611328125
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.8226627111434937,
+            "beta_u": 0.006866570096462965,
+            "fp_risk": 0.08865463880104063,
+            "xyxy": [
+              117.04179382324219,
+              133.78668212890625,
+              244.49205017089844,
+              225.07037353515625
+            ]
+          },
+          {
+            "class": "smoke",
+            "confidence": 0.8161664605140686,
+            "beta_u": 0.008961929939687252,
+            "fp_risk": 0.15187242862103612,
+            "xyxy": [
+              0,
+              7.486785888671875,
+              220.26412963867188,
+              145.56924438476562
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.7794957160949707,
+            "beta_u": 0.007658842019736767,
+            "fp_risk": 0.10871009393018238,
+            "xyxy": [
+              284.860595703125,
+              132.40432739257812,
+              354.931884765625,
+              218.50454711914062
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.663352370262146,
+            "beta_u": 0.008387873880565166,
+            "fp_risk": 0.19145528890227959,
+            "xyxy": [
+              606.669921875,
+              189.06143188476562,
+              640,
+              214.93020629882812
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.6398807168006897,
+            "beta_u": 0.010557361878454685,
+            "fp_risk": 0.23895317039520036,
+            "xyxy": [
+              12.518272399902344,
+              146.11773681640625,
+              48.58012390136719,
+              164.0347900390625
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.5226924419403076,
+            "beta_u": 0.012016776017844677,
+            "fp_risk": 0.3327495799615364,
+            "xyxy": [
+              72.92182922363281,
+              146.44012451171875,
+              108.97233581542969,
+              165.61041259765625
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 119.79999995231628
+      },
+      "total_ms": 129.39999985694885,
+      "errors": {
+        "background_risk": 7.651527189622698e-10,
+        "confidence": 4.76837158203125e-7,
+        "beta_u": 9.313225746154785e-9,
+        "fp_risk": 2.7618795728212575e-7,
+        "xyxy": 0.00006103515625
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB07133.jpg",
+      "actual": {
+        "width": 1280,
+        "height": 720,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.00020178774235413144,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.8700266480445862,
+            "beta_u": 0.013251913711428642,
+            "fp_risk": 0.043052944623084066,
+            "xyxy": [
+              101.10348510742188,
+              8.1197509765625,
+              972.208740234375,
+              418.8284912109375
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.6821333765983582,
+            "beta_u": 0.008617378771305084,
+            "fp_risk": 0.16627080800988248,
+            "xyxy": [
+              204.4298095703125,
+              209.70379638671875,
+              531.199462890625,
+              387.46539306640625
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.5581622123718262,
+            "beta_u": 0.00768685806542635,
+            "fp_risk": 0.26953788587653527,
+            "xyxy": [
+              936.82421875,
+              397.027099609375,
+              980.7772216796875,
+              472.51220703125
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.356864869594574,
+            "beta_u": 0.012611542828381062,
+            "fp_risk": 0.5110061713382408,
+            "xyxy": [
+              195.752197265625,
+              130.169677734375,
+              274.2258605957031,
+              176.7645263671875
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.28236284852027893,
+            "beta_u": 0.016170119866728783,
+            "fp_risk": 0.5587025570595708,
+            "xyxy": [
+              695.3736572265625,
+              406.4935302734375,
+              880.9266357421875,
+              458.8216552734375
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.26157116889953613,
+            "beta_u": 0.02364479750394821,
+            "fp_risk": 0.6912015062701448,
+            "xyxy": [
+              884.9144287109375,
+              415.53961181640625,
+              905.3302001953125,
+              448.12664794921875
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 106.69999980926514
+      },
+      "total_ms": 129.79999995231628,
+      "errors": {
+        "background_risk": 2.746781690987632e-10,
+        "confidence": 8.642673492431641e-7,
+        "beta_u": 1.0244548320770264e-8,
+        "fp_risk": 9.8637673873192e-7,
+        "xyxy": 0.0001220703125
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB05744.jpg",
+      "actual": {
+        "width": 640,
+        "height": 352,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.0008320086639599378,
+        "boxes": [
+          {
+            "class": "fire",
+            "confidence": 0.7420803308486938,
+            "beta_u": 0.007641841657459736,
+            "fp_risk": 0.10446572487251216,
+            "xyxy": [
+              378.36920166015625,
+              245.0135498046875,
+              452.15985107421875,
+              287.8104248046875
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.6192895770072937,
+            "beta_u": 0.009793122299015522,
+            "fp_risk": 0.1611428823862463,
+            "xyxy": [
+              17.145858764648438,
+              238.91265869140625,
+              114.10093688964844,
+              310.28509521484375
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.5691338777542114,
+            "beta_u": 0.012538095004856586,
+            "fp_risk": 0.23534645422750056,
+            "xyxy": [
+              203.2596435546875,
+              68.81753540039062,
+              287.3800048828125,
+              130.98922729492188
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.5617778897285461,
+            "beta_u": 0.013610300607979298,
+            "fp_risk": 0.2243415314751469,
+            "xyxy": [
+              310.0718994140625,
+              177.74176025390625,
+              373.8033447265625,
+              236.43695068359375
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.5271358489990234,
+            "beta_u": 0.013385796919465065,
+            "fp_risk": 0.2695745772941467,
+            "xyxy": [
+              203.586669921875,
+              282.12310791015625,
+              227.95632934570312,
+              295.15338134765625
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.5188473463058472,
+            "beta_u": 0.00829360168427229,
+            "fp_risk": 0.24107124271527303,
+            "xyxy": [
+              498.1817626953125,
+              104.38522338867188,
+              554.132080078125,
+              136.09902954101562
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.5000683665275574,
+            "beta_u": 0.01711750589311123,
+            "fp_risk": 0.3423686512114177,
+            "xyxy": [
+              253.30697631835938,
+              122.0272216796875,
+              337.4823913574219,
+              176.21234130859375
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.49400657415390015,
+            "beta_u": 0.024580469354987144,
+            "fp_risk": 0.33498933011799303,
+            "xyxy": [
+              293.542724609375,
+              7.586700439453125,
+              340.48553466796875,
+              94.7740478515625
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.450125128030777,
+            "beta_u": 0.009258016012609005,
+            "fp_risk": 0.295373099877821,
+            "xyxy": [
+              155.55795288085938,
+              272.307373046875,
+              176.00753784179688,
+              291.6610107421875
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.42562854290008545,
+            "beta_u": 0.01364198513329029,
+            "fp_risk": 0.3484037995897068,
+            "xyxy": [
+              324.47515869140625,
+              309.59063720703125,
+              346.76251220703125,
+              322.77423095703125
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.34177786111831665,
+            "beta_u": 0.014265574514865875,
+            "fp_risk": 0.4100070029857892,
+            "xyxy": [
+              392.3283996582031,
+              132.06634521484375,
+              438.4800720214844,
+              154.24932861328125
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.3302469253540039,
+            "beta_u": 0.02543683722615242,
+            "fp_risk": 0.5280268644747457,
+            "xyxy": [
+              433.67926025390625,
+              96.24917602539062,
+              451.23162841796875,
+              114.1676025390625
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.31422320008277893,
+            "beta_u": 0.01989913545548916,
+            "fp_risk": 0.597800407974376,
+            "xyxy": [
+              204.15960693359375,
+              68.82443237304688,
+              234.0675048828125,
+              97.02725219726562
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.2566601634025574,
+            "beta_u": 0.019774945452809334,
+            "fp_risk": 0.8585198578859146,
+            "xyxy": [
+              154.8330078125,
+              271.9852294921875,
+              184.56500244140625,
+              292.026123046875
+            ]
+          },
+          {
+            "class": "smoke",
+            "confidence": 0.25437119603157043,
+            "beta_u": 0.039305828511714935,
+            "fp_risk": 0.6012151449545002,
+            "xyxy": [
+              370.3240966796875,
+              69.59075927734375,
+              440.48602294921875,
+              134.06607055664062
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 99.59999990463257
+      },
+      "total_ms": 105.70000004768372,
+      "errors": {
+        "background_risk": 1.8577940297248574e-9,
+        "confidence": 8.940696716308594e-7,
+        "beta_u": 3.3527612686157227e-8,
+        "fp_risk": 0.0000010975531813395278,
+        "xyxy": 0.00006103515625
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB04020.jpg",
+      "actual": {
+        "width": 1280,
+        "height": 720,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.000860577921361183,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.8036607503890991,
+            "beta_u": 0.0067061069421470165,
+            "fp_risk": 0.06395894979425965,
+            "xyxy": [
+              261.9591064453125,
+              13.87115478515625,
+              758.3736572265625,
+              288.55023193359375
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.6478487849235535,
+            "beta_u": 0.0111886877566576,
+            "fp_risk": 0.12728373205230892,
+            "xyxy": [
+              422.84912109375,
+              153.07470703125,
+              629.84130859375,
+              303.232666015625
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 113.5
+      },
+      "total_ms": 135,
+      "errors": {
+        "background_risk": 8.414348107166347e-10,
+        "confidence": 2.384185791015625e-7,
+        "beta_u": 5.587935447692871e-9,
+        "fp_risk": 1.5485633853007386e-7,
+        "xyxy": 0.00006103515625
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB05797.jpg",
+      "actual": {
+        "width": 640,
+        "height": 352,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.00014946576768426478,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.9060803055763245,
+            "beta_u": 0.007555376272648573,
+            "fp_risk": 0.03863174289563864,
+            "xyxy": [
+              0.06781005859375,
+              5.1603851318359375,
+              637.9682006835938,
+              309.8336181640625
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.6117839813232422,
+            "beta_u": 0.00883545447140932,
+            "fp_risk": 0.18180688909322296,
+            "xyxy": [
+              485.3477783203125,
+              222.50823974609375,
+              533.900146484375,
+              244.94183349609375
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 132.59999990463257
+      },
+      "total_ms": 143.40000009536743,
+      "errors": {
+        "background_risk": 6.334544000452524e-11,
+        "confidence": 4.76837158203125e-7,
+        "beta_u": 7.450580596923828e-9,
+        "fp_risk": 2.541472295947145e-7,
+        "xyxy": 0.00006103515625
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB07873.jpg",
+      "actual": {
+        "width": 640,
+        "height": 360,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.009021080789897051,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.4157410264015198,
+            "beta_u": 0.015527855604887009,
+            "fp_risk": 0.35397856529530725,
+            "xyxy": [
+              288.38555908203125,
+              126.59954833984375,
+              429.7469482421875,
+              218.3883056640625
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.308734655380249,
+            "beta_u": 0.015426363795995712,
+            "fp_risk": 0.5432768688890598,
+            "xyxy": [
+              267.8776550292969,
+              203.34335327148438,
+              284.7767028808594,
+              216.36819458007812
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 106.29999995231628
+      },
+      "total_ms": 119.70000004768372,
+      "errors": {
+        "background_risk": 1.697591489602246e-8,
+        "confidence": 4.172325134277344e-7,
+        "beta_u": 1.3969838619232178e-8,
+        "fp_risk": 4.1292461239184064e-7,
+        "xyxy": 0.00006103515625
+      },
+      "issues": []
+    },
+    {
+      "image": "AoF04406.jpg",
+      "actual": {
+        "width": 1280,
+        "height": 720,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.0022543293810882714,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.7016780376434326,
+            "beta_u": 0.014379058964550495,
+            "fp_risk": 0.15942787670637182,
+            "xyxy": [
+              0,
+              152.43942260742188,
+              149.42822265625,
+              378.28662109375
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.5855885744094849,
+            "beta_u": 0.008887526579201221,
+            "fp_risk": 0.21035079059877837,
+            "xyxy": [
+              45.86997604370117,
+              329.12353515625,
+              126.23640441894531,
+              383.1309814453125
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 63.40000009536743
+      },
+      "total_ms": 74.29999995231628,
+      "errors": {
+        "background_risk": 2.3967500206723003e-9,
+        "confidence": 1.7881393432617188e-7,
+        "beta_u": 4.6566128730773926e-9,
+        "fp_risk": 7.02599441959606e-8,
+        "xyxy": 0.000091552734375
+      },
+      "issues": []
+    },
+    {
+      "image": "PublicDataset00556.jpg",
+      "actual": {
+        "width": 640,
+        "height": 360,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.0005273909588250358,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.9024338126182556,
+            "beta_u": 0.00661762710660696,
+            "fp_risk": 0.030370004618709978,
+            "xyxy": [
+              0,
+              6.8498382568359375,
+              640,
+              263.835693359375
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.3124972879886627,
+            "beta_u": 0.023218348622322083,
+            "fp_risk": 0.5922976908883162,
+            "xyxy": [
+              335.31048583984375,
+              205.91806030273438,
+              346.59259033203125,
+              214.29385375976562
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 55.5
+      },
+      "total_ms": 62.5,
+      "errors": {
+        "background_risk": 3.1836300262710893e-10,
+        "confidence": 5.960464477539063e-8,
+        "beta_u": 1.862645149230957e-9,
+        "fp_risk": 8.573193555072578e-8,
+        "xyxy": 0.0000152587890625
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB04676.jpg",
+      "actual": {
+        "width": 259,
+        "height": 194,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.011357532925320712,
+        "boxes": [
+          {
+            "class": "fire",
+            "confidence": 0.6493444442749023,
+            "beta_u": 0.013519931584596634,
+            "fp_risk": 0.10892789212670018,
+            "xyxy": [
+              91.58770470619201,
+              69.09412913322448,
+              154.1742913722992,
+              108.20496287345887
+            ]
+          },
+          {
+            "class": "smoke",
+            "confidence": 0.4716489017009735,
+            "beta_u": 0.01181816402822733,
+            "fp_risk": 0.37291866327509315,
+            "xyxy": [
+              93.1331075668335,
+              3.3379432201385497,
+              202.5455997467041,
+              94.29240980148316
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 57.89999985694885
+      },
+      "total_ms": 63,
+      "errors": {
+        "background_risk": 6.723155143717463e-9,
+        "confidence": 2.384185791015625e-7,
+        "beta_u": 8.381903171539307e-9,
+        "fp_risk": 2.4529022435437753e-7,
+        "xyxy": 0.00007410049440181865
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB05055.jpg",
+      "actual": {
+        "width": 640,
+        "height": 352,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.00024259540557403092,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.8933160305023193,
+            "beta_u": 0.005910172592848539,
+            "fp_risk": 0.0406595283015353,
+            "xyxy": [
+              223.384521484375,
+              3.549835205078125,
+              417.35235595703125,
+              155.10626220703125
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.7704725861549377,
+            "beta_u": 0.005482914857566357,
+            "fp_risk": 0.12727080685741476,
+            "xyxy": [
+              225.506591796875,
+              159.79461669921875,
+              281.0263671875,
+              179.07098388671875
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.7039827108383179,
+            "beta_u": 0.0071420310996472836,
+            "fp_risk": 0.18270779591422648,
+            "xyxy": [
+              298.01837158203125,
+              157.52783203125,
+              340.65570068359375,
+              173.5806884765625
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.665074348449707,
+            "beta_u": 0.006916093174368143,
+            "fp_risk": 0.1754090680775673,
+            "xyxy": [
+              379.1744384765625,
+              153.86306762695312,
+              418.7574462890625,
+              169.85275268554688
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.4705428183078766,
+            "beta_u": 0.009734703227877617,
+            "fp_risk": 0.705115784438159,
+            "xyxy": [
+              357.3963623046875,
+              151.94158935546875,
+              418.5618896484375,
+              169.56707763671875
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.4193413257598877,
+            "beta_u": 0.017969202250242233,
+            "fp_risk": 0.6127225544252883,
+            "xyxy": [
+              353.9386901855469,
+              157.3426513671875,
+              372.2201232910156,
+              169.0201416015625
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 51.40000009536743
+      },
+      "total_ms": 58.299999952316284,
+      "errors": {
+        "background_risk": 6.364775373413067e-11,
+        "confidence": 5.066394805908203e-7,
+        "beta_u": 1.6763806343078613e-8,
+        "fp_risk": 4.1555185403829853e-7,
+        "xyxy": 0.000030517578125
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB03747.jpg",
+      "actual": {
+        "width": 620,
+        "height": 413,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.0004665847976150772,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.851262092590332,
+            "beta_u": 0.012785878032445908,
+            "fp_risk": 0.04638075770211081,
+            "xyxy": [
+              1.434499740600586,
+              5.319950580596924,
+              620,
+              334.94377517700195
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.43753737211227417,
+            "beta_u": 0.011542746797204018,
+            "fp_risk": 0.34270457523963416,
+            "xyxy": [
+              262.39105796813965,
+              225.47472953796387,
+              304.7743434906006,
+              282.85862159729004
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 53.39999985694885
+      },
+      "total_ms": 59.700000047683716,
+      "errors": {
+        "background_risk": 2.479129124210999e-10,
+        "confidence": 2.384185791015625e-7,
+        "beta_u": 6.51925802230835e-9,
+        "fp_risk": 1.1106425967799538e-7,
+        "xyxy": 0.0000591278076171875
+      },
+      "issues": []
+    },
+    {
+      "image": "AoF04461.jpg",
+      "actual": {
+        "width": 768,
+        "height": 432,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.00027461420646823775,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.8506393432617188,
+            "beta_u": 0.005397563800215721,
+            "fp_risk": 0.04442149809404006,
+            "xyxy": [
+              100.71661376953125,
+              33.35819091796875,
+              507.46157226562497,
+              257.76221923828126
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.8154219388961792,
+            "beta_u": 0.006770289968699217,
+            "fp_risk": 0.10316257042682953,
+            "xyxy": [
+              636.52001953125,
+              257.013134765625,
+              698.20078125,
+              296.61064453125
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.80750572681427,
+            "beta_u": 0.006291021127253771,
+            "fp_risk": 0.08742208876119228,
+            "xyxy": [
+              127.6392608642578,
+              211.1361328125,
+              276.69334716796874,
+              283.65703125
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.7117185592651367,
+            "beta_u": 0.00849676039069891,
+            "fp_risk": 0.1373669650575241,
+            "xyxy": [
+              410.34821777343745,
+              182.110107421875,
+              473.92360839843747,
+              221.845751953125
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.6703667044639587,
+            "beta_u": 0.007810400333255529,
+            "fp_risk": 0.2089493089989375,
+            "xyxy": [
+              332.7228515625,
+              257.7144287109375,
+              360.460693359375,
+              294.6478271484375
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.5978623032569885,
+            "beta_u": 0.00815671868622303,
+            "fp_risk": 0.5932131810740258,
+            "xyxy": [
+              430.4955322265625,
+              184.562548828125,
+              473.3975830078125,
+              221.72519531249998
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 55.10000014305115
+      },
+      "total_ms": 61.59999990463257,
+      "errors": {
+        "background_risk": 4.153233312820248e-11,
+        "confidence": 2.980232238769531e-7,
+        "beta_u": 5.587935447692871e-9,
+        "fp_risk": 5.173478122566522e-7,
+        "xyxy": 0.00007324218745452526
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB06028.jpg",
+      "actual": {
+        "width": 634,
+        "height": 475,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.0004558691634258816,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.8399513959884644,
+            "beta_u": 0.019026944413781166,
+            "fp_risk": 0.09662621720204467,
+            "xyxy": [
+              257.77472496032715,
+              5.914213848114014,
+              633.9854888916016,
+              264.79320392608645
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.5862536430358887,
+            "beta_u": 0.009823787957429886,
+            "fp_risk": 0.25257331676767913,
+            "xyxy": [
+              398.39171867370607,
+              222.94141387939453,
+              429.54452896118164,
+              252.69547424316409
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.4978407621383667,
+            "beta_u": 0.008318526670336723,
+            "fp_risk": 0.2931175696183328,
+            "xyxy": [
+              255.10809717178347,
+              249.8600036621094,
+              307.00217885971074,
+              261.8667970657349
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 54.5
+      },
+      "total_ms": 67.90000009536743,
+      "errors": {
+        "background_risk": 0.000005468006561426542,
+        "confidence": 0.015500128269195557,
+        "beta_u": 0.0008136238902807236,
+        "fp_risk": 0.007874080917788184,
+        "xyxy": 0.3804631233215332
+      },
+      "issues": [
+        "confidence",
+        "beta_u",
+        "fp_risk"
+      ]
+    },
+    {
+      "image": "WEB05580.jpg",
+      "actual": {
+        "width": 1920,
+        "height": 1080,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.0008976121164510076,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.6072847843170166,
+            "beta_u": 0.01964470185339451,
+            "fp_risk": 0.272107412790467,
+            "xyxy": [
+              0,
+              11.067718505859375,
+              1918.2526245117188,
+              712.7884826660156
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.4478861391544342,
+            "beta_u": 0.015598751604557037,
+            "fp_risk": 0.38800588521641155,
+            "xyxy": [
+              1361.5072631835938,
+              644.6240844726562,
+              1428.7509155273438,
+              688.1779174804688
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.3899221122264862,
+            "beta_u": 0.015506066381931305,
+            "fp_risk": 0.4523575391057363,
+            "xyxy": [
+              545.5862731933594,
+              545.4827270507812,
+              588.3013000488281,
+              590.4816284179688
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.32623401284217834,
+            "beta_u": 0.017435772344470024,
+            "fp_risk": 0.5180932662831805,
+            "xyxy": [
+              395.753173828125,
+              507.79888916015625,
+              422.4548034667969,
+              537.9047241210938
+            ]
+          },
+          {
+            "class": "smoke",
+            "confidence": 0.3085670471191406,
+            "beta_u": 0.0328444242477417,
+            "fp_risk": 0.605232916703915,
+            "xyxy": [
+              758.0110473632812,
+              543.7406616210938,
+              1107.853271484375,
+              644.9404907226562
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 53.09999990463257
+      },
+      "total_ms": 73.5,
+      "errors": {
+        "background_risk": 3.961968642052227e-9,
+        "confidence": 9.5367431640625e-7,
+        "beta_u": 3.3527612686157227e-8,
+        "fp_risk": 7.533219796851398e-7,
+        "xyxy": 0.000274658203125
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB05702.jpg",
+      "actual": {
+        "width": 611,
+        "height": 351,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.002777905522617141,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.4433915913105011,
+            "beta_u": 0.013467969372868538,
+            "fp_risk": 0.3905564189622236,
+            "xyxy": [
+              258.1778817176819,
+              4.083060455322265,
+              500.6939704895019,
+              121.69276399612426
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.3564968705177307,
+            "beta_u": 0.022358320653438568,
+            "fp_risk": 0.40822025537374695,
+            "xyxy": [
+              323.4023717880249,
+              83.9834380865097,
+              534.9799777984618,
+              247.66886072158812
+            ]
+          },
+          {
+            "class": "smoke",
+            "confidence": 0.32614585757255554,
+            "beta_u": 0.014241736382246017,
+            "fp_risk": 0.8302019185453747,
+            "xyxy": [
+              256.58188009262085,
+              3.9374158382415767,
+              516.5715936660766,
+              188.5976007938385
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 52.39999985694885
+      },
+      "total_ms": 60.5,
+      "errors": {
+        "background_risk": 7.812697377929112e-9,
+        "confidence": 0.0000016987323760986328,
+        "beta_u": 2.2351741790771484e-8,
+        "fp_risk": 0.0000017477845870583764,
+        "xyxy": 0.0003496170044172686
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB05545.jpg",
+      "actual": {
+        "width": 1280,
+        "height": 720,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.0004027385274337769,
+        "boxes": [
+          {
+            "class": "smoke",
+            "confidence": 0.8510838747024536,
+            "beta_u": 0.012904585339128971,
+            "fp_risk": 0.05222545598851536,
+            "xyxy": [
+              281.795654296875,
+              12.1812744140625,
+              1114.41796875,
+              436.6837158203125
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.7378126978874207,
+            "beta_u": 0.0065016234293580055,
+            "fp_risk": 0.10861092522594573,
+            "xyxy": [
+              539.9373779296875,
+              351.78173828125,
+              750.6029052734375,
+              460.56787109375
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.43829092383384705,
+            "beta_u": 0.009684711694717407,
+            "fp_risk": 0.37131532235773657,
+            "xyxy": [
+              834.5721435546875,
+              422.4642333984375,
+              948.5831298828125,
+              469.1265869140625
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.38903969526290894,
+            "beta_u": 0.010846590623259544,
+            "fp_risk": 0.4690700746230453,
+            "xyxy": [
+              959.8529052734375,
+              450.17376708984375,
+              1069.8944091796875,
+              479.06976318359375
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 54.200000047683716
+      },
+      "total_ms": 65.29999995231628,
+      "errors": {
+        "background_risk": 4.458803326556904e-10,
+        "confidence": 3.8743019104003906e-7,
+        "beta_u": 1.210719347000122e-8,
+        "fp_risk": 4.863338816107898e-7,
+        "xyxy": 0.0001220703125
+      },
+      "issues": []
+    },
+    {
+      "image": "WEB04394.jpg",
+      "actual": {
+        "width": 400,
+        "height": 225,
+        "detector": "YOLO11n Beta EDL",
+        "policy": "e8",
+        "target_recall": 0.9,
+        "alert_score_threshold": 0.6950797158083031,
+        "decision": "alert",
+        "background_risk": 0.0010029247283035447,
+        "boxes": [
+          {
+            "class": "fire",
+            "confidence": 0.7022961974143982,
+            "beta_u": 0.009109960868954659,
+            "fp_risk": 0.15660063086276022,
+            "xyxy": [
+              16.355159282684326,
+              94.94182586669922,
+              73.20303916931152,
+              137.30594635009766
+            ]
+          },
+          {
+            "class": "smoke",
+            "confidence": 0.6997573375701904,
+            "beta_u": 0.00985411275178194,
+            "fp_risk": 0.09000770952677462,
+            "xyxy": [
+              134.57195281982422,
+              3.332805633544922,
+              400,
+              198.3341407775879
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.5456950068473816,
+            "beta_u": 0.017010478302836418,
+            "fp_risk": 0.25705083233537585,
+            "xyxy": [
+              108.53899002075195,
+              136.25988006591797,
+              238.99988174438477,
+              176.14971160888672
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.39175960421562195,
+            "beta_u": 0.019350973889231682,
+            "fp_risk": 0.8008997920703946,
+            "xyxy": [
+              13.994529247283936,
+              69.38497543334961,
+              73.9420223236084,
+              138.59064102172852
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.3443203866481781,
+            "beta_u": 0.016853203997015953,
+            "fp_risk": 0.5607839069994291,
+            "xyxy": [
+              337.51556396484375,
+              147.99877166748047,
+              350.75714111328125,
+              155.03345489501953
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.2678920030593872,
+            "beta_u": 0.01510357204824686,
+            "fp_risk": 0.5857826441566627,
+            "xyxy": [
+              261.5240669250488,
+              158.23490142822266,
+              273.7619972229004,
+              173.08513641357422
+            ]
+          },
+          {
+            "class": "fire",
+            "confidence": 0.2555937170982361,
+            "beta_u": 0.021387118846178055,
+            "fp_risk": 0.8127140721645889,
+            "xyxy": [
+              153.0655860900879,
+              141.23079299926758,
+              239.93471145629883,
+              174.45367813110352
+            ]
+          }
+        ],
+        "alert_without_visible_box": false,
+        "device": "webgpu",
+        "elapsed_ms": 54.200000047683716
+      },
+      "total_ms": 60.5,
+      "errors": {
+        "background_risk": 1.7448330558167413e-9,
+        "confidence": 0.000001430511474609375,
+        "beta_u": 1.5832483768463135e-8,
+        "fp_risk": 0.0000011098165604295218,
+        "xyxy": 0.0001430511474609375
+      },
+      "issues": []
+    }
+  ],
+  "model_sha256": "308a7d591c636132fe0c6172f847b86297aa316f06c595ac2894e8d63cdcedea",
+  "complete": true,
+  "summary": {
+    "images": 128,
+    "devices": {
+      "webgpu": 128
+    },
+    "passed": 126,
+    "decisions_matched": 128,
+    "median_ms": 61.5
+  }
+}

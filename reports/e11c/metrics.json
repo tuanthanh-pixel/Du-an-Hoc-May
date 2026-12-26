@@ -1,0 +1,61 @@
+{
+  "mode": "validation",
+  "seed": 3407,
+  "split": "val",
+  "model_sha256": "308a7d591c636132fe0c6172f847b86297aa316f06c595ac2894e8d63cdcedea",
+  "model_bytes": 10913933,
+  "weights_sha256": "688517425406920ca63783b295370f6a501f236d68453a6b4bc826a643e6c136",
+  "config_sha256": {
+    "e8": "eecb59df796be3c5f3c3cd8d20edf509a53791519906a3096fa74255bef2be56",
+    "e7b": "8ddd3bb187fc84dc1a75d61d0b7f6bcaa606ec73b0dd90b732a494ffd1d5f218"
+  },
+  "runtime": {
+    "device": "cpu",
+    "python": "3.13.17",
+    "torch": "2.6.0+cu124",
+    "ultralytics": "8.4.239",
+    "onnxruntime": "1.23.2",
+    "opencv": "5.1.0",
+    "numpy": "2.2.6"
+  },
+  "limits": {
+    "dense_xywh": 0.1,
+    "dense_conf": 0.0001,
+    "dense_u": 0.0001,
+    "dense_p": 0.0001,
+    "background_risk": 0.001,
+    "xyxy": 0.5,
+    "confidence": 0.0001,
+    "beta_u": 0.0001,
+    "fp_risk": 0.001
+  },
+  "images": 128,
+  "visible_boxes_pt": 226,
+  "visible_boxes_onnx": 226,
+  "decisions_pt": {
+    "alert": 89,
+    "review": 19,
+    "no_candidate": 20
+  },
+  "decisions_onnx": {
+    "alert": 89,
+    "review": 19,
+    "no_candidate": 20
+  },
+  "decision_matches": 128,
+  "passed": 127,
+  "issues": {
+    "dense_u": 1
+  },
+  "max_errors": {
+    "dense_xywh": 0.0043487548828125,
+    "dense_conf": 1.2636184692382812e-05,
+    "dense_u": 0.00010189414024353027,
+    "dense_p": 5.0961971282958984e-05,
+    "background_risk": 2.603541352064198e-06,
+    "xyxy": 0.0014556884765397626,
+    "confidence": 2.0265579223632812e-06,
+    "beta_u": 2.682209014892578e-07,
+    "fp_risk": 2.0535061018289724e-06
+  }
+}

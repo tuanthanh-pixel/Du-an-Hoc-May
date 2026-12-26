@@ -1,0 +1,36 @@
+{
+  "images": 128,
+  "matched": 128,
+  "passed": 128,
+  "decision_counts": {
+    "alert": 89,
+    "review": 19,
+    "no_candidate": 20
+  },
+  "boxes": 226,
+  "alert_without_visible_box": 9,
+  "boundary_passed": 32,
+  "max_errors": {
+    "confidence": 3.3676624298095703e-06,
+    "beta_u": 2.0116567611694336e-06,
+    "fp_risk": 4.311497067810421e-06,
+    "xyxy": 0.001617431640625,
+    "background_risk": 2.916872501312895e-06
+  },
+  "elapsed_median": 60.09999990463257,
+  "total_median": 75.15000009536743,
+  "elapsed_p95": 125.92500014305115,
+  "device": "webgpu",
+  "mode": "validation",
+  "source_sha256": "6f2ca8c409ae88bf4aae28b5cda202b3c629cb3a2f37c5780e7d3ae3ea1aa69d",
+  "model_sha256": "308a7d591c636132fe0c6172f847b86297aa316f06c595ac2894e8d63cdcedea",
+  "changed_images": [
+    "WEB04973.jpg",
+    "WEB06028.jpg"
+  ],
+  "decode": {
+    "colorSpaceConversion": "none"
+  },
+  "total_p95": 150.3700000166893,
+  "first_total_ms": 1036.5
+}

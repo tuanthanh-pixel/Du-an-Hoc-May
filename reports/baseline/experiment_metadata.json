@@ -1,0 +1,43 @@
+{
+  "started_utc": "2026-12-16T07:04:37+00:00",
+  "model": "yolo11n.pt",
+  "architecture": "YOLO11n standard baseline (no uncertainty head)",
+  "ultralytics_version": "8.4.239",
+  "torch_version": "2.6.0+cu124",
+  "python_version": "3.13.17",
+  "cuda_available": true,
+  "cuda_version": "12.4",
+  "git_revision": "86d04e9ca6494e95e78313c568ffb9e94c07474e",
+  "settings": {
+    "data": "data.yaml",
+    "epochs": 100,
+    "imgsz": 640,
+    "batch": -1,
+    "patience": 10,
+    "seed": 3407,
+    "deterministic": true,
+    "workers": 8,
+    "project": "runs\\baseline",
+    "name": "yolo11n",
+    "exist_ok": false,
+    "save": true,
+    "save_period": 10,
+    "plots": true,
+    "verbose": true
+  },
+  "official_test_evaluated": false,
+  "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "effective_batch": 11,
+  "epochs_completed": 86,
+  "stopped_by": "EarlyStopping (patience=10)",
+  "best_epoch": 76,
+  "best_epoch_validation": {
+    "precision(B)": 0.75793,
+    "recall(B)": 0.6568,
+    "mAP50(B)": 0.71725,
+    "mAP50-95(B)": 0.40189
+  },
+  "training_hours_wall_clock": 11.457,
+  "data_source": "Kaggle sayedgamal99/smoke-fire-detection-yolo, re-split with reports/eda/validation_split.json; image and box counts match reports/eda/eda.md",
+  "note": "Reconstructed after the run from training_state.json, args.yaml, results.csv and the console log, because the run was launched with a separate resumable script (src/run_training.py, not in the repo) instead of src/train_baseline.py. started_utc is the args.yaml write time. git_revision is the repo commit the code was copied from."
+}
