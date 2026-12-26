@@ -83,7 +83,7 @@
             <label class="toggle"><input type="checkbox" id="keepEvents" autocomplete="off">Lưu ảnh trên thiết bị</label>
             <button type="button" id="botInfo">Telegram · Mô phỏng</button>
           </div>
-          <small id="alarmHint" role="status">Chỉ phát âm và mô phỏng tin nhắn khi cảnh báo lặp lại.</small>
+          <small id="alarmHint" role="status">Chỉ thông báo tự động khi cảnh báo lặp lại. Ảnh đơn chỉ ghi lịch sử.</small>
           <div id="eventList"></div>
           <div class="row alarm-bottom">
             <small id="storageInfo">Tối đa 30 sự kiện trong thẻ này.</small>
@@ -125,7 +125,7 @@
         <button id="json" disabled><svg><use href="#down"/></svg>Tải kết quả JSON</button>
       </aside>
     </div>
-    <footer>Demo nghiên cứu · Xác minh cảnh báo bằng quan sát thực tế. Dữ liệu được xử lý trên máy này.</footer>
+    <footer>Demo nghiên cứu · Luôn kiểm tra cảnh báo bằng quan sát thực tế. Telegram mặc định chỉ mô phỏng.</footer>
   </main>
   <dialog id="manual" aria-labelledby="guideTitle">
     <div class="row"><h2 id="guideTitle">Cách đọc kết quả</h2><button id="close">Đóng</button></div>
@@ -134,7 +134,7 @@
     <p><b>Điểm cảnh báo</b> dựa trên toàn ảnh. E8 tự cảnh báo khi điểm đạt 0,69508. Nếu có ứng viên nhưng chưa đạt ngưỡng, hãy kiểm tra ảnh. Không có ứng viên vẫn có thể bỏ sót khói hoặc lửa.</p>
     <p><b>Độ tin cậy</b> là điểm YOLO. Hệ thống xét ảnh từ mức 1% và vẽ hộp từ 25%. Vì vậy đôi khi có cảnh báo mà không có hộp hiển thị.</p>
     <p><b>Bất định</b> là chỉ số Beta u. Giá trị cao cho thấy ít bằng chứng. <b>Rủi ro sai</b> là ước lượng hộp sai từ E7b, chỉ dùng để tham khảo.</p>
-    <p><b>Sự kiện</b> gộp các mẫu cùng đợt. Một đợt kết thúc sau ba mẫu liên tiếp không báo, khi tua hoặc khi đổi nguồn. Âm báo và tin Telegram mô phỏng cách nhau ít nhất 30 giây. Ảnh đơn chỉ được ghi nhận.</p>
+    <p><b>Sự kiện</b> gộp các mẫu cùng đợt. Một đợt kết thúc sau ba mẫu liên tiếp không báo, khi tua hoặc khi đổi nguồn. Các thông báo tự động cách nhau ít nhất 30 giây. Ảnh đơn chỉ được ghi nhận. Nút Thử cảnh báo luôn mô phỏng.</p>
     <p>Bật <b>Lưu ảnh trên thiết bị</b> để giữ lại sự kiện mới và khung hình minh chứng sau khi đóng thẻ. Tắt tùy chọn sẽ ngừng lưu sự kiện mới. Dùng <b>Xóa</b> để xóa cả những sự kiện đã lưu trong trình duyệt này.</p>
     <p>Máy chủ chỉ dùng nguồn RTSP do người chạy cấu hình. Hướng dẫn cài đặt nằm trong docs/e9.md.</p>
   </dialog>
@@ -148,9 +148,21 @@
   </dialog>
   <dialog id="botDialog" aria-labelledby="botTitle">
     <div class="row"><h2 id="botTitle">Thông báo Telegram</h2><button id="closeBot">Đóng</button></div>
-    <p>Chế độ mô phỏng tạo bản xem trước ngay trên thiết bị. Không gửi ảnh hoặc tin nhắn đến Telegram.</p>
-    <p>Để gửi thật sau này, quản trị viên cần kết nối bot và chọn nơi nhận trên máy chủ. Không nhập token vào website.</p>
-    <button type="button" disabled>Kết nối bot · Chưa cấu hình</button>
+    <p id="botStatus" role="status">Mô phỏng trên thiết bị. Chưa gửi tin hoặc ảnh.</p>
+    <div id="botLogin" hidden>
+      <label for="operatorKey">Mã vận hành riêng của nhóm</label>
+      <input id="operatorKey" type="password" autocomplete="off" maxlength="80" spellcheck="false">
+      <small>Không nhập token BotFather. Mã chỉ dùng trong thẻ này.</small>
+      <button id="connectBot">Kiểm tra kết nối</button>
+    </div>
+    <div id="botControls" hidden>
+      <strong id="botRecipient"></strong>
+      <p>Khi bật, mỗi đợt cảnh báo lặp lại của video hoặc webcam trong thẻ này sẽ gửi điểm nhận diện qua Cloudflare tới Telegram, kể cả khi đổi nguồn. Tải lại trang để ngắt kết nối.</p>
+      <label class="toggle"><input id="botAuto" type="checkbox" autocomplete="off">Tự động gửi cảnh báo</label>
+      <label class="toggle"><input id="botPhoto" type="checkbox" autocomplete="off" disabled>Cho phép gửi kèm ảnh minh chứng</label>
+      <small>Tin thử chỉ gửi chữ. Mỗi lần gửi cách nhau ít nhất 30 giây cho cả nhóm. Xóa lịch sử tại đây không xóa tin trên Telegram.</small>
+      <div class="row"><button id="botTest">Gửi tin thử</button><button id="disconnectBot">Ngắt kết nối</button></div>
+    </div>
   </dialog>
 </body>
 </html>

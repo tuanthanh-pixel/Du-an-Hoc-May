@@ -1,0 +1,8 @@
+name = "canh-rung"
+compatibility_date = "2026-12-26"
+pages_build_output_dir = "./runs/e11d/site"
+
+[[env.production.d1_databases]]
+binding = "ALERTS"
+database_name = "canh-rung-alerts"
+database_id = "d7663924-e3a7-429c-adc5-954bc453740c"

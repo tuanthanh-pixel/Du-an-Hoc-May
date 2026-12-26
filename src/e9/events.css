@@ -27,7 +27,14 @@
 .message-preview strong { color:#215d7d }
 .message-preview p { margin-top:6px; white-space:pre-line; overflow-wrap:anywhere }
 #eventNotice { font-size:13px; color:var(--muted) }
-#downloadEvent,#botDialog button:disabled { width:100%; margin-top:16px }
+#downloadEvent,#connectBot { width:100%; margin-top:16px }
+#operatorKey { display:block; width:100%; padding:10px; margin:6px 0; border:1px solid #9bb4aa; border-radius:8px }
+#botDialog .toggle { margin:14px 0; white-space:normal }
+#botDialog small { display:block; line-height:1.5 }
+#botControls .row { margin-top:16px; flex-wrap:wrap }
+#botRecipient { overflow-wrap:anywhere }
+#botInfo.live { background:#9a3622; color:white }
+#connectBot,#botTest { background:var(--green); color:white; justify-content:center }
 @media(max-width:620px){
   .alarm-center { padding:14px }
   .alarm-settings { gap:12px }

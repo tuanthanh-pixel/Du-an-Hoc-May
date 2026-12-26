@@ -54,7 +54,7 @@ async function until(check) {
     assert.fail("Timed out waiting for IndexedDB");
 }
 
-async function viewer(indexedDB=new IDBFactory()) {
+async function viewer(indexedDB=new IDBFactory(),fetch=()=>{throw Error("Unexpected request");}) {
     const nodes={}, urls=new Map(), frames=[];
     let n=0, beeps=0;
     const node=()=>({
@@ -69,7 +69,8 @@ async function viewer(indexedDB=new IDBFactory()) {
     const html=fs.readFileSync("src/e9/index.html","utf8");
     for (const [,id] of html.matchAll(/\bid="(\w+)"/g)) nodes[id]=node();
     const context=vm.createContext({
-        document:{getElementById:id=>nodes[id],createElement:node},window:{},crypto,indexedDB,
+        document:{getElementById:id=>nodes[id],createElement:node},
+        window:{location:{origin:"https://canh-rung.pages.dev"}},crypto,indexedDB,fetch,FormData,AbortSignal,
         URL:{createObjectURL:b=>{const id="blob:"+ ++n; urls.set(id,b); return id;},revokeObjectURL:id=>urls.delete(id)},
         confirm:()=>true, performance, console, Blob,
         AudioContext:class {
@@ -140,4 +141,91 @@ test("memory remains bounded and clearing during JPEG encoding does not bring re
     v.nodes.clearEvents.onclick();
     for (const done of v.frames) done(new Blob(["late"]));
     assert.equal(v.nodes.eventList.children.length,0);
+});
+
+test("automatic delivery requires operator opt-in and sends no source name, credentials or image in metadata",async()=>{
+    const calls=[];
+    const v=await viewer(undefined,async (url,{body})=>{
+        calls.push(body);
+        return Response.json(calls.length===1?{code:"ready",recipient:"group"}:{code:"sent"});
+    });
+    const {nodes}=v;
+    nodes.operatorKey.value="not an operator key";
+    await nodes.connectBot.onclick();
+    assert.equal(calls.length,0);
+    nodes.operatorKey.value="cr_"+"a".repeat(43);
+    await nodes.connectBot.onclick();
+    assert.equal(nodes.operatorKey.value,"");
+    assert.equal(nodes.botAuto.checked,false);
+    nodes.botAuto.checked=true;
+    nodes.botAuto.onchange();
+    nodes.tryAlarm.onclick();
+    v.center.observe(decision(0),"video",()=>{});
+    await v.frames.shift()(new Blob(["first"]));
+    assert.equal(calls.length,1);
+    v.center.observe(decision(1,"repeated"),"video",()=>{});
+    await v.frames.shift()(new Blob(["evidence"]));
+    assert.equal(calls.length,2);
+    assert.equal(calls[1].has("photo"),false);
+    assert.doesNotMatch(calls[1].get("event"),/example|cr_/);
+    nodes.eventList.children[0].onclick();
+    assert.match(nodes.eventNotice.textContent,/Đã gửi/);
+});
+
+test("disconnect during JPEG encoding prevents a pending upload",async()=>{
+    let count=0;
+    const v=await viewer(undefined,async()=>{
+        count++;
+        return Response.json({code:"ready",recipient:"group"});
+    });
+    v.nodes.operatorKey.value="cr_"+"a".repeat(43);
+    await v.nodes.connectBot.onclick();
+    v.nodes.botAuto.checked=true;
+    v.nodes.botAuto.onchange();
+    v.nodes.botPhoto.checked=true;
+    v.center.observe(decision(1,"repeated"),"webcam",()=>{});
+    v.nodes.disconnectBot.onclick();
+    await v.frames.shift()(new Blob(["private"]));
+    assert.equal(count,1);
+    assert.equal(v.nodes.botPhoto.checked,false);
+});
+
+test("unconfigured bot hides the operator input and check sends no payload",async()=>{
+    const calls=[];
+    const v=await viewer(undefined,async(url,options)=>{
+        calls.push({url,options});
+        return Response.json({code:"unconfigured"},{status:503});
+    });
+    await v.nodes.botInfo.onclick();
+    assert.equal(v.nodes.botLogin.hidden,true);
+    assert.equal(v.nodes.botControls.hidden,true);
+    assert.match(v.nodes.botStatus.textContent,/chưa cấu hình/);
+    assert.equal(calls[0].options.body,undefined);
+    assert.equal(calls[0].options.headers,undefined);
+});
+
+test("opted-in photo comes from the confirmed sample and goes only to the same-origin endpoint",async()=>{
+    const calls=[];
+    const v=await viewer(undefined,async(url,{body})=>{
+        calls.push({url,body});
+        if (!body) return Response.json({code:"unauthorized"},{status:401});
+        if (JSON.parse(body.get("event")).kind==="verify") return Response.json({code:"ready",recipient:"group"});
+        return Response.json({code:"sent_photo"});
+    });
+    await v.nodes.botInfo.onclick();
+    assert.equal(v.nodes.botLogin.hidden,false);
+    v.nodes.operatorKey.value="cr_"+"a".repeat(43);
+    await v.nodes.connectBot.onclick();
+    v.nodes.botAuto.checked=true;
+    v.nodes.botAuto.onchange();
+    v.nodes.botPhoto.checked=true;
+    v.nodes.botPhoto.onchange();
+    v.center.observe(decision(0),"video",()=>{});
+    v.center.observe(decision(1,"repeated"),"video",()=>{});
+    await v.frames[1](new Blob(["confirmed"],{type:"image/jpeg"}));
+    await v.frames[0](new Blob(["old"]));
+    assert.equal(calls.length,3);
+    assert.ok(calls.every(c=>c.url==="/api/telegram"));
+    assert.equal(await calls[2].body.get("photo").text(),"confirmed");
+    assert.equal(JSON.parse(calls[2].body.get("event")).sharePhoto,true);
 });

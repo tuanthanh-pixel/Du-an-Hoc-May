@@ -39,11 +39,12 @@ def viewer():
     html = "\n".join(line for line in html.splitlines() if 'data-mode="rtsp"' not in line)
     html = html.replace('<body>', '<body data-device="browser">')
     html = html.replace('<script src="/app.js"', '<script src="/client.js" defer></script>\n  <script src="/app.js"')
-    html = html.replace("E11b", "E12").replace("Đang chuẩn bị ảnh mẫu…", "Đang mở ứng dụng…")
+    html = html.replace("E11b", "E12b").replace("Đang chuẩn bị ảnh mẫu…", "Đang mở ứng dụng…")
     html = html.replace(" Chọn OpenCV trước khi mở tệp để xét lần lượt từng giây.", "")
     html = html.replace("Máy chủ chỉ dùng nguồn RTSP do người chạy cấu hình. Hướng dẫn cài đặt nằm trong docs/e9.md.",
                         "Mô hình chạy ngay trong trình duyệt. Lần đầu cần tải khoảng 34 MiB. "
-                        "Ảnh và video bạn chọn không được gửi lên máy chủ. Đóng trang sẽ dừng phân tích.")
+                        "Telegram chỉ nhận thông tin khi người vận hành bật gửi thật. "
+                        "Gửi ảnh cần bật riêng. Đóng trang sẽ dừng phân tích.")
     html = html.replace('<div id="stage">', '<div id="stage"><div class="forest" aria-hidden="true"></div>')
     return html.encode()
 

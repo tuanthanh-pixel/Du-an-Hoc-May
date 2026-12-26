@@ -76,8 +76,115 @@ function savedEvents(db,operation,event) {
     });
 }
 
+const deliveryLabels={
+    simulation_only:"Mô phỏng", sent:"Đã gửi Telegram", sent_photo:"Đã gửi Telegram kèm ảnh",
+    limited:"Đã chặn gửi trùng hoặc đang chờ 30 giây", rejected:"Telegram từ chối. Kiểm tra bot và quyền gửi",
+    unknown:"Chưa xác nhận được kết quả. Kiểm tra Telegram", unauthorized:"Mã vận hành không hợp lệ",
+    unconfigured:"Chưa cấu hình bot trên Cloudflare", storage:"Lỗi chống trùng. Đã dừng gửi",
+    invalid:"Dữ liệu không hợp lệ", size:"Ảnh quá lớn", failed:"Không gửi được thông báo"
+};
+
+function mountTelegram(byId) {
+    const info=byId("botInfo"), login=byId("botLogin"), controls=byId("botControls");
+    const key=byId("operatorKey"), auto=byId("botAuto"), photo=byId("botPhoto");
+    const connect=byId("connectBot"), test=byId("botTest");
+    const status=message=>{ byId("botStatus").textContent=message; };
+    const available=window.location?.origin==="https://canh-rung.pages.dev";
+    let session=null;
+    async function request(code,event,jpeg) {
+        try {
+            const body=new FormData();
+            body.set("event",JSON.stringify(event));
+            if (jpeg) body.set("photo",jpeg,"canh-rung.jpg");
+            const response=await fetch("/api/telegram",{method:"POST",body,redirect:"error",
+                headers:{Authorization:"Bearer "+code},signal:AbortSignal.timeout(15000)});
+            const result=await response.json();
+            if (response.ok && ["ready","sent","sent_photo"].includes(result.code)) return result;
+            return {code:!response.ok && Object.hasOwn(deliveryLabels,result.code) ? result.code : "failed"};
+        } catch { return {code:"unknown"}; }
+    }
+    function update() {
+        const live=session && auto.checked;
+        info.textContent=live ? (photo.checked?"Telegram · Gửi kèm ảnh":"Telegram · Gửi chữ") :
+            session?"Telegram · Đã kết nối":"Telegram · Mô phỏng";
+        info.className=live?"live":"";
+        photo.disabled=!live;
+        if (!live) photo.checked=false;
+        login.hidden=!available || !!session;
+        controls.hidden=!session;
+    }
+    function disconnect() {
+        session=null;
+        auto.checked=false;
+        key.value="";
+        update();
+        status("Mô phỏng trên thiết bị. Không tự động gửi tin hoặc ảnh.");
+    }
+    disconnect();
+    byId("botDialog").onclose=()=>{ key.value=""; };
+    byId("botInfo").onclick=async()=>{
+        byId("botDialog").showModal();
+        if (!available || session) return;
+        login.hidden=true;
+        status("Đang kiểm tra cấu hình…");
+        try {
+            const res=await fetch("/api/telegram",{method:"POST",redirect:"error",signal:AbortSignal.timeout(6000)});
+            if (session) return;
+            const {code}=await res.json();
+            login.hidden=code!=="unauthorized";
+            status(!login.hidden?"Mô phỏng trên thiết bị. Chỉ người vận hành mới được bật gửi thật.":
+                code==="unconfigured"?"Đang mô phỏng. Quản trị viên chưa cấu hình bot trên Cloudflare.":
+                "Chưa kết nối được máy chủ. Đang mô phỏng.");
+        } catch { status("Chưa kết nối được máy chủ. Đang mô phỏng."); }
+    };
+    byId("disconnectBot").onclick=disconnect;
+    auto.onchange=photo.onchange=()=>{
+        update();
+        status(auto.checked?"Đang bật gửi thật cho video và webcam.":"Đã tắt gửi tự động.");
+    };
+    connect.onclick=async()=>{
+        const code=key.value.trim();
+        key.value="";
+        if (!/^cr_[\w-]{43}$/.test(code)) return status("Cần mã vận hành bắt đầu bằng cr_. Không nhập token bot.");
+        connect.disabled=true;
+        status("Đang kiểm tra mã vận hành…");
+        const result=await request(code,{kind:"verify"});
+        connect.disabled=false;
+        if (result.code!=="ready") return status(deliveryLabels[result.code]+".");
+        session={code};
+        byId("botRecipient").textContent="Nơi nhận · "+result.recipient;
+        status("Đã xác thực. Gửi tự động đang tắt.");
+        update();
+    };
+    test.onclick=async()=>{
+        const owner=session;
+        if (!owner || !confirm("Gửi một tin thử thật đến nơi nhận hiển thị trên Telegram?")) return;
+        test.disabled=true;
+        status("Đang gửi tin thử…");
+        const result=await request(owner.code,{kind:"test",id:crypto.randomUUID()});
+        test.disabled=false;
+        if (owner===session) status(deliveryLabels[result.code]+".");
+    };
+    // Snapshot consent at detection and check it again after asynchronous JPEG encoding.
+    return ()=>{
+        if (!session || !auto.checked) return null;
+        const owner=session, includePhoto=photo.checked;
+        return async event=>{
+            if (session!==owner || !auto.checked) return "simulation_only";
+            const jpeg=includePhoto && photo.checked && event.photo;
+            const boxes=event.boxes.slice(0,4).map(({class:label,confidence,beta_u,fp_risk})=>
+                ({class:label,confidence,beta_u,fp_risk}));
+            const result=await request(owner.code,{kind:"alert",id:event.id,origin:event.origin,
+                score:event.score,boxes,sharePhoto:!!jpeg},jpeg);
+            if (result.code==="unauthorized" && session===owner) disconnect();
+            return result.code;
+        };
+    };
+}
+
 function mountAlarms() {
     const byId=id=>document.getElementById(id);
+    const prepareSend=mountTelegram(byId);
     const episodes=new AlertEpisodes();
     const origins={video:"Video",webcam:"Webcam",rtsp:"Camera RTSP",image:"Ảnh"};
     const levels={initial:"Cảnh báo ban đầu",repeated:"Cảnh báo lặp lại",image:"Cảnh báo từ ảnh"};
@@ -134,12 +241,12 @@ function mountAlarms() {
             photo.src=detailURL;
             download.onclick=()=>save(event.photo,"CanhRung-"+event.timestamp+".jpg");
         }
-        byId("previewKind").textContent=event.notify?"Telegram · Bản xem trước":"Chi tiết nhận diện";
+        byId("previewKind").textContent=event.notify?"Telegram · Chi tiết":"Chi tiết nhận diện";
         byId("previewText").textContent=eventCaption(event);
         byId("eventNotice").textContent=event.demo?"Số liệu minh họa. Không lưu sự kiện hoặc gửi tin nhắn.":
-            event.notify?"Mô phỏng trên thiết bị. Không có tin nhắn nào được gửi.":
+            event.notify?deliveryLabels[event.delivery || "simulation_only"]+".":
             event.level==="repeated"?"Đã gộp thông báo trong thời gian chờ 30 giây.":
-            "Chỉ cảnh báo lặp lại mới tạo thông báo mô phỏng.";
+            "Chỉ cảnh báo lặp lại mới tạo thông báo.";
         dialog.showModal();
     }
     dialog.onclose=()=>{
@@ -149,7 +256,6 @@ function mountAlarms() {
         byId("downloadEvent").onclick=null;
     };
     byId("closeEvent").onclick=()=>dialog.close();
-    byId("botInfo").onclick=()=>byId("botDialog").showModal();
     byId("closeBot").onclick=()=>byId("botDialog").close();
     byId("tryAlarm").onclick=()=>{
         chime();
@@ -175,7 +281,8 @@ function mountAlarms() {
                 button.append(thumb);
             }
             const info=document.createElement("span"), title=document.createElement("strong");
-            title.textContent=levels[event.level]+(event.notify?" · Mô phỏng":"");
+            title.textContent=levels[event.level]+(event.notify?" · "+(event.pending?"Đang xử lý":
+                deliveryLabels[event.delivery || "simulation_only"]):"");
             const source=document.createElement("small");
             source.textContent=[event.source,event.sample,event.persisted?"Đã lưu":""].filter(Boolean).join(" · ");
             const time=document.createElement("time");
@@ -187,7 +294,8 @@ function mountAlarms() {
         }
     }
     byId("exportEvents").onclick=()=>{
-        const entries=records.map(({photo,pending,...rest})=>({...rest,has_photo:!!photo,delivery:"simulation_only"}));
+        const entries=records.map(({photo,pending,...rest})=>({...rest,has_photo:!!photo,
+            delivery:pending?"pending":rest.delivery || (rest.notify?"simulation_only":"none")}));
         save(new Blob([JSON.stringify(entries,null,2)],{type:"application/json"}),"E12-su-kien.json");
     };
     keep.onchange=()=>storage(keep.checked?"Lưu tối đa 30 sự kiện mới kèm ảnh trong trình duyệt này.":
@@ -239,19 +347,23 @@ function mountAlarms() {
         };
         current=event;
         records=[event,...records.filter(e=>e.id!==event.id)].slice(0,30);
+        const send=action.notify && prepareSend();
         if (action.notify) {
-            hint("Đã tạo bản xem trước Telegram. Chọn sự kiện để xem ảnh.");
+            hint(send?"Đang gửi cảnh báo Telegram…":"Đã tạo bản xem trước Telegram. Chọn sự kiện để xem ảnh.");
             chime();
         } else if (action.level==="repeated") hint("Đã ghi nhận sự kiện. Đang trong thời gian chờ 30 giây.");
         else hint("Đã ghi nhận cảnh báo. Chọn sự kiện để xem chi tiết.");
         render();
         const persist=keep.checked && db;
         const canvas=document.createElement("canvas");
-        function finish(photo) {
+        async function finish(photo) {
+            if (!records.includes(event)) return;
+            event.photo=photo;
+            event.delivery=send ? await send(event) : action.notify?"simulation_only":"none";
             if (!records.includes(event)) return;
             event.pending=false;
-            event.photo=photo;
-            if (!photo) hint("Đã ghi nhận sự kiện nhưng không tạo được ảnh minh chứng.");
+            if (send) hint(deliveryLabels[event.delivery]+".");
+            else if (!photo) hint("Đã ghi nhận sự kiện nhưng không tạo được ảnh minh chứng.");
             render();
             if (persist) queue("save",event);
         }
