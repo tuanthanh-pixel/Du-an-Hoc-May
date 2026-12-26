@@ -161,7 +161,9 @@ function mountTelegram(byId) {
         if (!owner || !confirm("Gửi một tin thử thật đến nơi nhận hiển thị trên Telegram?")) return;
         test.disabled=true;
         status("Đang gửi tin thử…");
+        const complete=window.e13?.beginRequest("test",false);
         const result=await request(owner.code,{kind:"test",id:crypto.randomUUID()});
+        complete?.(result.code);
         test.disabled=false;
         if (owner===session) status(deliveryLabels[result.code]+".");
     };
@@ -169,13 +171,15 @@ function mountTelegram(byId) {
     return ()=>{
         if (!session || !auto.checked) return null;
         const owner=session, includePhoto=photo.checked;
-        return async event=>{
+        return async (event,measurement)=>{
             if (session!==owner || !auto.checked) return "simulation_only";
             const jpeg=includePhoto && photo.checked && event.photo;
             const boxes=event.boxes.slice(0,4).map(({class:label,confidence,beta_u,fp_risk})=>
                 ({class:label,confidence,beta_u,fp_risk}));
+            const complete=window.e13?.beginRequest("alert",!!jpeg,measurement);
             const result=await request(owner.code,{kind:"alert",id:event.id,origin:event.origin,
                 score:event.score,boxes,sharePhoto:!!jpeg},jpeg);
+            complete?.(result.code);
             if (result.code==="unauthorized" && session===owner) disconnect();
             return result.code;
         };
@@ -334,7 +338,7 @@ function mountAlarms() {
         render();
     }).catch(()=>storage("Không có bộ nhớ lâu dài. Lịch sử chỉ tồn tại trong thẻ này."));
 
-    function observe(result,mode,paint) {
+    function observe(result,mode,paint,measurement) {
         const action=episodes.observe(result,performance.now());
         if (!action || (!action.fresh && !current)) return;
         const now=Date.now();
@@ -348,6 +352,7 @@ function mountAlarms() {
         current=event;
         records=[event,...records.filter(e=>e.id!==event.id)].slice(0,30);
         const send=action.notify && prepareSend();
+        window.e13?.episode(measurement,action,!!send);
         if (action.notify) {
             hint(send?"Đang gửi cảnh báo Telegram…":"Đã tạo bản xem trước Telegram. Chọn sự kiện để xem ảnh.");
             chime();
@@ -357,9 +362,13 @@ function mountAlarms() {
         const persist=keep.checked && db;
         const canvas=document.createElement("canvas");
         async function finish(photo) {
-            if (!records.includes(event)) return;
+            if (!records.includes(event)) {
+                if (send) window.e13?.finish(measurement,"cancelled");
+                return;
+            }
             event.photo=photo;
-            event.delivery=send ? await send(event) : action.notify?"simulation_only":"none";
+            event.delivery=send ? await send(event,measurement) : action.notify?"simulation_only":"none";
+            if (send) window.e13?.finish(measurement,event.delivery);
             if (!records.includes(event)) return;
             event.pending=false;
             if (send) hint(deliveryLabels[event.delivery]+".");

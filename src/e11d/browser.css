@@ -11,3 +11,10 @@
 .check .actions { padding:16px 0 }
 .check a { color:var(--green) }
 .check pre { white-space:pre-wrap; overflow-wrap:anywhere }
+#bench { margin-bottom:20px; padding:16px 20px; border-top:3px solid var(--green) }
+#bench .row { flex-wrap:wrap }
+#benchDownload { background:var(--green); color:white }
+#bench small { display:block; color:var(--muted) }
+.bench-values { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:12px 0 }
+.bench-values strong { font-size:20px; color:var(--green) }
+@media(max-width:740px){ .bench-values { grid-template-columns:1fr 1fr } }

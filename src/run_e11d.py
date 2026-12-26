@@ -38,8 +38,9 @@ def viewer():
     html = (UI / "index.html").read_text(encoding="utf-8")
     html = "\n".join(line for line in html.splitlines() if 'data-mode="rtsp"' not in line)
     html = html.replace('<body>', '<body data-device="browser">')
-    html = html.replace('<script src="/app.js"', '<script src="/client.js" defer></script>\n  <script src="/app.js"')
-    html = html.replace("E11b", "E12b").replace("Đang chuẩn bị ảnh mẫu…", "Đang mở ứng dụng…")
+    html = html.replace('<script src="/app.js"', '<script src="/client.js" defer></script>\n'
+                        '  <script src="/e13.js" defer></script>\n  <script src="/app.js"')
+    html = html.replace("E11b", "E13").replace("Đang chuẩn bị ảnh mẫu…", "Đang mở ứng dụng…")
     html = html.replace(" Chọn OpenCV trước khi mở tệp để xét lần lượt từng giây.", "")
     html = html.replace("Máy chủ chỉ dùng nguồn RTSP do người chạy cấu hình. Hướng dẫn cài đặt nằm trong docs/e9.md.",
                         "Mô hình chạy ngay trong trình duyệt. Lần đầu cần tải khoảng 34 MiB. "
@@ -64,7 +65,7 @@ def build(inputs, site=SITE):
     files = {MODEL: model, "config.json": json.dumps(config).encode(), "index.html": viewer(),
              "_headers": ("/*\n" + "".join(f"  {k}: {v}\n" for k, v in HEADERS.items())).encode()}
     for folder, names in ((UI, ("app.js", "temporal.js", "style.css", "events.js", "events.css")),
-                          (WEB, ("detector.mjs", "runtime.mjs", "worker.mjs", "client.js", "forest.svg", "NOTICE.txt")),
+                          (WEB, ("detector.mjs", "runtime.mjs", "worker.mjs", "client.js", "e13.js", "forest.svg", "NOTICE.txt")),
                           (ORT / "dist", RUNTIME)):
         files.update({name: (folder / name).read_bytes() for name in names})
     files["style.css"] += b"\n" + (WEB / "browser.css").read_bytes()

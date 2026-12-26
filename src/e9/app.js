@@ -134,6 +134,7 @@ function render(result, waiting="Chờ dữ liệu") {
 
 function stop() {
     generation++;
+    window.e13?.segment();
     alerts.reset();
     window.alertCenter?.reset();
     closePlayer?.();
@@ -204,6 +205,7 @@ function log(result) {
 
 // Serialize requests even when the user changes sources during the first model load.
 function submit(id, blob, time="", seconds=performance.now()/1000, version=revision) {
+    const started=blob?.captureStart ?? performance.now();
     const valid = ()=>id===generation && version===revision;
     const run = async () => {
         if (!valid()) { blob?.bitmap?.close(); return; }
@@ -235,7 +237,8 @@ function submit(id, blob, time="", seconds=performance.now()/1000, version=revis
         if (mode!=="image") Object.assign(result, alerts.observe(result.decision,seconds));
         render(result);
         if (mode!=="image") log(result);
-        window.alertCenter?.observe(result,mode,canvas=>draw(canvas,true));
+        const measurement=window.e13?.sample(result,mode,started);
+        window.alertCenter?.observe(result,mode,canvas=>draw(canvas,true),measurement);
     };
     chain = chain.then(run).catch(e=>{ if (valid()) failure(id,e); });
     return chain;
@@ -267,8 +270,9 @@ function sampler(source) {
     buf.height = Math.max(1,Math.round(source.videoHeight*ratio));
     const ctx = buf.getContext("2d");
     return ()=>{
+        const captureStart=performance.now();
         ctx.drawImage(source,0,0,buf.width,buf.height);
-        if (browserAI) return createImageBitmap(buf).then(bitmap=>({bitmap}));
+        if (browserAI) return createImageBitmap(buf).then(bitmap=>({bitmap,captureStart}));
         return new Promise(resolve=>buf.toBlob(resolve,"image/png"));
     };
 }
@@ -309,6 +313,7 @@ function playClip(id,file,project) {
     }
     function clearSample() {
         revision++;
+        window.e13?.segment();
         window.alertCenter?.reset();
         last = -Infinity;
         alerts.reset();

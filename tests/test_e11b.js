@@ -119,6 +119,24 @@ test("E11d processes video and webcam frames on device, closes the camera on sto
     assert.equal(sockets.length,0);
 });
 
+test("E13 records browser captures and isolates samples after seeking",async()=>{
+    const {context,elements,tick}=await demo({predict:async ()=>({
+        decision:"review",boxes:[],background_risk:.9,alert_score_threshold:.69,device:"wasm",elapsed_ms:2
+    })});
+    const bench=context.window.e13=require("../src/e11d/e13.js").createBench(()=>performance.now(),()=>{});
+    const {player}=elements;
+    player.onloadeddata();
+    await new Promise(resolve=>setImmediate(resolve));
+    player.currentTime=1.2;
+    await tick();
+    player.currentTime=7;
+    player.onseeking();
+    await player.onseeked();
+    const {samples}=bench.snapshot();
+    assert.deepEqual(samples.map(s=>[s.source_s,s.segment]),[[0,0],[1.2,0],[7,1]]);
+    assert.ok(samples.every(s=>s.device==="wasm" && s.processing_ms>=0));
+});
+
 test("continuous playback, pause, seek, stale response rejection and stop", async ()=>{
     const {elements,context,run,predict,tick} = await demo();
     const {player,scene,play,seek,stop,status} = elements;

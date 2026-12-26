@@ -82,7 +82,7 @@ async function viewer(indexedDB=new IDBFactory(),fetch=()=>{throw Error("Unexpec
     });
     vm.runInContext(fs.readFileSync("src/e9/events.js","utf8"),context);
     await until(()=>!nodes.keepEvents.disabled);
-    return {nodes,frames,urls,beeps:()=>beeps,center:context.window.alertCenter};
+    return {nodes,frames,urls,beeps:()=>beeps,center:context.window.alertCenter,window:context.window};
 }
 
 test("demo is local, respects mute and never enters the event history",async()=>{
@@ -228,4 +228,35 @@ test("opted-in photo comes from the confirmed sample and goes only to the same-o
     assert.ok(calls.every(c=>c.url==="/api/telegram"));
     assert.equal(await calls[2].body.get("photo").text(),"confirmed");
     assert.equal(JSON.parse(calls[2].body.get("event")).sharePhoto,true);
+});
+
+test("E13 times the actual send path without exporting credentials or images",async()=>{
+    let now=0;
+    const v=await viewer(undefined,async(url,{body})=>{
+        const {kind}=JSON.parse(body.get("event"));
+        if (kind==="verify") return Response.json({code:"ready",recipient:"private group"});
+        now+=200;
+        return Response.json({code:kind==="test"?"limited":"sent_photo"},{status:kind==="test"?429:200});
+    });
+    const bench=v.window.e13=require("../src/e11d/e13.js").createBench(()=>now,()=>{});
+    v.nodes.operatorKey.value="cr_"+"a".repeat(43);
+    await v.nodes.connectBot.onclick();
+    assert.equal(bench.snapshot().requests.length,0);
+    await v.nodes.botTest.onclick();
+    v.nodes.botAuto.checked=true;
+    v.nodes.botAuto.onchange();
+    v.nodes.botPhoto.checked=true;
+    const result={...decision(1,"repeated"),elapsed_ms:40,device:"webgpu"};
+    now=300;
+    const sample=bench.sample(result,"video",200);
+    v.center.observe(result,"video",()=>{},sample);
+    assert.equal(sample.notification,"encoding");
+    now=330;
+    await v.frames.shift()(new Blob(["private jpeg"],{type:"image/jpeg"}));
+    const data=bench.snapshot();
+    assert.equal(sample.notification,"sent_photo");
+    assert.equal(data.requests[0].status,"limited");
+    assert.equal(data.requests[1].request_ms,200);
+    assert.equal(data.requests[1].capture_to_response_ms,330);
+    assert.doesNotMatch(JSON.stringify(data),/private|cr_|example.mp4|boxes|Bearer/);
 });

@@ -260,6 +260,7 @@ E11c_results.zip
 E11c_smoke.zip
 node_modules/
 E11d_results*.json
+E13_results*.json
 .wrangler/
 /*.mp4
 /*.webm

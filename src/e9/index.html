@@ -40,6 +40,20 @@
       </nav>
     </div>
     <div id="error" role="alert" hidden></div>
+    <section id="bench" class="card" aria-labelledby="benchTitle" hidden>
+      <div class="row">
+        <h2 id="benchTitle">E13 · Đo hiệu năng</h2>
+        <button type="button" id="benchDownload" disabled>Tải E13_results.json</button>
+      </div>
+      <div class="bench-values">
+        <div><small>Mẫu đã phân tích</small><strong id="benchCount">0</strong></div>
+        <div><small>Xử lý mẫu gần nhất</small><strong id="benchLast">—</strong></div>
+        <div><small>Phản hồi gửi Telegram</small><strong id="benchSent">0 / 0</strong></div>
+        <div><small>Bị chặn do chờ hoặc trùng</small><strong id="benchBlocked">0</strong></div>
+      </div>
+      <small id="benchHint">Mở video hoặc webcam để đo. Giữ thẻ ở phía trước. Tải báo cáo trước khi làm mới trang.</small>
+      <small>Chỉ lưu số liệu trong thẻ, tối đa 1.800 mẫu. Không tự gửi tin thử. Tệp tải xuống không chứa ảnh, tên tệp hay mã vận hành.</small>
+    </section>
     <div class="layout">
       <div class="left">
         <section class="card viewer" id="drop">
