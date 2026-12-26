@@ -52,5 +52,8 @@ window.browserAI = (()=>{
             throw error;
         } finally { busy=false; }
     }
-    return {predict};
+    // Use the same decoded RGB values as cv2.imread, independent of the display profile.
+    const decodeOptions=Object.freeze({colorSpaceConversion:"none"});
+    const decodeImage=blob=>createImageBitmap(blob,decodeOptions);
+    return {predict,decodeImage,decodeOptions};
 })();

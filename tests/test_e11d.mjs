@@ -73,6 +73,27 @@ test("validation catches missing boxes and threshold crossings",()=>{
     assert.equal(summary([{actual,...diff}]).decisions_matched,0);
 });
 
+test("median handles even, odd and cancelled runs",()=>{
+    const row=ms=>({actual:{device:"webgpu",elapsed_ms:ms},issues:[]});
+    assert.equal(summary([]).median_ms,null);
+    assert.equal(summary([100,60,62,50].map(row)).median_ms,61);
+    assert.equal(summary([100,60,50].map(row)).median_ms,60);
+});
+
+test("still images ignore display profiles and record the actual decode options",async()=>{
+    const input={type:"image/jpeg"};
+    const ctx=vm.createContext({
+        window:{}, location:{search:""}, URLSearchParams,
+        document:{createElement:()=>({getContext:()=>({})})},
+        createImageBitmap:(blob,options)=>({blob,options})
+    });
+    vm.runInContext(read("src/e11d/client.js"),ctx);
+    const {blob,options}=await ctx.window.browserAI.decodeImage(input);
+    assert.equal(blob,input);
+    assert.equal(options.colorSpaceConversion,"none");
+    assert.equal(options,ctx.window.browserAI.decodeOptions);
+});
+
 test("worker transfer, GPU failure fallback and retry on the same image",async()=>{
     const workers=[], badge={};
     const ctx=vm.createContext({

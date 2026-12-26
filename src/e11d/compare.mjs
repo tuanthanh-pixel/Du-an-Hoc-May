@@ -27,7 +27,8 @@ export function summary(rows) {
         const device=row.actual.device;
         counts[device]=(counts[device] || 0)+1;
     }
+    const mid=Math.floor(times.length/2);
     return {images:rows.length, devices:counts, passed:rows.filter(r=>!r.issues.length).length,
         decisions_matched:rows.filter(r=>!r.issues.includes("decision")).length,
-        median_ms:times.length ? times[Math.floor(times.length/2)] : null};
+        median_ms:times.length ? (times[mid]+times[Math.floor((times.length-1)/2)])/2 : null};
 }

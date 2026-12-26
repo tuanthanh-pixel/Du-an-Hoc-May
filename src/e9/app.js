@@ -208,7 +208,7 @@ function submit(id, blob, time="", seconds=performance.now()/1000, version=revis
         if (!blob || blob.size>16*1024*1024) throw Error("Chọn ảnh nhỏ hơn 16 MB.");
         let result, next;
         if (browserAI) {
-            next = blob.bitmap || await createImageBitmap(blob);
+            next = blob.bitmap || await browserAI.decodeImage(blob);
             if (!valid()) { next.close(); return; }
             try { result = await browserAI.predict(next); }
             catch (error) { next.close(); throw error; }
@@ -246,7 +246,7 @@ async function openImage(name,file) {
         const blob = file || await fetch(sampleURL(name)).then(r=>r.blob());
         if (id!==generation) return;
         if (!file) {
-            const preview = await createImageBitmap(blob);
+            const preview = browserAI ? await browserAI.decodeImage(blob) : await createImageBitmap(blob);
             if (id!==generation) { preview.close(); return; }
             image=preview;
             $("scene").hidden=false;

@@ -15,13 +15,15 @@ async function check(quick) {
     $("save").hidden=true;
     $("details").textContent="";
     $("progress").value=0;
-    const report={mode:quick?"quick":"validation", preference:wasm?"wasm":"auto", rows:[]};
+    const report={mode:quick?"quick":"validation", preference:wasm?"wasm":"auto",
+        decode:window.browserAI.decodeOptions, rows:[]};
     try {
         const config = await fetch("/config.json").then(r=>r.json());
         report.model_sha256=config.sha256;
         const {rows,limits}=await fetch("/expected.json").then(r=>r.json());
-        const selected=quick ? rows.filter(r=>r.reason==="demo" || ["WEB08127.jpg","WEB00139.jpg"].includes(r.image)) : rows;
-        if (selected.length!==(quick?6:128)) throw Error("Thiếu dữ liệu E11c.");
+        const probes=["WEB08127.jpg","WEB00139.jpg","WEB04973.jpg","WEB06028.jpg"];
+        const selected=quick ? rows.filter(r=>r.reason==="demo" || probes.includes(r.image)) : rows;
+        if (selected.length!==(quick?8:128)) throw Error("Thiếu dữ liệu E11c.");
         $("progress").max=selected.length;
         for (const {image,pt} of selected) {
             if (cancelled) break;
@@ -29,7 +31,7 @@ async function check(quick) {
             const start=performance.now();
             const response=await fetch("/samples/"+encodeURIComponent(image));
             if (!response.ok) throw Error("Thiếu ảnh "+image);
-            const bitmap=await createImageBitmap(await response.blob());
+            const bitmap=await window.browserAI.decodeImage(await response.blob());
             let actual;
             try { actual=await window.browserAI.predict(bitmap); }
             finally { bitmap.close(); }
@@ -53,7 +55,7 @@ async function check(quick) {
         report.summary=summary(report.rows);
         const link=$("save");
         if (link.href) URL.revokeObjectURL(link.href);
-        link.download="E11d_results_"+report.preference+(quick?"_quick":"")+(report.complete?"":"_partial")+".json";
+        link.download="E11d_results_"+report.preference+"_rgb"+(quick?"_quick":"")+(report.complete?"":"_partial")+".json";
         link.textContent="Tải "+link.download;
         link.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:"application/json"}));
         link.hidden=false;
