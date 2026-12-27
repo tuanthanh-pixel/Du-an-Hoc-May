@@ -134,7 +134,9 @@ def create_app(detector):
     camera_lock = asyncio.Lock()
     video_lock = asyncio.Lock()
     busy = asyncio.Lock()
-    samples = [name for name in SAMPLES if (EXAMPLES / name).is_file()]
+    # Keep the four handoff images separate from the evaluation split.
+    examples = EXAMPLES if EXAMPLES.is_dir() else ROOT / "runs/e16/samples"
+    samples = [name for name in SAMPLES if (examples / name).is_file()]
 
     @app.middleware("http")
     async def local_only(request: Request, call_next):
@@ -159,7 +161,7 @@ def create_app(detector):
     def sample(name: str):
         if name not in samples:
             raise HTTPException(404)
-        return FileResponse(EXAMPLES / name)
+        return FileResponse(examples / name)
 
     @app.get("/api/clip/{name}")
     def clip(name: str, request: Request):

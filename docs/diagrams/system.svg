@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Canh Rừng xử lý dữ liệu ở đâu?</title>
+  <desc id="desc">Nhánh cục bộ dùng FastAPI và PyTorch. Cloudflare Pages cung cấp web và ONNX để suy luận trong thẻ. Khi người dùng bật gửi, Pages Function kiểm tra D1 rồi gọi Telegram.</desc>
+  <rect width="1200" height="800" fill="#F5F8F6"/>
+  <g font-family="Arial, sans-serif">
+    <text x="48" y="41" font-size="16" fill="#006D58" font-weight="bold">CANH RỪNG     /     E16     /     02</text>
+    <text x="48" y="92" font-size="37" fill="#13312F" font-weight="bold">Canh Rừng xử lý dữ liệu ở đâu?</text>
+    <path d="M48 115 H1152" fill="none" stroke="#C9DAD4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="48" y="143" width="330" height="156" rx="15" fill="#FFFFFF" stroke="#C3D4D0" stroke-width="1.5"/>
+    <text x="70" y="174" font-size="15" fill="#006D58" font-weight="bold">01A    LOCALHOST</text>
+    <text x="70" y="208" font-size="24" fill="#13312F" font-weight="bold">Nguồn cục bộ</text>
+    <text x="70" y="240" font-size="18" fill="#34524D">Ảnh, video, webcam</text>
+    <text x="70" y="267" font-size="18" fill="#34524D">RTSP do máy chủ cấu hình</text>
+    <rect x="435" y="143" width="330" height="156" rx="15" fill="#E1F3EA" stroke="#9BC9B7" stroke-width="1.5"/>
+    <text x="457" y="174" font-size="15" fill="#006D58" font-weight="bold">MÁY CHẠY PYTHON</text>
+    <text x="457" y="208" font-size="24" fill="#13312F" font-weight="bold">FastAPI và PyTorch</text>
+    <text x="457" y="240" font-size="18" fill="#34524D">Nạp best.pt và hệ số đã khóa.</text>
+    <text x="457" y="267" font-size="18" fill="#34524D">Trả quyết định, hộp và rủi ro.</text>
+    <rect x="822" y="143" width="330" height="156" rx="15" fill="#FFFFFF" stroke="#C3D4D0" stroke-width="1.5"/>
+    <text x="844" y="174" font-size="15" fill="#006D58" font-weight="bold">HIỂN THỊ TẠI MÁY</text>
+    <text x="844" y="208" font-size="24" fill="#13312F" font-weight="bold">Giao diện local</text>
+    <text x="844" y="240" font-size="18" fill="#34524D">Vẽ hộp và theo dõi sự kiện.</text>
+    <text x="844" y="267" font-size="18" fill="#34524D">Không cần kết nối bot.</text>
+    <path d="M378 221H425" fill="none" stroke="#53736C" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M434 221l-9 -6 v12z" fill="#53736C"/>
+    <path d="M765 221H812" fill="none" stroke="#53736C" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M821 221l-9 -6 v12z" fill="#53736C"/>
+    <rect x="48" y="327" width="330" height="177" rx="15" fill="#FFFFFF" stroke="#C3D4D0" stroke-width="1.5"/>
+    <text x="70" y="358" font-size="15" fill="#006D58" font-weight="bold">01B    BẢN WEB</text>
+    <text x="70" y="392" font-size="24" fill="#13312F" font-weight="bold">Cloudflare Pages</text>
+    <text x="70" y="424" font-size="18" fill="#34524D">Phục vụ giao diện, ONNX,</text>
+    <text x="70" y="451" font-size="18" fill="#34524D">thư viện và cấu hình E8/E7b.</text>
+    <text x="70" y="478" font-size="18" fill="#34524D">Ảnh do người dùng chọn tại máy.</text>
+    <rect x="435" y="327" width="330" height="177" rx="15" fill="#E8EFFB" stroke="#B2C6EB" stroke-width="1.5"/>
+    <text x="457" y="358" font-size="15" fill="#285090" font-weight="bold">THẺ TRÌNH DUYỆT</text>
+    <text x="457" y="392" font-size="24" fill="#13312F" font-weight="bold">ONNX Runtime Web</text>
+    <text x="457" y="424" font-size="18" fill="#34524D">Ảnh, video hoặc webcam</text>
+    <text x="457" y="451" font-size="18" fill="#34524D">WebGPU hoặc WASM</text>
+    <text x="457" y="478" font-size="18" fill="#34524D">Suy luận và tính điểm tại máy.</text>
+    <rect x="822" y="327" width="330" height="177" rx="15" fill="#E8EFFB" stroke="#B2C6EB" stroke-width="1.5"/>
+    <text x="844" y="358" font-size="15" fill="#285090" font-weight="bold">THEO DÕI VIDEO</text>
+    <text x="844" y="392" font-size="24" fill="#13312F" font-weight="bold">Cảnh báo theo thời gian</text>
+    <text x="844" y="424" font-size="18" fill="#34524D">Hiện ngay khi E8 báo.</text>
+    <text x="844" y="451" font-size="18" fill="#34524D">Báo lặp khi mẫu hiện tại và ≥ 1</text>
+    <text x="844" y="478" font-size="18" fill="#34524D">trong 2 mẫu trước đều báo.</text>
+    <path d="M378 414H425" fill="none" stroke="#53736C" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M434 414l-9 -6 v12z" fill="#53736C"/>
+    <path d="M765 414H812" fill="none" stroke="#53736C" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M821 414l-9 -6 v12z" fill="#53736C"/>
+    <path d="M987 504V550" fill="none" stroke="#53736C" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M987 559l-6 -9 h12z" fill="#53736C"/>
+    <rect x="822" y="560" width="330" height="153" rx="15" fill="#FFF1DA" stroke="#E9C495" stroke-width="1.5"/>
+    <text x="844" y="591" font-size="15" fill="#914300" font-weight="bold">02    KHI BẬT GỬI THẬT</text>
+    <text x="844" y="625" font-size="24" fill="#13312F" font-weight="bold">Hàng đợi trong thẻ</text>
+    <text x="844" y="657" font-size="18" fill="#34524D">Gửi dữ liệu sự kiện. Ảnh JPEG</text>
+    <text x="844" y="684" font-size="18" fill="#34524D">chỉ đính kèm khi cho phép.</text>
+    <rect x="435" y="560" width="330" height="153" rx="15" fill="#FFFFFF" stroke="#C3D4D0" stroke-width="1.5"/>
+    <text x="457" y="591" font-size="15" fill="#006D58" font-weight="bold">03    PAGES FUNCTION</text>
+    <text x="457" y="625" font-size="24" fill="#13312F" font-weight="bold">API Telegram và D1</text>
+    <text x="457" y="657" font-size="18" fill="#34524D">Kiểm tra mã, chống trùng và</text>
+    <text x="457" y="684" font-size="18" fill="#34524D">giới hạn chung 30 giây.</text>
+    <rect x="48" y="560" width="330" height="153" rx="15" fill="#123E36" stroke="#123E36" stroke-width="1.5"/>
+    <text x="70" y="591" font-size="15" fill="#ACEDCF" font-weight="bold">04    NƠI NHẬN</text>
+    <text x="70" y="625" font-size="24" fill="#FFFFFF" font-weight="bold">Telegram Bot API</text>
+    <text x="70" y="657" font-size="18" fill="#E6F7EF">Chuyển tin đến cuộc trò chuyện</text>
+    <text x="70" y="684" font-size="18" fill="#E6F7EF">được nhóm cấu hình trước.</text>
+    <path d="M822 635H775" fill="none" stroke="#53736C" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M766 635l9 -6 v12z" fill="#53736C"/>
+    <path d="M435 635H388" fill="none" stroke="#53736C" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M379 635l9 -6 v12z" fill="#53736C"/>
+    <path d="M48 737H1152" fill="none" stroke="#C9DAD4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="48" y="774" font-size="18" fill="#13312F" font-weight="bold">Website có thể truy cập liên tục. Khi đóng thẻ, suy luận trên web dừng và tin đang chờ trong thẻ có thể bị hủy.</text>
+  </g>
+</svg>

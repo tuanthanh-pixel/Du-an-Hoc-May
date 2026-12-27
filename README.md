@@ -8,6 +8,8 @@ Dự án nghiên cứu phát hiện khói/lửa rừng từ ảnh hoặc video, 
 
 [Dùng thử trên trình duyệt](https://canh-rung.pages.dev/) · [Kết quả E15 và biểu đồ](reports/e15/README.md) · [Tài liệu](docs/README.md) · [Số liệu gốc](reports/README.md)
 
+**E16 · Bàn giao nhóm** — [Nhận và kiểm tra gói ZIP](docs/handoff.md) · [Sơ đồ mô hình](docs/diagrams/model.svg) · [Sơ đồ hệ thống](docs/diagrams/system.svg) · [Đóng góp và giới hạn của EDL](docs/handoff.md#đọc-kết-quả)
+
 YOLO11n + Beta EDL phát hiện khói và lửa. E8 quyết định cảnh báo theo ảnh. E7b tính rủi ro từng hộp. Trên tập test D-Fire đã lọc, recall cảnh báo đạt 95,91% và tỷ lệ báo giả trên ảnh nền là 2,17%. Website xử lý tại trình duyệt khi mở thẻ và cấp nguồn video.
 
 ## Cài trên máy mới
@@ -38,7 +40,7 @@ npm.cmd ci --prefix src/web/browser --ignore-scripts
 python -m src.deployment.build_site --build-only
 ```
 
-## Cấu trúc sau E15
+## Cấu trúc dự án
 
 | Đường dẫn | Chức năng |
 |---|---|

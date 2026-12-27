@@ -1,9 +1,9 @@
 # Cài Canh Rừng trên máy mới
 
-Các lệnh dưới đây dùng PowerShell, Python 3.10 x64 và Node.js 24 cho phần web. Nếu đã có mã E15, bắt đầu ở thư mục chứa `data.yaml`. Để lấy đúng nhánh từ GitHub vào thư mục mới, chạy
+Các lệnh dưới đây dùng PowerShell, Python 3.10 x64 và Node.js 24 cho phần web. Nếu đã giải nén [gói E16](handoff.md), bắt đầu ở thư mục chứa `data.yaml`. Để lấy mã nguồn từ GitHub vào thư mục mới, chạy
 
 ```powershell
-git clone --branch experiment/e15 https://github.com/tuanthanh-pixel/Du-an-Hoc-May.git
+git clone --branch main https://github.com/tuanthanh-pixel/Du-an-Hoc-May.git
 cd Du-an-Hoc-May
 python --version
 ```

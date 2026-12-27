@@ -8,6 +8,7 @@ Mô hình đang dùng là YOLO11n + Beta EDL. E8 quyết định cảnh báo the
 
 | Công việc | Hướng dẫn |
 |---|---|
+| Nhận bản E16 | [Gói bàn giao và kết luận kỹ thuật](handoff.md) · [Mô hình](diagrams/model.svg) · [Hệ thống](diagrams/system.svg) |
 | Cài trên máy mới | [Chọn môi trường cho báo cáo, demo, huấn luyện hoặc pHash](setup.md) |
 | Hiểu mô hình | [Kiến trúc và đường đi của dữ liệu](model/architecture.md) · [Ý nghĩa độ bất định](model/uncertainty.md) |
 | Chuẩn bị dữ liệu, train lại trên GPU | [Huấn luyện Beta và baseline](model/training.md) |
@@ -79,6 +80,7 @@ Từ 27/12/2026, thư mục làm việc và các tệp lưu trữ được tách
 | `uncertainty_analysis/`, `e7/`, `e8/` | Dự đoán gốc và dữ liệu hiệu chỉnh |
 | `e10/ready20/`, `e11a/`, `e13/` | Video đã rà nhãn, kết quả phát lại và phiên đo thiết bị |
 | `e11c/`, `e11d/site/` | Đầu vào ONNX và trang web đã dựng |
+| `e16/` | ZIP bàn giao riêng cho nhóm và mã SHA-256. Bản đã giải nén có ảnh, video trong `e16/samples/` |
 | `archive/` | Kết quả E8b–E8e, E11e, E12b, E14 và nhật ký E15 |
 | `backups/` | Bản kiểm kê và các bản sao lưu cục bộ. `pre_src.zip`, `pre_src_layout.zip` và `pre_tests_root.zip` ghi lại các mốc trước khi dọn mã nguồn, kiểm thử và thư mục gốc |
 

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Từ một khung hình đến quyết định cảnh báo</title>
+  <desc id="desc">Hai nhánh YOLO và Beta dùng chung đặc trưng. Lọc hộp bằng confidence rồi tính điểm E8 cho ảnh và E7b cho từng hộp.</desc>
+  <rect width="1200" height="800" fill="#F5F8F6"/>
+  <g font-family="Arial, sans-serif">
+    <text x="48" y="41" font-size="16" fill="#006D58" font-weight="bold">CANH RỪNG     /     E16     /     01</text>
+    <text x="48" y="92" font-size="37" fill="#13312F" font-weight="bold">Từ một khung hình đến quyết định cảnh báo</text>
+    <path d="M48 115 H1152" fill="none" stroke="#C9DAD4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="48" y="198" width="280" height="198" rx="15" fill="#123E36" stroke="#123E36" stroke-width="1.5"/>
+    <text x="70" y="229" font-size="15" fill="#ACEDCF" font-weight="bold">01    ĐẦU VÀO</text>
+    <text x="70" y="263" font-size="24" fill="#FFFFFF" font-weight="bold">YOLO11n</text>
+    <text x="70" y="295" font-size="18" fill="#E6F7EF">Ảnh hoặc khung video</text>
+    <text x="70" y="322" font-size="18" fill="#E6F7EF">RGB 640 × 640, chia 255</text>
+    <text x="70" y="349" font-size="18" fill="#E6F7EF">Giữ tỷ lệ và thêm viền</text>
+    <text x="70" y="376" font-size="18" fill="#E6F7EF">Trích đặc trưng đa tỷ lệ</text>
+    <rect x="392" y="144" width="376" height="145" rx="15" fill="#FFFFFF" stroke="#C3D4D0" stroke-width="1.5"/>
+    <text x="414" y="175" font-size="15" fill="#006D58" font-weight="bold">02A    ĐẦU PHÁT HIỆN</text>
+    <text x="414" y="209" font-size="24" fill="#13312F" font-weight="bold">Tọa độ và confidence</text>
+    <text x="414" y="241" font-size="18" fill="#34524D">Hộp, điểm sigmoid cho khói và lửa</text>
+    <text x="414" y="268" font-size="18" fill="#34524D">Confidence dùng để xếp hạng hộp.</text>
+    <rect x="392" y="313" width="376" height="145" rx="15" fill="#E8EFFB" stroke="#B2C6EB" stroke-width="1.5"/>
+    <text x="414" y="344" font-size="15" fill="#285090" font-weight="bold">02B    NHÁNH BETA EDL</text>
+    <text x="414" y="378" font-size="24" fill="#13312F" font-weight="bold">Bằng chứng theo lớp</text>
+    <text x="414" y="410" font-size="18" fill="#34524D">α = 1 + e⁺, β = 1 + e⁻</text>
+    <text x="414" y="437" font-size="18" fill="#34524D">p = α / (α + β), u = 2 / (α + β)</text>
+    <rect x="832" y="192" width="320" height="214" rx="15" fill="#FFFFFF" stroke="#C3D4D0" stroke-width="1.5"/>
+    <text x="854" y="223" font-size="15" fill="#006D58" font-weight="bold">03    LỌC THEO LỚP</text>
+    <text x="854" y="257" font-size="24" fill="#13312F" font-weight="bold">NMS và chọn ứng viên</text>
+    <text x="854" y="289" font-size="18" fill="#34524D">Confidence ≥ 0,001</text>
+    <text x="854" y="316" font-size="18" fill="#34524D">IoU 0,7 · Tối đa 300 hộp</text>
+    <text x="854" y="343" font-size="18" fill="#34524D">Ghép u theo lớp dự đoán.</text>
+    <text x="854" y="370" font-size="18" fill="#34524D">Ứng viên từ confidence 0,01.</text>
+    <path d="M328 297H360V216 M360 297V385" fill="none" stroke="#53736C" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M360 216H382" fill="none" stroke="#53736C" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M391 216l-9 -6 v12z" fill="#53736C"/>
+    <path d="M360 385H382" fill="none" stroke="#53736C" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M391 385l-9 -6 v12z" fill="#53736C"/>
+    <path d="M768 216H800V245H822" fill="none" stroke="#53736C" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M831 245l-9 -6 v12z" fill="#53736C"/>
+    <path d="M768 385H800V352H822" fill="none" stroke="#53736C" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M831 352l-9 -6 v12z" fill="#53736C"/>
+    <path d="M992 406V485H314" fill="none" stroke="#53736C" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M314 485V509" fill="none" stroke="#53736C" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M314 518l-6 -9 h12z" fill="#53736C"/>
+    <path d="M886 485V509" fill="none" stroke="#53736C" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M886 518l-6 -9 h12z" fill="#53736C"/>
+    <rect x="48" y="519" width="532" height="194" rx="15" fill="#E1F3EA" stroke="#9BC9B7" stroke-width="1.5"/>
+    <text x="70" y="550" font-size="15" fill="#006D58" font-weight="bold">04A    E8   /   CẤP ẢNH</text>
+    <text x="70" y="584" font-size="24" fill="#13312F" font-weight="bold">Có cần cảnh báo?</text>
+    <text x="70" y="616" font-size="18" fill="#34524D">Confidence, lớp, ngữ cảnh và log(u) cho ra điểm s.</text>
+    <text x="70" y="643" font-size="18" fill="#34524D">Không có ứng viên → no_candidate</text>
+    <text x="70" y="670" font-size="18" fill="#34524D">s ≥ 0,69508 → alert · Thấp hơn → review</text>
+    <text x="70" y="697" font-size="18" fill="#34524D">Rủi ro ảnh nền = 1 − s khi có ứng viên.</text>
+    <rect x="620" y="519" width="532" height="194" rx="15" fill="#E8EFFB" stroke="#B2C6EB" stroke-width="1.5"/>
+    <text x="642" y="550" font-size="15" fill="#285090" font-weight="bold">04B    E7b   /   CẤP HỘP</text>
+    <text x="642" y="584" font-size="24" fill="#13312F" font-weight="bold">Hộp nào có thể sai?</text>
+    <text x="642" y="616" font-size="18" fill="#34524D">Kết hợp hình học, ngữ cảnh, độ hỗ trợ của</text>
+    <text x="642" y="643" font-size="18" fill="#34524D">các dự đoán trước NMS và log(u).</text>
+    <text x="642" y="670" font-size="18" fill="#34524D">fp_risk ước lượng rủi ro hộp là báo giả.</text>
+    <text x="642" y="697" font-size="18" fill="#34524D">Chỉ hiển thị hộp có confidence ≥ 0,25.</text>
+    <path d="M48 737H1152" fill="none" stroke="#C9DAD4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="48" y="774" font-size="18" fill="#13312F" font-weight="bold">E8 và E7b có vai trò riêng. Ảnh vẫn có thể phát cảnh báo khi chưa có hộp nào đạt ngưỡng hiển thị.</text>
+  </g>
+</svg>

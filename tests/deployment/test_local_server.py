@@ -47,6 +47,19 @@ class TestDemo(unittest.TestCase):
             self.assertEqual(self.client.get(url, headers={"Sec-Fetch-Site": "cross-site"}).status_code, 403)
             self.assertEqual(self.client.get("/api/clip/best.pt").status_code, 404)
 
+    def test_handoff_samples_are_allowlisted_outside_the_validation_split(self):
+        with TemporaryDirectory() as folder, patch.object(local_server, "ROOT", Path(folder)), \
+                patch.object(local_server, "EXAMPLES", Path(folder) / "absent"):
+            samples = Path(folder) / "runs/e16/samples"
+            samples.mkdir(parents=True)
+            name = local_server.SAMPLES[0]
+            (samples / name).write_bytes(self.data)
+            (samples / "private.jpg").write_bytes(self.data)
+            with TestClient(local_server.create_app(self.model), base_url=ORIGIN["Origin"]) as client:
+                self.assertEqual(client.get("/api/info").json()["samples"], [name])
+                self.assertEqual(client.get("/api/sample/" + name).content, self.data)
+                self.assertEqual(client.get("/api/sample/private.jpg").status_code, 404)
+
     def test_origin_and_host(self):
         self.assertEqual(self.client.get("/", headers={"Host": "example.org"}).status_code, 400)
         for headers in ({}, {"Origin": "http://example.org"}):
