@@ -11,7 +11,7 @@ Trang chính đã cập nhật [cơ chế đổi nguồn E14](../deployment/tele
 3. Dùng một video nền rồi một video có khói hoặc lửa rõ, ưu tiên video dài ít nhất 30 giây. Phát ở tốc độ 1×, không tua hoặc tạm dừng, giữ thẻ ở phía trước. Đợi trên 30 giây sau lượt gửi gần nhất, kể cả tin thử hoặc từ thiết bị khác. Nút **Thử cảnh báo** chỉ mô phỏng. **Gửi tin thử** trong hộp thoại Telegram là tin thật, được đo riêng.
 4. Sau mẫu cuối, đợi API phản hồi. Bấm **Tải E13_results.json** trước khi làm mới hoặc đóng trang. Chỉ cần chuyển tệp đó về `runs/E13_results.json`. Tệp không chứa mã vận hành, tên người nhận, tên video, ảnh hay video. Một tệp chứa tối đa 1.800 mẫu và 1.800 yêu cầu gần nhất trong thẻ.
 
-Tổng hợp một phiên từ thư mục gốc bằng `python -m src.run_e13 --session runs/E13_results.json`. Đầu ra là `runs/E13_results.summary.json`. Giữ riêng các lượt chạy khác thiết bị. Mỗi lần đổi nguồn hoặc tua mở một đoạn đo mới. Tệp dùng số thứ tự để đối chiếu với thứ tự phát.
+Tổng hợp một phiên từ thư mục gốc bằng `python -m src.reporting.system_metrics --session runs/E13_results.json`. Đầu ra là `runs/E13_results.summary.json`. Giữ riêng các lượt chạy khác thiết bị. Mỗi lần đổi nguồn hoặc tua mở một đoạn đo mới. Tệp dùng số thứ tự để đối chiếu với thứ tự phát.
 
 ## Ý nghĩa số đo
 
@@ -25,7 +25,7 @@ Tổng hợp một phiên từ thư mục gốc bằng `python -m src.run_e13 --
 Từ thư mục gốc, dùng Python 3.10+, Node 24 và các thư viện trong [hướng dẫn ONNX](../deployment/onnx.md). Không cần PyTorch, GPU hoặc khóa bot để phát lại.
 
 ```powershell
-python -m src.run_e13
+python -m src.reporting.system_metrics
 python -m unittest discover -s tests -p test_e13.py -v
 node --test tests/test_e11b.js tests/test_e11d.mjs tests/test_e12.js tests/test_e12b.mjs tests/test_e13.js
 ```
@@ -37,10 +37,10 @@ Lệnh đầu ghi `runs/e13/replay.json`. So sánh với [báo cáo E13](../../r
 Mở [chế độ đo](https://canh-rung.pages.dev/?e13=1#video), chọn **Tải trước AI**, sau đó phát video. Đợi hết tin chờ rồi tải `E13_results.json`. Lưu tên mới, ví dụ `runs/e13/E13_results_webgpu_new.json`, để giữ nguyên dữ liệu E13.
 
 ```powershell
-python -m src.run_e13 --session runs/e13/E13_results_webgpu_new.json
+python -m src.reporting.system_metrics --session runs/e13/E13_results_webgpu_new.json
 node --test tests/test_e11b.js tests/test_e11d.mjs tests/test_e12.js tests/test_e12b.mjs tests/test_e13.js tests/test_e14.js
 python -m unittest discover -s tests -v
-python -m src.run_e11d --build-only
+python -m src.deployment.build_site --build-only
 ```
 
 Thời gian `preparation.elapsed_ms` đo từ khi yêu cầu tải trước đến khi worker sẵn sàng. Nếu chọn tệp trước khi chuẩn bị xong, thời gian chờ còn lại có thể nằm trong `processing_ms`. Không cộng hai số đo khi chúng chồng nhau. Thời gian từ khung xác nhận tới phản hồi gồm thời gian xếp hàng. Một cảnh báo có thể có hai yêu cầu nếu lần đầu bị giới hạn. So sánh theo mã mẫu khi đếm sự kiện.

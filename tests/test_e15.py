@@ -1,7 +1,7 @@
 import unittest
 
-from src import run_e15 as report
-from src.e8_runtime import load_config
+from src.reporting import generate_report as report
+from src.runtime import load_config
 
 
 class ReportTests(unittest.TestCase):

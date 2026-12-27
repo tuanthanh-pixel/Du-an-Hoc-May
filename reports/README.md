@@ -11,7 +11,7 @@
 | Cảnh báo trên ảnh và đối chứng | [Recall thực đạt, số báo giả và FPR](e15/alerts.csv) | [Validation](e15/validation.png) · [Test đã lọc](e15/test.png) |
 | Video và thời gian phản hồi | [Đo trên hai thiết bị](web/e13/README.md) · [Đổi nguồn](web/e14/README.md) | [534 mẫu video](video/e10/timeline.svg) · [Quy tắc thời gian](video/e11a/comparison.svg) |
 
-Chạy `python -m src.run_e15` từ thư mục gốc để kiểm tra dữ liệu đã khóa và tạo lại ba bảng CSV, ba biểu đồ PNG. Dùng `python -m src.run_e13` để phát lại các quyết định video từ dữ liệu có sẵn. Hai lệnh này không huấn luyện và không gửi Telegram.
+Chạy `python -m src.reporting.generate_report` từ thư mục gốc để kiểm tra dữ liệu đã khóa và tạo lại ba bảng CSV, ba biểu đồ PNG. Dùng `python -m src.reporting.system_metrics` để phát lại các quyết định video từ dữ liệu có sẵn. Hai lệnh này không huấn luyện và không gửi Telegram.
 
 ## Nguồn số liệu
 

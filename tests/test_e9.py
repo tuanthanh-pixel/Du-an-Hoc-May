@@ -10,7 +10,7 @@ import cv2
 import numpy as np
 from fastapi.testclient import TestClient
 
-from src import run_e9
+from src.deployment import local_server
 from src.alert_risk import decide
 
 ORIGIN = {"Origin": "http://127.0.0.1"}
@@ -22,7 +22,7 @@ class TestDemo(unittest.TestCase):
         self.data = cv2.imencode(".png", self.frame)[1].tobytes()
         self.model = Mock(device="cpu", image={"thresholds": {"0.9": .69508}})
         self.model.analyze.return_value = {"decision": "review"}
-        self.client = TestClient(run_e9.create_app(self.model), base_url=ORIGIN["Origin"])
+        self.client = TestClient(local_server.create_app(self.model), base_url=ORIGIN["Origin"])
         self.addCleanup(self.client.close)
 
     def test_local_assets_and_samples(self):
@@ -36,7 +36,7 @@ class TestDemo(unittest.TestCase):
         self.assertEqual(self.client.get("/api/sample/best.pt").status_code, 404)
 
     def test_clip_range_and_allowlist(self):
-        with TemporaryDirectory() as directory, patch.object(run_e9, "ROOT", Path(directory)):
+        with TemporaryDirectory() as directory, patch.object(local_server, "ROOT", Path(directory)):
             (Path(directory) / "demo 1.mp4").write_bytes(b"0123456789")
             (Path(directory) / "best.pt").write_bytes(b"private")
             url = "/api/clip/demo%201.mp4"
@@ -58,24 +58,24 @@ class TestDemo(unittest.TestCase):
         self.model.analyze.assert_called_once_with(self.data)
 
     def test_limits(self):
-        self.model.analyze.side_effect = run_e9.decode
-        with patch.object(run_e9, "MAX_BYTES", 3):
+        self.model.analyze.side_effect = local_server.decode
+        with patch.object(local_server, "MAX_BYTES", 3):
             self.assertEqual(self.client.post("/api/predict", headers=ORIGIN, content=self.data).status_code, 413)
-        with patch.object(run_e9, "MAX_PIXELS", 5):
+        with patch.object(local_server, "MAX_PIXELS", 5):
             for data in (self.data, b"bad", b"", b"\xff\xd8\xff", self.data[:10]):
                 self.assertEqual(self.client.post("/api/predict", headers=ORIGIN, content=data).status_code, 422)
-        np.testing.assert_array_equal(run_e9.decode(self.data), self.frame)
+        np.testing.assert_array_equal(local_server.decode(self.data), self.frame)
 
     def test_reuses_detector_and_preserves_e8_result(self):
         with TemporaryDirectory() as temp:
             path = Path(temp) / "weights.pt"
             path.write_bytes(b"mock")
-            with patch.object(run_e9, "WEIGHTS", path), patch.object(run_e9, "load_config", return_value={}):
+            with patch.object(local_server, "WEIGHTS", path), patch.object(local_server, "load_config", return_value={}):
                 with self.assertRaises(ValueError):
-                    run_e9.Detector("cpu")
-                with patch.object(run_e9, "WEIGHTS_HASH", hashlib.sha256(b"mock").hexdigest()):
-                    detector = run_e9.Detector("cpu")
-        with patch.object(run_e9, "load_detector") as loader, patch.object(run_e9, "predict_frame") as predict:
+                    local_server.Detector("cpu")
+                with patch.object(local_server.runtime, "WEIGHTS_HASH", hashlib.sha256(b"mock").hexdigest()):
+                    detector = local_server.Detector("cpu")
+        with patch.object(local_server, "load_detector") as loader, patch.object(local_server, "predict_frame") as predict:
             predict.side_effect = lambda *args: {"decision": "alert", "boxes": [], "alert_without_visible_box": True}
             for _ in range(2):
                 result = detector.analyze(self.data)
@@ -86,12 +86,12 @@ class TestDemo(unittest.TestCase):
             loader.assert_called_once()
 
     def test_config_validation(self):
-        with TemporaryDirectory() as temp, patch.object(run_e9, "ROOT", Path(temp)):
+        with TemporaryDirectory() as temp, patch.object(local_server, "ROOT", Path(temp)):
             path = Path(temp) / "reports/e8/demo.json"
             path.parent.mkdir(parents=True)
             path.write_text(json.dumps({"policy": "wrong"}), encoding="utf-8")
             with self.assertRaises(ValueError):
-                run_e9.load_config("e8")
+                local_server.load_config("e8")
 
     def test_e8_actions_do_not_depend_on_display_cut(self):
         model = {"method": "confidence", "features": [], "candidate": .01, "thresholds": {"0.9": .2}}
@@ -106,7 +106,7 @@ class TestDemo(unittest.TestCase):
         cap.get.side_effect = {cv2.CAP_PROP_FPS: 23.976, cv2.CAP_PROP_FRAME_COUNT: 325,
                                cv2.CAP_PROP_POS_FRAMES: 0}.__getitem__
         cap.read.return_value = True, np.zeros((900, 1600, 3), np.uint8)
-        with TemporaryDirectory() as tmp, patch.object(run_e9, "ROOT", Path(tmp)), \
+        with TemporaryDirectory() as tmp, patch.object(local_server, "ROOT", Path(tmp)), \
                 patch.object(cv2, "VideoCapture", return_value=cap):
             clip = Path(tmp) / "test.mp4"
             clip.write_bytes(b"\x00\x00\x00\x1cftypiso5")
@@ -120,7 +120,7 @@ class TestDemo(unittest.TestCase):
                 self.assertAlmostEqual(ws.receive_json()["duration"], 325 / 23.976)
                 cap.read.assert_not_called()
                 ws.send_text("next")
-                self.assertEqual(run_e9.decode(ws.receive_bytes()).shape, (720, 1280, 3))
+                self.assertEqual(local_server.decode(ws.receive_bytes()).shape, (720, 1280, 3))
                 ws.send_text("stop")
                 self.assertEqual(ws.receive()["code"], 1000)
             cap.read.assert_called_once()
@@ -133,7 +133,7 @@ class TestDemo(unittest.TestCase):
         cap.get.side_effect = [2, 3, 0, 1, 2]
         cap.read.return_value = True, self.frame
         data = b"\x00\x00\x00\x1cftypiso5"
-        with patch.object(run_e9, "VIDEO_CHUNK", 8), patch.object(cv2, "VideoCapture", return_value=cap):
+        with patch.object(local_server, "VIDEO_CHUNK", 8), patch.object(cv2, "VideoCapture", return_value=cap):
             with self.client.websocket_connect(url, headers=ORIGIN) as ws:
                 ws.send_json({"bytes": len(data)})
                 for part in (data[:8], data[8:]):
@@ -142,7 +142,7 @@ class TestDemo(unittest.TestCase):
                 self.assertEqual(ws.receive_json(), {"duration": 1.5})
                 for _ in range(2):
                     ws.send_text("next")
-                    np.testing.assert_array_equal(run_e9.decode(ws.receive_bytes()), self.frame)
+                    np.testing.assert_array_equal(local_server.decode(ws.receive_bytes()), self.frame)
                 self.assertEqual(ws.receive()["code"], 1000)
             self.assertFalse(Path(cap.open.call_args.args[0]).exists())
             cap.release.assert_called_once()
@@ -152,10 +152,10 @@ class TestDemo(unittest.TestCase):
         cap = Mock()
         cap.read.side_effect = [(True, self.frame), (False, None)]
         with patch.dict("os.environ", E9_RTSP_URL=url), patch.object(cv2, "VideoCapture", return_value=cap):
-            with TestClient(run_e9.create_app(self.model), base_url=ORIGIN["Origin"]) as client:
+            with TestClient(local_server.create_app(self.model), base_url=ORIGIN["Origin"]) as client:
                 self.assertNotIn(url, client.get("/api/info").text)
                 with client.websocket_connect("ws://127.0.0.1/api/camera", headers=ORIGIN) as ws:
-                    self.assertEqual(run_e9.decode(ws.receive_bytes()).shape, self.frame.shape)
+                    self.assertEqual(local_server.decode(ws.receive_bytes()).shape, self.frame.shape)
                     self.assertEqual(ws.receive()["type"], "websocket.close")
         self.assertEqual(cap.open.call_args.args[0], url)
         cap.release.assert_called_once()

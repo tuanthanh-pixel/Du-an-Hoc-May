@@ -8,7 +8,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-ROOT = Path(__file__).resolve().parents[1]
+from src.paths import ROOT
+
 UI = ROOT / "src/web/ui"
 WEB = ROOT / "src/web/browser"
 ORT = WEB / "node_modules/onnxruntime-web"
@@ -123,7 +124,7 @@ def serve(files, port):
         server.serve_forever()
 
 
-if __name__ == "__main__":
+def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8767)
     inputs = ROOT / "runs/e11c/E11c_inputs.zip"
@@ -141,3 +142,7 @@ if __name__ == "__main__":
             serve(assets, args.port)
     except (ValueError, OSError, zipfile.BadZipFile) as exc:
         parser.error(str(exc))
+
+
+if __name__ == "__main__":
+    main()

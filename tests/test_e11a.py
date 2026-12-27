@@ -4,9 +4,9 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import Mock, patch
 
-from src import run_e10
-from src.run_e11a import POLICIES, RISK_POLICIES, evaluate, read_archive, replay
-from src.video_metrics import aggregate
+from src.video import benchmark
+from src.video.compare_policies import POLICIES, RISK_POLICIES, evaluate, read_archive, replay
+from src.video.metrics import aggregate
 
 
 def example(values):
@@ -61,14 +61,14 @@ class TemporalTest(TestCase):
             dict(decision=r["decision"], boxes=[dict(fp_risk=.9, **{"class":"smoke"})],
                  background_risk=1-r["score"], alert_without_visible_box=False)
             for r in example([.9,.2,.1])])
-        with TemporaryDirectory() as tmp, patch.object(run_e10.cv2, "VideoCapture", return_value=cap), \
-                patch.object(run_e10, "open_video", return_value=(30,90)), \
-                patch.object(run_e10, "read_sample"):
+        with TemporaryDirectory() as tmp, patch.object(benchmark.cv2, "VideoCapture", return_value=cap), \
+                patch.object(benchmark, "open_video", return_value=(30,90)), \
+                patch.object(benchmark, "read_sample"):
             out = Path(tmp)
-            rows, clips, perf = run_e10.measure(out, [clip], predict, lambda: None, box_risks=True)
+            rows, clips, perf = benchmark.measure(out, [clip], predict, lambda: None, box_risks=True)
             data = dict(sampling_hz=1, threshold=.6950797158083031, device_name="fake",
                         clips=clips, summary=aggregate(clips), performance=dict(perf, peak_allocated_mib=None))
-            run_e10.save(out, data, rows)
+            benchmark.save(out, data, rows)
             path = out / "E11a_results.zip"
             loaded, groups, has_risk, _ = read_archive(path)
             self.assertTrue(has_risk)
@@ -81,6 +81,6 @@ class TemporalTest(TestCase):
             rows[0]["box_risks"] = "[]"
             bad = out / "bad"
             bad.mkdir()
-            run_e10.save(bad, data, rows)
+            benchmark.save(bad, data, rows)
             with self.assertRaisesRegex(ValueError, "risks"):
                 read_archive(bad / path.name)

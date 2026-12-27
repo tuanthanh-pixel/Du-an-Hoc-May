@@ -73,7 +73,7 @@ Tệp phiên không lưu mã định danh video. Bảng ghép dự kiến theo m
 
 Cả 9 yêu cầu gửi ảnh đều được API xác nhận. Ba lần bị chặn ở trình duyệt không tạo yêu cầu. Trên WebGPU, mẫu 126 và 139 cách thông báo trước khoảng 27,59 và 21,37 giây. Trường hợp thứ hai xảy ra sau khi chuyển đoạn. Bước tiếp theo nên kiểm tra cách xử lý cảnh báo mới trong 30 giây chờ. Thứ tự phát ảnh hưởng đến số lần bị chặn. Số đo phản hồi không bao gồm thời gian điện thoại hiển thị tin.
 
-Tái lập bảng chi tiết bằng `python -m src.run_e13 --session runs/e13/E13_results_gpu.json --out reports/web/e13/webgpu_session.json`. SHA-256 tệp phiên WebGPU là `91efbb18fe538290404e2df7737f52b5d937e3fe452432cb9dbc5a85e919ccb8`.
+Tái lập bảng chi tiết bằng `python -m src.reporting.system_metrics --session runs/e13/E13_results_gpu.json --out reports/web/e13/webgpu_session.json`. SHA-256 tệp phiên WebGPU là `91efbb18fe538290404e2df7737f52b5d937e3fe452432cb9dbc5a85e919ccb8`.
 
 ## Xác minh phát hành
 
@@ -97,4 +97,4 @@ Telegram xác nhận 4/4 yêu cầu cảnh báo kèm ảnh. Trung vị từ lúc
 
 Mẫu 97 ở đoạn thứ tư đủ phiếu sau khoảng 22,19 giây kể từ thông báo trước, vẫn trong khoảng chờ 30 giây. Thẻ không gọi API cho đợt này. Tệp thiếu nhãn thật và mốc khởi phát nên chỉ dùng để đánh giá vận hành.
 
-Tái lập bảng bằng `python -m src.run_e13 --session runs/e13/E13_results.json --out reports/web/e13/wasm_session.json`. SHA-256 tệp phiên gốc là `e14b6f9f479f82a81747312109f9481beb4ad79a7a0b640cf2a2cf7bd572ed1f`.
+Tái lập bảng bằng `python -m src.reporting.system_metrics --session runs/e13/E13_results.json --out reports/web/e13/wasm_session.json`. SHA-256 tệp phiên gốc là `e14b6f9f479f82a81747312109f9481beb4ad79a7a0b640cf2a2cf7bd572ed1f`.

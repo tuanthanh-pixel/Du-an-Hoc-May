@@ -9,8 +9,8 @@ import numpy as np
 from scipy.special import expit, logit
 from sklearn.linear_model import LogisticRegression
 
-ROOT = Path(__file__).resolve().parents[1]
-WEIGHTS = ROOT / "runs/proposed/yolo11n_edl_beta/weights/best.pt"
+from src.paths import BETA_WEIGHTS as WEIGHTS, ROOT
+
 CANDIDATE = 0.01
 DISPLAY = 0.25
 TARGETS = (0.8, 0.9)

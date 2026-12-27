@@ -73,8 +73,8 @@ Gửi riêng `runs/e10/E10_inputs_20clips.zip` nếu máy nhóm chưa có bộ v
 
 ```powershell
 python -m zipfile -e runs/e10/E10_inputs_20clips.zip runs/e10/ready20
-python -m src.run_e10 --check
-python -m src.run_e10 --out runs/e10/evaluation20
+python -m src.video.benchmark --check
+python -m src.video.benchmark --out runs/e10/evaluation20
 ```
 
 Kỳ vọng 20 clip và 534 mẫu. Trả về `runs/e10/evaluation20/E10_results.zip`. Xem thêm [định nghĩa chỉ số](../../../docs/evaluation/video.md).

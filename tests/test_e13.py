@@ -1,6 +1,6 @@
 import unittest
 
-from src.run_e13 import distribution, evaluate, summarize_session
+from src.reporting.system_metrics import distribution, evaluate, summarize_session
 
 
 class E13Tests(unittest.TestCase):

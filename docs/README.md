@@ -20,11 +20,28 @@ Mô hình đang dùng là YOLO11n + Beta EDL. E8 quyết định cảnh báo the
 ## Kiểm tra nhanh
 
 ```powershell
-python -m src.run_e15
+python -m src.reporting.generate_report
 python -m unittest discover -s tests -v
 ```
 
 Lệnh đầu dùng [thư viện phân tích và số liệu có sẵn](evaluation/detection.md), không chạy suy luận. Bộ kiểm thử tự bỏ qua các ca thiếu tệp cục bộ hoặc chưa bật tích hợp mô hình. Xem [kiểm thử web](deployment/cloudflare.md) cho phần JavaScript.
+
+## Tra cứu lệnh cũ
+
+Chạy `python -m` trước tên mô-đun, ví dụ `python -m src.deployment.local_server`. Các lệnh cũ vẫn nhận cùng tham số và dùng cùng thư mục đầu ra trong `runs/` hoặc `reports/`.
+
+| Tên cũ | Tên dùng trong mã và tài liệu mới |
+|---|---|
+| `src.run_e9` | `src.deployment.local_server` |
+| `src.run_e10` | `src.video.benchmark` |
+| `src.run_e11a` | `src.video.compare_policies` |
+| `src.e11c_export` | `src.deployment.export_onnx` |
+| `src.run_e11c` | `src.deployment.verify_onnx` |
+| `src.run_e11d` | `src.deployment.build_site` |
+| `src.run_e13` | `src.reporting.system_metrics` |
+| `src.run_e15` | `src.reporting.generate_report` |
+
+`src/legacy_cli/` chỉ duy trì lệnh chạy. Khi cập nhật mã Python, dùng các mô-đun mới ở bảng trên và đổi `src.e8_runtime` thành `src.runtime`, `src.video_metrics` thành `src.video.metrics`.
 
 ## Tệp cục bộ trong `runs/`
 
@@ -37,9 +54,9 @@ Từ 27/12/2026, thư mục làm việc và các tệp lưu trữ được tách
 | `e10/ready20/`, `e11a/`, `e13/` | Video đã rà nhãn, kết quả phát lại và phiên đo thiết bị |
 | `e11c/`, `e11d/site/` | Đầu vào ONNX và trang web đã dựng |
 | `archive/` | Kết quả E8b–E8e, E11e, E12b, E14 và nhật ký E15 |
-| `backups/` | Ba ZIP trước khi dọn mã, tài liệu, báo cáo cùng bản kiểm kê cục bộ |
+| `backups/` | Bốn bản ZIP trước khi dọn dự án, gồm `pre_src.zip` trước khi đổi cấu trúc mã, cùng bản kiểm kê cục bộ |
 
-Dùng `python -m src.run_e10 --check --device cpu` để kiểm tra bộ 20 clip. Xem [cách giải nén và dùng bộ video khác](evaluation/video.md).
+Dùng `python -m src.video.benchmark --check --device cpu` để kiểm tra bộ 20 clip. Xem [cách giải nén và dùng bộ video khác](evaluation/video.md).
 
 ## Tra cứu lịch sử
 

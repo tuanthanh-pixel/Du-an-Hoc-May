@@ -6,8 +6,8 @@ import unittest
 from unittest.mock import Mock, patch
 from zipfile import ZipFile
 
-from src import run_e10
-from src.video_metrics import aggregate, clip_metrics, timing
+from src.video import benchmark
+from src.video.metrics import aggregate, clip_metrics, timing
 
 
 def rows(states):
@@ -17,8 +17,8 @@ def rows(states):
 
 class VideoMetricsTest(unittest.TestCase):
     def test_input_directory_defaults_to_reviewed_clips_and_allows_override(self):
-        parser = run_e10.build_parser()
-        self.assertEqual(parser.parse_args([]).inputs, run_e10.ROOT / "runs/e10/ready20")
+        parser = benchmark.build_parser()
+        self.assertEqual(parser.parse_args([]).inputs, benchmark.ROOT / "runs/e10/ready20")
         custom = Path("runs/e10/new_clips")
         self.assertEqual(parser.parse_args(["--inputs", str(custom)]).inputs, custom)
 
@@ -64,20 +64,20 @@ class VideoMetricsTest(unittest.TestCase):
             clip_metrics("unlabeled", 2, rows("-") + rows("A"))
 
     def test_labels_and_duplicates(self):
-        with TemporaryDirectory() as tmp, patch.object(run_e10, "open_video", return_value=(24, 72)):
+        with TemporaryDirectory() as tmp, patch.object(benchmark, "open_video", return_value=(24, 72)):
             root = Path(tmp)
             clip = root / "videos/onset/one.mp4"
             clip.parent.mkdir(parents=True)
             clip.write_bytes(b"example")
             with self.assertRaises(ValueError):
-                run_e10.inventory(root)
+                benchmark.inventory(root)
             (root / "onsets.csv").write_text("file,onset_s\none.mp4,1.4\n", encoding="utf-8")
-            self.assertEqual(run_e10.inventory(root)[0]["onset_s"], 1.4)
+            self.assertEqual(benchmark.inventory(root)[0]["onset_s"], 1.4)
             copy = root / "videos/background/two.mp4"
             copy.parent.mkdir()
             copy.write_bytes(clip.read_bytes())
             with self.assertRaisesRegex(ValueError, "Duplicate"):
-                run_e10.inventory(root)
+                benchmark.inventory(root)
 
     def test_sampling_timing_and_result_archive(self):
         cap = Mock()
@@ -87,16 +87,16 @@ class VideoMetricsTest(unittest.TestCase):
                       duration_s=60/fps, sha256="abc", kind="ongoing", onset_s=None)]
         predict = Mock(return_value=dict(decision="no_candidate", background_risk=None,
                                          boxes=[], alert_without_visible_box=False))
-        with TemporaryDirectory() as tmp, patch.object(run_e10.cv2, "VideoCapture", return_value=cap), \
-                patch.object(run_e10, "open_video", return_value=(fps, 60)), \
-                patch.object(run_e10, "read_sample") as read:
+        with TemporaryDirectory() as tmp, patch.object(benchmark.cv2, "VideoCapture", return_value=cap), \
+                patch.object(benchmark, "open_video", return_value=(fps, 60)), \
+                patch.object(benchmark, "read_sample") as read:
             folder = Path(tmp)
-            samples, results, perf = run_e10.measure(folder, clips, predict, lambda: None)
+            samples, results, perf = benchmark.measure(folder, clips, predict, lambda: None)
             self.assertEqual([c.args[1] for c in read.call_args_list], [0, 24, 48])
             cap.release.assert_called_once()
             data = dict(device_name="mock", clips=results, summary=aggregate(results),
                         performance=dict(perf, peak_allocated_mib=None))
-            run_e10.save(folder, data, samples)
+            benchmark.save(folder, data, samples)
             with ZipFile(folder / "E10_results.zip") as z:
                 self.assertEqual(set(z.namelist()), {"README.md", "clips.csv", "frames.csv", "metrics.json"})
                 self.assertIsNone(json.loads(z.read("metrics.json"))["summary"]["event_recall"])

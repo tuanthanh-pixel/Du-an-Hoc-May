@@ -4,7 +4,7 @@ Nếu đã có `runs/e11c/E11c_inputs.zip` của nhóm, có thể dựng trang t
 
 ```powershell
 npm.cmd ci --prefix src/web/browser --ignore-scripts --no-audit --no-fund
-python -m src.run_e11d --build-only
+python -m src.deployment.build_site --build-only
 ```
 
 [Đối chiếu PyTorch và ONNX](../../reports/web/e11c/README.md) · [Kết quả WebGPU](../../reports/web/e11d/README.md) · [Phát hành](cloudflare.md)
@@ -23,7 +23,7 @@ Dùng môi trường Python đã chạy E10/E11a. Nếu tạo môi trường m�
 
 ```powershell
 python -m pip install onnxruntime==1.23.2
-python -m src.run_e11c --inputs E11c_inputs.zip
+python -m src.deployment.verify_onnx --inputs E11c_inputs.zip
 ```
 
 4. Gửi lại **`runs/e11c/E11c_results.zip`**. Trong đó có `metrics.json` và `comparisons.json` theo từng ảnh, không có ảnh hay trọng số. Nếu có dòng `Differences detected`, vẫn gửi ZIP để phân tích. Chạy lại với thư mục mới, ví dụ `--out runs/e11c_retry`.
@@ -33,7 +33,7 @@ python -m src.run_e11c --inputs E11c_inputs.zip
 - Chọn 128 ảnh validation từ 128 nhóm pHash, seed 3407, mỗi nhóm nội dung 32 ảnh gồm nền, khói, lửa và cả hai. Ưu tiên bốn ảnh demo, sau đó tám ảnh mỗi nhóm nội dung sát ngưỡng theo CSV validation E8. Chọn ngẫu nhiên phần còn lại. Không đọc test, không hiệu chỉnh lại mô hình. Bộ này dùng kiểm tra chuyển đổi, không ước lượng hiệu năng phát hiện trên dữ liệu mới.
 - Đầu vào `images` FP32 [1, 3, 640, 640] RGB chia 255, letterbox OpenCV nền 114. Đầu ra `predictions` FP32 [1, 10, 8400] lần lượt là cx, cy, w, h, confidence hai lớp, u hai lớp và p hai lớp. Trong mỗi cặp, khói đứng trước lửa. Giữ mọi anchor để tính đặc trưng ngữ cảnh E7b.
 - Dùng cùng `predict_frame` cho hai mạng. NMS dùng confidence 0,001, IoU 0,7, tối đa 300 hộp. E8 xét từ 0,01 và giữ ngưỡng 0,6950797158083031. Hiển thị từ 0,25. E7b dùng `joint_u`.
-- Một ảnh đạt khi quyết định E8, trạng thái báo thiếu hộp, số và thứ tự lớp hộp khớp, đồng thời mọi sai lệch tuyệt đối nằm trong giới hạn của `src/run_e11c.py`. Giới hạn là 0,1 px cho tọa độ thô, 0,5 px sau quy đổi, 0,0001 cho confidence, u, p và 0,001 cho rủi ro E8/E7b. Đây là tiêu chí kỹ thuật của E11c. Xem lại từng trường hợp lệch trước khi chuyển sang E11d.
+- Một ảnh đạt khi quyết định E8, trạng thái báo thiếu hộp, số và thứ tự lớp hộp khớp, đồng thời mọi sai lệch tuyệt đối nằm trong giới hạn của `src/deployment/verify_onnx.py`. Giới hạn là 0,1 px cho tọa độ thô, 0,5 px sau quy đổi, 0,0001 cho confidence, u, p và 0,001 cho rủi ro E8/E7b. Đây là tiêu chí kỹ thuật của E11c. Xem lại từng trường hợp lệch trước khi chuyển sang E11d.
 
 ### Xuất lại trên máy có dữ liệu
 
@@ -41,8 +41,8 @@ Cần checkpoint E1 Beta đã khóa, `reports/{e8,e7b}/demo.json`, `reports/e8/v
 
 ```powershell
 python -m pip install onnx==1.22.0 onnxruntime==1.23.2
-python -m src.e11c_export --out runs/e11c_new
-python -m src.run_e11c --inputs runs/e11c_new/E11c_inputs.zip --out runs/e11c_new --smoke
+python -m src.deployment.export_onnx --out runs/e11c_new
+python -m src.deployment.verify_onnx --inputs runs/e11c_new/E11c_inputs.zip --out runs/e11c_new --smoke
 python -m unittest discover -s tests -p test_e11c.py -v
 ```
 
@@ -58,7 +58,7 @@ Dùng Python 3.10 trở lên và Node.js có npm. Các lệnh dưới đây ch�
 
 ```powershell
 npm.cmd ci --prefix src/web/browser --ignore-scripts --no-audit --no-fund
-python -m src.run_e11d --verify
+python -m src.deployment.build_site --verify
 ```
 
 - Mở [ứng dụng](http://127.0.0.1:8767/) trong Chrome hoặc Edge. Chọn ảnh, video hỗ trợ phát trực tiếp hoặc bật webcam nếu cần. Lần đầu chạy AI phải nạp mô hình và WASM. Nhãn trên cùng hiển thị bộ xử lý đã chọn. Nguồn video 4K có thể bỏ mẫu khi máy bận.
@@ -76,7 +76,7 @@ Chỉ so sánh đầu ra sau xử lý. Trình duyệt có thể giải mã JPEG 
 
 ### Đóng gói độc lập
 
-Chạy `python -m src.run_e11d --build-only` để tạo `runs/e11d/site/`. Không cần cài PyTorch, CUDA hay FastAPI. Muốn thử đúng bản tĩnh trên localhost, chạy `python -m src.run_e11d` rồi mở cổng 8767. Phiên `--verify` bổ sung bộ kiểm tra trong bộ nhớ máy chủ, không ghi ảnh vào bản tĩnh.
+Chạy `python -m src.deployment.build_site --build-only` để tạo `runs/e11d/site/`. Không cần cài PyTorch, CUDA hay FastAPI. Muốn thử đúng bản tĩnh trên localhost, chạy `python -m src.deployment.build_site` rồi mở cổng 8767. Phiên `--verify` bổ sung bộ kiểm tra trong bộ nhớ máy chủ, không ghi ảnh vào bản tĩnh.
 
 Chỉ thư mục `site/` dành cho bước triển khai tiếp theo. Tệp ONNX trong đó có thể tải xuống nếu công khai. Không đưa toàn bộ thư mục `runs/`, ZIP, checkpoint hoặc ảnh validation lên web. Cần HTTPS hoặc localhost để dùng webcam và các API trình duyệt bảo mật.
 

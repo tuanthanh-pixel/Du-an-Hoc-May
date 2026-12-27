@@ -10,9 +10,9 @@ from pathlib import Path
 from statistics import median
 from zipfile import ZipFile
 
-from src.video_metrics import aggregate, clip_metrics
+from src.paths import ROOT
+from src.video.metrics import aggregate, clip_metrics
 
-ROOT = Path(__file__).resolve().parents[1]
 THRESHOLD = 0.6950797158083031
 ALPHA = 0.5
 MARGIN = 0.1

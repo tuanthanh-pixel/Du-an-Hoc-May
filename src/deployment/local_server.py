@@ -1,7 +1,6 @@
-"""Local-only E9 viewer. Start from the project root with python -m src.run_e9."""
+"""Local-only E9 viewer. Start from the project root with python -m src.deployment.local_server."""
 import argparse
 import asyncio
-import hashlib
 import io
 import math
 import os
@@ -21,10 +20,10 @@ from starlette.concurrency import run_in_threadpool
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from src.alert_risk import ROOT, WEIGHTS, load_detector, predict_frame
-from src import e8_runtime
-from src.e8_runtime import WEIGHTS_HASH, open_video, read_sample
+from src import runtime
+from src.runtime import open_video, read_sample
 
-WEB = Path(__file__).with_name("web") / "ui"
+WEB = ROOT / "src/web/ui"
 EXAMPLES = ROOT / "data/val/images"
 SAMPLES = ("AoF04430.jpg", "AoF05949.jpg", "AoF04442.jpg", "AoF02878.jpg")
 MAX_BYTES = 16 * 1024 * 1024
@@ -34,7 +33,7 @@ VIDEO_CHUNK = 1024 * 1024
 
 
 def load_config(name):
-    return e8_runtime.load_config(name, ROOT / "reports" / name / "demo.json")
+    return runtime.load_config(name, ROOT / "reports" / name / "demo.json")
 
 
 def decode(data):
@@ -65,8 +64,7 @@ class Detector:
         self.device = device
         self.image = load_config("e8")
         self.box = load_config("e7b")
-        if hashlib.sha256(WEIGHTS.read_bytes()).hexdigest() != WEIGHTS_HASH:
-            raise ValueError(f"Sai checkpoint E1 Beta tại {WEIGHTS}")
+        runtime.check_weights(WEIGHTS)
         self.net = None
         self.lock = Lock()
 

@@ -18,6 +18,15 @@ Nhánh phân lớp YOLO học BCE theo nhãn chất lượng. Nhánh Beta dùng 
 
 Trong mô hình cũ có hai lớp, vacuity bằng 1 trừ tổng belief hai lớp. Khi belief của lớp còn lại gần 0, vacuity gần bằng 1 − confidence. [Phân tích E1](../../reports/model/edl/uncertainty_analysis_val_e1.json) ghi tương quan Pearson 0,99998 với Dirichlet và 0,5070 với Beta u. Dù bớt trùng thông tin, Beta u riêng chỉ đạt AUROC 0,5421 trong các khoảng confidence của E1.
 
+## Đo lại trên validation
+
+Trên máy có dữ liệu D-Fire và GPU, chạy `python src/analyze_uncertainty.py --out runs/e1_recheck`. Chọn thư mục đầu ra mới để giữ kết quả cũ. Có thể chỉ định trọng số bằng `--baseline` và `--edl-beta`.
+
+- Baseline ưu tiên `runs/baseline/baseline_yolo11n_ket_qua/best.pt`, sau đó tìm `runs/baseline/yolo11n/weights/best.pt`.
+- Beta ưu tiên lượt đã hoàn thành trong `runs/training_state_edl_beta.json` nếu còn trọng số. Khi thiếu trạng thái hoặc trọng số đó, chương trình tìm `runs/proposed/yolo11n_edl_beta/weights/best.pt`.
+
+Cách chọn này chỉ áp dụng cho phân tích. Demo Python vẫn kiểm tra mã SHA-256 của checkpoint Beta đã chốt cho E8.
+
 ## Giá trị bổ sung sau khi biết confidence
 
 [E7b](../../reports/e7b/README.md) ghép cặp hộp sai và đúng cùng lớp, cùng phần đánh giá và cùng khoảng confidence rộng 0,01. Conditional AUROC đạt 0,50 khi xếp hạng ngẫu nhiên. Quy tắc ghép cặp khác E1 nên chỉ so sánh các phương án trong cùng phép đo.

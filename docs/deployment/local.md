@@ -7,8 +7,8 @@ Bản Python dùng checkpoint của nhóm và hỗ trợ RTSP. Nếu muốn th�
 Giữ môi trường Python của E8 với PyTorch, Ultralytics 8.4.239, OpenCV, Pillow, NumPy, pandas, SciPy, scikit-learn và PyYAML. Giao diện dùng FastAPI, Uvicorn và websockets đã có trên máy phát triển. Nếu máy khác thiếu phần web, chạy `python -m pip install fastapi uvicorn websockets`. Các kiểm thử API dùng TestClient của Starlette, cần phiên bản httpx hoặc httpx2 tương thích.
 
 ```powershell
-python -m src.run_e9 --check
-python -m src.run_e9
+python -m src.deployment.local_server --check
+python -m src.deployment.local_server
 ```
 
 Mở [Canh Rừng](http://127.0.0.1:8765) trong trình duyệt. Dừng máy chủ bằng Ctrl+C trong cửa sổ chạy lệnh. Nếu cổng bận, thêm `--port 8766` và đổi cổng trong địa chỉ. Mặc định dùng CPU với tối đa hai luồng tính toán PyTorch. Có thể dùng `--device cuda:0` trên máy hỗ trợ CUDA. Lần mở ảnh đầu cần tải mạng vào bộ nhớ.
@@ -36,7 +36,7 @@ Lệnh `--check` kiểm tra nội dung ba tệp bằng SHA-256. Nếu chuyển m
 - **Phát liên tục** dùng bộ giải mã của trình duyệt. Chỉ một yêu cầu phân tích tại một thời điểm, lấy mẫu khoảng mỗi giây. Đồng hồ dưới video là vị trí phát. Mốc trên nhãn là thời điểm lấy mẫu. Hộp có thể lệch khi đối tượng di chuyển, được ẩn nếu cũ hơn 1,25 giây. **Tạm dừng** giữ vị trí phát. **Dừng** trở về đúng mẫu đã phân tích và kết thúc phiên đọc.
 - Chọn **Phân tích từng giây bằng OpenCV** trước khi mở để xét lần lượt giây 0, 1, 2… Máy chậm có thể mất lâu hơn thời lượng clip. Clip dài 13,56 giây có 14 mẫu. Chế độ này cũng tự bật lại từ đầu nếu trình duyệt không giải mã được. Khi tự chuyển, nhật ký bắt đầu lại.
 - OpenCV đọc trực tiếp video trong dự án. Với tệp chọn ngoài dự án, giới hạn 256 MiB, chuyển từng phần 1 MiB đến máy chủ cục bộ và dọn bản sao tạm khi kết thúc. Đặt tệp lớn hơn ở thư mục gốc để dùng OpenCV.
-- Nếu thiếu mục video sau khi cập nhật, khởi động lại máy chủ Python và tải lại trang. Có thể chạy riêng bằng `python -m src.run_e9 --port 8766` rồi mở [thẻ Video cổng 8766](http://127.0.0.1:8766/#video).
+- Nếu thiếu mục video sau khi cập nhật, khởi động lại máy chủ Python và tải lại trang. Có thể chạy riêng bằng `python -m src.deployment.local_server --port 8766` rồi mở [thẻ Video cổng 8766](http://127.0.0.1:8766/#video).
 
 ### Cảnh báo hai cấp
 
@@ -50,7 +50,7 @@ Chỉ dùng camera được phép truy cập. Đặt biến môi trường `E9_R
 
 ```powershell
 $env:E9_RTSP_URL = "rtsp://camera.local:554/live"
-python -m src.run_e9
+python -m src.deployment.local_server
 ```
 
 Cần OpenCV hỗ trợ FFmpeg. Máy chủ chỉ nghe trên 127.0.0.1, giữ địa chỉ RTSP bên Python, phục vụ một kết nối camera tại một thời điểm. Giữ thông tin xác thực ngoài Git và tránh chia sẻ nhật ký kết nối chứa URL. Demo không tự lưu kết quả phân tích lên đĩa, gửi Telegram hoặc học lại từ ảnh người dùng.

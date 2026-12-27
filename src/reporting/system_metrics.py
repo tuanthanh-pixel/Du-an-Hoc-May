@@ -8,7 +8,8 @@ import subprocess
 from collections import Counter
 from pathlib import Path
 
-from src.run_e11a import ROOT, read_tables, replay
+from src.paths import ROOT
+from src.video.compare_policies import read_tables, replay
 
 
 def distribution(values):
@@ -120,7 +121,7 @@ def summarize_session(data):
     return result
 
 
-if __name__ == "__main__":
+def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--session", type=Path, help="Summarize a browser E13_results.json instead of replaying")
     parser.add_argument("--out", type=Path)
@@ -136,3 +137,7 @@ if __name__ == "__main__":
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=2, allow_nan=False)+"\n", encoding="utf-8")
     print(out)
+
+
+if __name__ == "__main__":
+    main()

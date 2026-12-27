@@ -2,11 +2,11 @@
 import csv
 import json
 from math import isclose
-from pathlib import Path
 
+from src.paths import ROOT
 from src.risk.alert_data import sha256
 
-REPORTS = Path(__file__).resolve().parents[1] / "reports"
+REPORTS = ROOT / "reports"
 OUT = REPORTS / "e15"
 GREEN, INK, BLUE = "#00795D", "#183447", "#51728C"
 POLICIES = {"baseline": "YOLO11n", "confidence": "Beta · confidence",

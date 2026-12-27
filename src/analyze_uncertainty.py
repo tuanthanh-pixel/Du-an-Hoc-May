@@ -1,8 +1,7 @@
 """Bước E0: độ bất định có thêm thông tin ngoài confidence không? Chỉ dùng tập VALIDATION.
 
     python src/analyze_uncertainty.py
-    python src/analyze_uncertainty.py --baseline runs/baseline/yolo11n/weights/best.pt \
-        --edl runs/proposed/yolo11n_edl-3/weights/best.pt
+    python src/analyze_uncertainty.py --baseline runs/baseline/baseline_yolo11n_ket_qua/best.pt --out runs/e1_recheck
 
 Với mỗi checkpoint, chạy validation một lần, ghép detection với ground truth (IoU >= 0,5, cùng lớp) và đo:
   1. Tương quan của từng điểm bất định với 1 - confidence.
@@ -28,8 +27,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-os.chdir(ROOT)
-sys.path.insert(0, str(ROOT))
+if not __package__:
+    sys.path.insert(0, str(ROOT))
 os.environ.setdefault("YOLO_CONFIG_DIR", str(ROOT / "runs" / ".ultralytics"))
 
 import cv2  # noqa: E402
@@ -38,6 +37,7 @@ import torch  # noqa: E402
 import yaml  # noqa: E402
 
 import src.edl_model  # noqa: E402,F401  (cần để đọc checkpoint EDL)
+from src.paths import baseline_checkpoint, beta_checkpoint  # noqa: E402
 from ultralytics.utils.nms import non_max_suppression  # noqa: E402
 
 SUFFIXES = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}
@@ -261,17 +261,33 @@ def fmt(v):
 
 
 def main() -> None:
+    os.chdir(ROOT)
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--baseline", default="runs/baseline/yolo11n/weights/best.pt")
+    ap.add_argument("--baseline", default="auto", help="Checkpoint YOLO11n đối chứng")
     ap.add_argument("--edl", default="runs/proposed/yolo11n_edl-3/weights/best.pt")
     ap.add_argument("--edl-beta", default="auto",
-                    help="best.pt của biến thể EDL Beta (E1); 'auto' lấy run đã hoàn thành trong runs/training_state_edl_beta.json")
+                    help="Tự tìm checkpoint Beta từ lượt đã hoàn thành hoặc thư mục mô hình chính")
     ap.add_argument("--data", default="data.yaml")
     ap.add_argument("--imgsz", type=int, default=640)
     ap.add_argument("--batch", type=int, default=16)
     ap.add_argument("--device", default="0" if torch.cuda.is_available() else "cpu")
     ap.add_argument("--out", default="runs/uncertainty_analysis")
     args = ap.parse_args()
+    if args.baseline == "auto":
+        args.baseline = baseline_checkpoint()
+    if args.edl_beta == "auto":
+        args.edl_beta = beta_checkpoint()
+    checkpoints = {}
+    for name, w in (("baseline", args.baseline), ("edl", args.edl), ("edl_beta", args.edl_beta)):
+        if not w:
+            continue
+        path = Path(w)
+        if path.is_file():
+            checkpoints[name] = path
+        else:
+            print(f"Bỏ qua {name}, không thấy {path}")
+    if not checkpoints:
+        ap.error("Không tìm thấy checkpoint nào. Kiểm tra --baseline, --edl hoặc --edl-beta.")
     device = torch.device(f"cuda:{args.device}" if args.device.isdigit() else args.device)
 
     items = val_items(Path(args.data))
@@ -281,20 +297,7 @@ def main() -> None:
               "negative_images": int((~pos).sum()), "imgsz": args.imgsz, "models": {}}
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    if args.edl_beta == "auto":
-        state = Path("runs/training_state_edl_beta.json")
-        args.edl_beta = ""
-        if state.is_file():
-            s = json.loads(state.read_text(encoding="utf-8"))
-            if s.get("status") == "hoàn thành" and s.get("run"):
-                args.edl_beta = str(Path(s["run"]) / "weights" / "best.pt")
-    for name, w in (("baseline", args.baseline), ("edl", args.edl), ("edl_beta", args.edl_beta)):
-        if not w:
-            continue
-        path = Path(w)
-        if not path.is_file():
-            print(f"Bỏ qua {name}: không thấy {path}")
-            continue
+    for name, path in checkpoints.items():
         r = collect(path, items, args.imgsz, device, args.batch)
         report["models"][name] = {"weights": str(path), **analyze(name, r, pos)}
         if name == "edl_beta":

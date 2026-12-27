@@ -15,7 +15,7 @@ YOLO11n + Beta EDL phát hiện khói và lửa. E8 quyết định cảnh báo 
 Bản Python cần checkpoint `runs/proposed/yolo11n_edl_beta/weights/best.pt` của nhóm. Cấu hình đã khóa ở `reports/e8/demo.json` và `reports/e7b/demo.json`. Xem [hướng dẫn local](docs/deployment/local.md).
 
 ```powershell
-python -m src.run_e9
+python -m src.deployment.local_server
 python -m src.alert_risk --image data/val/images/AoF04430.jpg
 ```
 
@@ -25,7 +25,7 @@ Bản trình duyệt cần Node.js và `runs/e11c/E11c_inputs.zip`. Xem [hướn
 
 ```powershell
 npm.cmd ci --prefix src/web/browser --ignore-scripts
-python -m src.run_e11d --build-only
+python -m src.deployment.build_site --build-only
 ```
 
 ## Cấu trúc sau E15
@@ -35,7 +35,12 @@ python -m src.run_e11d --build-only
 | `src/edl_beta.py`, `src/edl_model.py` | Nhánh Beta và các lớp dùng chung khi đọc checkpoint |
 | `src/train_edl.py`, `src/run_edl.py`, `configs/` | Huấn luyện Beta mặc định, cấu hình tại `edl_beta_train.yaml` |
 | `src/data_tools/` | Chuẩn bị D-Fire, xử lý nhãn và chia nhóm pHash |
-| `src/risk/`, `src/alert_risk.py`, `src/e8_runtime.py` | Hiệu chỉnh, đánh giá và chạy cảnh báo |
+| `src/risk/`, `src/alert_risk.py`, `src/runtime.py` | Hiệu chỉnh, đánh giá và chạy cảnh báo |
+| `src/paths.py` | Đường dẫn dữ liệu chạy thử và trọng số mô hình |
+| `src/video/` | Đo trên video và so sánh quy tắc cảnh báo |
+| `src/deployment/` | Chạy web local, xuất và kiểm tra ONNX, đóng gói website |
+| `src/reporting/` | Tổng hợp hiệu năng E13 và tạo bảng, biểu đồ E15 |
+| `src/legacy_cli/` | Giữ các lệnh cũ như `python -m src.run_e9`. Xem [bảng tra lệnh](docs/README.md#tra-cứu-lệnh-cũ) |
 | `src/web/ui/`, `src/web/browser/`, `functions/` | Giao diện, ONNX Runtime Web và API Pages |
 | `tests/`, `docs/`, `reports/` | Kiểm thử, quyết định kỹ thuật và kết quả từng giai đoạn |
 | `data/`, `runs/` | Dữ liệu, trọng số, các gói chuyển máy và đầu ra cục bộ |
@@ -46,7 +51,7 @@ python -m src.run_e11d --build-only
 ```powershell
 python -m unittest discover -s tests -v
 node --test tests/test_e11b.js tests/test_e11d.mjs tests/test_e12.js tests/test_e12b.mjs tests/test_e13.js tests/test_e14.js
-python -m src.run_e15
+python -m src.reporting.generate_report
 ```
 
 Lệnh cuối tạo lại bảng và biểu đồ từ số liệu có sẵn. [Mục lục tài liệu](docs/README.md) ghi các đường dẫn mới và cách tra cứu thử nghiệm đã dừng. Không hiệu chỉnh lại ngưỡng dựa trên kết quả test.

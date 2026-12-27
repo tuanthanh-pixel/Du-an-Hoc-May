@@ -12,8 +12,8 @@ import cv2
 import numpy as np
 
 from src.alert_risk import load_detector, predict_frame
-from src.e8_runtime import CONFIG_HASHES, WEIGHTS_HASH, load_config
-from src.e11c_export import CATEGORIES, CHANNELS, COUNT, INPUTS, MODEL, RUN, SEED, sha256
+from src.runtime import CONFIG_HASHES, WEIGHTS_HASH, load_config
+from src.deployment.export_onnx import CATEGORIES, CHANNELS, COUNT, INPUTS, MODEL, RUN, SEED, sha256
 
 # Absolute error limits, fixed before the validation replay. Coordinates are pixels.
 LIMITS = {"dense_xywh": .1, "dense_conf": 1e-4, "dense_u": 1e-4, "dense_p": 1e-4,

@@ -75,4 +75,4 @@ Hai máy và các đoạn phát khác nhau. Thời điểm điện thoại hiể
 
 ## Tái lập
 
-Chạy `python -m src.run_e15` từ thư mục gốc. Lệnh kiểm tra mã SHA-256 của cấu hình và danh sách ảnh đã khóa, đối chiếu quyết định, số báo giả và recall từng phương án từ [CSV test](../e8/test.csv), rồi tạo ba bảng CSV và ba hình PNG. Nội dung diễn giải và số liệu vận hành dựa trên các báo cáo đã dẫn. Không cần checkpoint, dữ liệu ảnh hay kết nối Telegram.
+Chạy `python -m src.reporting.generate_report` từ thư mục gốc. Lệnh kiểm tra mã SHA-256 của cấu hình và danh sách ảnh đã khóa, đối chiếu quyết định, số báo giả và recall từng phương án từ [CSV test](../e8/test.csv), rồi tạo ba bảng CSV và ba hình PNG. Nội dung diễn giải và số liệu vận hành dựa trên các báo cáo đã dẫn. Không cần checkpoint, dữ liệu ảnh hay kết nối Telegram.

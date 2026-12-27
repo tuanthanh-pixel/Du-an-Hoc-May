@@ -7,7 +7,7 @@
 Cài NumPy, pandas, SciPy, scikit-learn và Matplotlib. Từ thư mục gốc chạy lệnh sau.
 
 ```powershell
-python -m src.run_e15
+python -m src.reporting.generate_report
 ```
 
 Lệnh kiểm tra mã SHA-256 của cấu hình và danh sách test, đối chiếu ngưỡng, trạng thái, số báo giả và recall theo từng ảnh, rồi ghi bảng và biểu đồ vào `reports/e15/`. Không cần chạy lại YOLO hoặc đọc ảnh test. Muốn tạo lại riêng biểu đồ E8 và bảng lỗi theo lớp, dùng `python -m src.risk.report_alerts`.

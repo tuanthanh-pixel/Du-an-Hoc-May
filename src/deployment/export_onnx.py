@@ -9,7 +9,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 from src.alert_risk import ROOT, WEIGHTS, load_detector
-from src.e8_runtime import check_weights, load_config
+from src.runtime import check_weights, load_config
 
 RUN = ROOT / "runs/e11c"
 MODEL = "e1_beta.onnx"
@@ -122,7 +122,11 @@ def prepare(out):
     print(f"Send to teammate: {out / INPUTS}")
 
 
-if __name__ == "__main__":
+def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=RUN)
     prepare(parser.parse_args().out)
+
+
+if __name__ == "__main__":
+    main()

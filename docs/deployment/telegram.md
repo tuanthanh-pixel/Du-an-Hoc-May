@@ -32,7 +32,7 @@ Trang [Canh Rừng](https://canh-rung.pages.dev/) mặc định mô phỏng. Ch�
 node --test tests/test_e11b.js tests/test_e11d.mjs tests/test_e12.js tests/test_e12b.mjs
 python -m unittest discover -s tests -p test_e11d.py -v
 python -m unittest discover -s tests -p test_e12b.py -v
-python -m src.run_e11d --build-only
+python -m src.deployment.build_site --build-only
 wrangler.cmd pages deploy runs/e11d/site --project-name canh-rung --branch main --profile canh-rung
 ```
 

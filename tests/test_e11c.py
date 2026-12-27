@@ -4,8 +4,8 @@ from copy import deepcopy
 
 import numpy as np
 
-from src.e11c_export import CATEGORIES, CHANNELS, COUNT, DEMOS, SEED, select_images
-from src.run_e11c import compare, summarize, validate_manifest
+from src.deployment.export_onnx import CATEGORIES, CHANNELS, COUNT, DEMOS, SEED, select_images
+from src.deployment.verify_onnx import compare, summarize, validate_manifest
 
 
 class TestBetaExport(unittest.TestCase):

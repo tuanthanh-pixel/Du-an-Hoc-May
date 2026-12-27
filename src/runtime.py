@@ -5,7 +5,7 @@ import math
 
 import cv2
 
-from src.alert_risk import ROOT
+from src.paths import ROOT
 
 # Exact E8 artifacts. Check the trusted local checkpoint before torch.load.
 WEIGHTS_HASH = "688517425406920ca63783b295370f6a501f236d68453a6b4bc826a643e6c136"

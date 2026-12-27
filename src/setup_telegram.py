@@ -11,7 +11,8 @@ import subprocess
 import sys
 import warnings
 
-from src.run_e11d import ROOT, build
+from src.deployment.build_site import build
+from src.paths import ROOT
 
 
 def telegram(token, method):

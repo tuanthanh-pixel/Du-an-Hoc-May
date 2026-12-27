@@ -6,10 +6,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from src.alert_risk import ROOT
+from src.paths import BASELINE_WEIGHTS as BASELINE, ROOT
 from src.evaluate_risk import aggregate, validation
 
-BASELINE = ROOT / "runs/baseline/baseline_yolo11n_ket_qua/best.pt"
 BASELINE_CACHE = ROOT / "runs/e8/baseline_val.npz"
 
 

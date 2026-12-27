@@ -4,7 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from src import run_e11d as web
+from src.deployment import build_site as web
 
 
 class BrowserBundleTests(unittest.TestCase):

@@ -16,8 +16,8 @@ import cv2
 import psutil
 
 from src.alert_risk import ROOT, load_detector, predict_frame
-from src.e8_runtime import CONFIG_HASHES, WEIGHTS_HASH, check_weights, load_config, open_video, read_sample
-from src.video_metrics import aggregate, clip_metrics, timing
+from src.runtime import CONFIG_HASHES, WEIGHTS_HASH, check_weights, load_config, open_video, read_sample
+from src.video.metrics import aggregate, clip_metrics, timing
 
 RUN = ROOT / "runs/e10"
 WARMUP = 3

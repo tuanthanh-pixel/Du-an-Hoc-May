@@ -19,11 +19,11 @@ python -m zipfile -e runs/e10/E10_inputs_20clips.zip runs/e10/ready20
 Kiểm tra đầu vào trước khi chạy trên GPU. Bộ đã duyệt gồm 20 clip và 534 mẫu, với 5 clip nền, 12 clip đã có khói hoặc lửa và 3 clip chưa rõ nhãn.
 
 ```powershell
-python -m src.run_e10 --check
-python -m src.run_e10
+python -m src.video.benchmark --check
+python -m src.video.benchmark
 ```
 
-`--check` kiểm tra ba tệp mô hình, môi trường, thông tin video, nhãn và tệp trùng. Bước này chưa chạy suy luận. Máy không có CUDA có thể kiểm tra bằng `python -m src.run_e10 --check --device cpu`. Không trộn kết quả đo trên các thiết bị khác nhau.
+`--check` kiểm tra ba tệp mô hình, môi trường, thông tin video, nhãn và tệp trùng. Bước này chưa chạy suy luận. Máy không có CUDA có thể kiểm tra bằng `python -m src.video.benchmark --check --device cpu`. Không trộn kết quả đo trên các thiết bị khác nhau.
 
 **Gửi lại duy nhất `runs/e10/evaluation/E10_results.zip`.** Gói gồm README, metrics.json, clips.csv và frames.csv. Không kèm khung hình, video, tên tệp gốc hay checkpoint. Mỗi clip có mã và SHA-256 để đối chiếu. Muốn chạy lại sau khi bổ sung dữ liệu, dùng thư mục mới như `--out runs/e10/evaluation_02`. Giữ các gói đầu vào, kết quả và video ngoài Git.
 
@@ -32,8 +32,8 @@ python -m src.run_e10
 Giữ nguyên bộ 20 clip. Tạo thư mục riêng, ví dụ `runs/e10/new_clips/`, với bản sao của `best.pt`, `e8.json`, `e7b.json` từ bộ đã duyệt. Thêm `onsets.csv` và thư mục `videos/` theo mô tả dưới đây. Dùng `--inputs` khi kiểm tra và khi đánh giá.
 
 ```powershell
-python -m src.run_e10 --check --inputs runs/e10/new_clips --device cpu
-python -m src.run_e10 --inputs runs/e10/new_clips --out runs/e10/evaluation_new
+python -m src.video.benchmark --check --inputs runs/e10/new_clips --device cpu
+python -m src.video.benchmark --inputs runs/e10/new_clips --out runs/e10/evaluation_new
 ```
 
 Đặt MP4 hoặc WebM có tốc độ khung hình cố định trực tiếp trong các thư mục sau. Dùng clip có quyền sử dụng, giữ lại nguồn và mốc cắt trong ghi chú cục bộ. Tránh video tổng hợp, tua nhanh, cảnh chuyển đột ngột, nhiều bản của cùng một sự kiện hoặc khung đã vẽ dự đoán. Xác định nhãn trước khi xem dự đoán.
@@ -74,7 +74,7 @@ Mục tiêu là giảm số đợt báo giả và số lần đổi trạng thá
 Đặt `E10_results.zip` trong `runs/e10/`. Chạy từ thư mục gốc với Python và NumPy. Chọn thư mục đầu ra mới cho từng lần.
 
 ```powershell
-python -m src.run_e11a --source runs/e10/E10_results.zip --out runs/e11a/replay
+python -m src.video.compare_policies --source runs/e10/E10_results.zip --out runs/e11a/replay
 python -m unittest discover -s tests -p test_e11a.py -v
 ```
 
@@ -85,14 +85,14 @@ Chương trình đối chiếu mốc lấy mẫu, điểm số, quyết định 
 Giữ nguyên môi trường CUDA E10, Ultralytics 8.4.239 và thư mục `runs/e10/ready20` đã giải nén. Nếu thiếu, giải nén lại gói `E10_inputs_20clips.zip` vào đó trước. Chạy từ thư mục gốc.
 
 ```powershell
-python -m src.run_e10 --check --inputs runs/e10/ready20
-python -m src.run_e10 --inputs runs/e10/ready20 --out runs/e11a/risks --box-risks
+python -m src.video.benchmark --check --inputs runs/e10/ready20
+python -m src.video.benchmark --inputs runs/e10/ready20 --out runs/e11a/risks --box-risks
 ```
 
 Kiểm tra có đủ 20 clip, 534 mẫu trước khi chạy suy luận. Gửi lại **`runs/e11a/risks/E11a_results.zip`**. Gói có các bảng E10 cùng danh sách điểm rủi ro E7b cho từng hộp hiển thị, không kèm video hoặc trọng số. Báo cáo trong ZIP mô tả E8. Để so sánh các chính sách trên cùng lượt suy luận mới, đặt ZIP tại `runs/e11a/` rồi chạy lệnh bên dưới.
 
 ```powershell
-python -m src.run_e11a --source runs/e11a/E11a_results.zip --out runs/e11a/with_risks
+python -m src.video.compare_policies --source runs/e11a/E11a_results.zip --out runs/e11a/with_risks
 ```
 
 Đối chiếu SHA-256 clip, checkpoint, cấu hình, số mẫu và quyết định với E10 trước khi so sánh hai lần chạy. Dùng chính sách E8 cùng lượt làm mốc nếu điểm thay đổi.
