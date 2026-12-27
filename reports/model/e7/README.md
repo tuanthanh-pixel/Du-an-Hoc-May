@@ -36,7 +36,7 @@ Từ thư mục gốc, dùng môi trường YOLO hiện có và thư viện ở 
 ```powershell
 python -m src.risk.box_features --device cpu --batch 8
 python -m src.risk.evaluate_boxes --out runs/e7/eval
-python -m src.alert_risk --image data/val/images/AoF04430.jpg --model reports/model/e6/demo.json --box-model reports/model/e7/demo.json
+python -m src.risk.alert_risk --image data/val/images/AoF04430.jpg --model reports/model/e6/demo.json --box-model reports/model/e7/demo.json
 ```
 
 Demo dùng mô hình Neck của phần 0 để trả fp_risk cho từng hộp hiển thị. Điểm này ước lượng khả năng hộp sai theo phép ghép đã nêu. beta_u là đầu ra bất định Beta gốc. Quyết định cảnh báo vẫn do E6 thực hiện. Chưa sử dụng E7 để loại hộp hay chặn cảnh báo. Trên AoF04430.jpg của phần 0, điểm fp_risk của lửa và khói lần lượt khoảng 0,1683 và 0,1820, khớp đánh giá theo lô đến 6 chữ số thập phân.

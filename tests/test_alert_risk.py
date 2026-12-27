@@ -4,8 +4,8 @@ import unittest
 import numpy as np
 import pandas as pd
 
-from src.alert_risk import decide, fit_model, image_features, score
-from src.evaluate_risk import (aggregate, evaluate, group_weights, metrics, partitions,
+from src.risk.alert_risk import decide, fit_model, image_features, score
+from src.risk.evaluate_risk import (aggregate, evaluate, group_weights, metrics, partitions,
                                split_folds, thresholds)
 
 

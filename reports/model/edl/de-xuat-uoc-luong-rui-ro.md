@@ -10,7 +10,7 @@ Giữ YOLO11n E1 làm ứng viên. Học xác suất ảnh là nền khi YOLO đ
 
 - [Dirichlet](../../../src/edl_model.py) dùng belief mass làm confidence. Với hai lớp, vacuity bằng 1 trừ confidence và belief còn lại. Khi belief còn lại gần 0, điều chỉnh ngưỡng vacuity gần như lặp lại ngưỡng confidence.
 - [E1](../../../src/edl_beta.py) đã tách logit. Trong CSV hiện tại, tương quan giữa u và 1 − confidence là 0,507. Tuy nhiên 7.824/7.828 hộp có confidence ≥ 0,1 có |β − 1| < 0,01. Vì 1 − p = βu/2, hai điểm 1 − p và u gần như xếp hạng giống nhau trong vùng này. β ở đây được dựng lại từ p và u, có sai số làm tròn.
-- Với 10 khoảng phân vị như [mã hiện tại](../../../src/analyze_uncertainty.py), AUROC trung bình trong khoảng là 0,536 cho u và 0,569 cho chính 1 − confidence. Một phần thứ hạng vẫn đến từ chênh lệch confidence trong khoảng. CSV ở máy này có 76.728 hàng, báo cáo cũ có 76.738 hàng. Không ghép hai kết quả như một lần chạy.
+- Với 10 khoảng phân vị như [mã hiện tại](../../../src/evaluation/analyze_uncertainty.py), AUROC trung bình trong khoảng là 0,536 cho u và 0,569 cho chính 1 − confidence. Một phần thứ hạng vẫn đến từ chênh lệch confidence trong khoảng. CSV ở máy này có 76.728 hàng, báo cáo cũ có 76.738 hàng. Không ghép hai kết quả như một lần chạy.
 - [Tổng hợp E1 và E1c](confidence_controlled_e1_e1c.md) có số liệu ba seed. Thiếu hàng dự đoán E1c để tái tính đối chứng ghép cặp. Thử nghiệm dưới đây chỉ dùng E1 hiện có.
 
 ## Thử nghiệm thăm dò

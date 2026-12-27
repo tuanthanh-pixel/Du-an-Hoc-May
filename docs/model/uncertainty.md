@@ -20,7 +20,7 @@ Trong mô hình cũ có hai lớp, vacuity bằng 1 trừ tổng belief hai lớ
 
 ## Đo lại trên validation
 
-Trên máy có dữ liệu D-Fire và GPU, chạy `python src/analyze_uncertainty.py --out runs/e1_recheck`. Chọn thư mục đầu ra mới để giữ kết quả cũ. Có thể chỉ định trọng số bằng `--baseline` và `--edl-beta`.
+Trên máy có dữ liệu D-Fire và GPU, chạy `python -m src.evaluation.analyze_uncertainty --out runs/e1_recheck`. Chọn thư mục đầu ra mới để giữ kết quả cũ. Có thể chỉ định trọng số bằng `--baseline` và `--edl-beta`.
 
 - Baseline ưu tiên `runs/baseline/baseline_yolo11n_ket_qua/best.pt`, sau đó tìm `runs/baseline/yolo11n/weights/best.pt`.
 - Beta ưu tiên lượt đã hoàn thành trong `runs/training_state_edl_beta.json` nếu còn trọng số. Khi thiếu trạng thái hoặc trọng số đó, chương trình tìm `runs/proposed/yolo11n_edl_beta/weights/best.pt`.

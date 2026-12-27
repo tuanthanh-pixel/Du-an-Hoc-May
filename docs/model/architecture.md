@@ -6,10 +6,10 @@ Canh Rừng xử lý một ảnh hoặc từng khung hình video. Đầu ra gồ
 
 | Bước | Xử lý | Mã liên quan |
 |---|---|---|
-| Đầu vào | Giữ tỷ lệ ảnh, thêm viền, đưa về RGB 640 × 640 và chia 255 | [Tiền xử lý](../../src/analyze_uncertainty.py) |
+| Đầu vào | Giữ tỷ lệ ảnh, thêm viền, đưa về RGB 640 × 640 và chia 255 | [Tiền xử lý](../../src/inference.py) |
 | Phát hiện | YOLO11n dự đoán tọa độ và điểm sigmoid cho khói (0), lửa (1) | [Nhánh Beta](../../src/edl_beta.py) |
 | Bất định | Nhánh song song học bằng chứng ủng hộ và phản đối từng lớp, trả về p và u | [Công thức](uncertainty.md) |
-| Lọc hộp | NMS dùng confidence từ 0,001, IoU 0,7 và tối đa 300 hộp | [Dự đoán ảnh](../../src/alert_risk.py) |
+| Lọc hộp | NMS dùng confidence từ 0,001, IoU 0,7 và tối đa 300 hộp | [Dự đoán ảnh](../../src/risk/alert_risk.py) |
 | Quyết định ảnh | E8 kết hợp confidence, lớp, tương tác, số hộp, điểm các hộp cùng và khác lớp cùng log(u) | [Hệ số E8](../../reports/e8/demo.json) |
 | Giải thích hộp | E7b dùng đặc trưng từ mạng, hình học và ngữ cảnh cùng u để tính `fp_risk` | [Hệ số E7b](../../reports/e7b/demo.json) |
 

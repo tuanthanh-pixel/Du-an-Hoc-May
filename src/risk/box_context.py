@@ -3,7 +3,7 @@ import numpy as np
 from scipy.special import expit
 from sklearn.linear_model import LogisticRegression
 
-from src.alert_risk import CANDIDATE, fit_model, image_features, score
+from src.risk.alert_risk import CANDIDATE, fit_model, image_features, score
 from src.risk.evaluate_boxes import box_inputs
 
 

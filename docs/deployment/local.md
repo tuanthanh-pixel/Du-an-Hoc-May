@@ -69,7 +69,7 @@ Xem [cách gộp sự kiện và đo số đợt báo](../evaluation/video.md) v
 
 - E8 xét ảnh khi có ứng viên từ 0,01. Điểm ảnh từ 0,6950797158 trở lên dẫn tới **Cảnh báo**. Điểm thấp hơn dẫn tới **Cần kiểm tra**. **Không có ứng viên** vẫn có thể là một lần bỏ sót.
 - Hộp hiển thị từ 0,25. E8 có thể cảnh báo khi chưa có hộp hiển thị. Độ tin cậy là điểm YOLO. Bất định là Beta u, tăng khi bằng chứng yếu. Rủi ro sai là ước lượng riêng của E7b. Hai chỉ số này có ý nghĩa khác nhau.
-- Kiểm tra ảnh `AoF04430.jpg` với cả [lệnh kiểm tra ảnh](../../src/alert_risk.py) và giao diện. Trên máy CPU hiện tại, E8 cảnh báo với một hộp lửa khoảng 68,9% và một hộp khói khoảng 64,5%. Đây là ví dụ minh họa.
+- Kiểm tra ảnh `AoF04430.jpg` với cả [lệnh kiểm tra ảnh](../../src/risk/alert_risk.py) và giao diện. Trên máy CPU hiện tại, E8 cảnh báo với một hộp lửa khoảng 68,9% và một hộp khói khoảng 64,5%. Đây là ví dụ minh họa.
 - [Số liệu E8](../../reports/e8/README.md) tính theo ảnh. [E10](../../reports/video/e10/README.md) và [E11a](../../reports/video/e11a/README.md) đánh giá thăm dò trên video ngắn. Chưa có mốc khởi phát để đo độ trễ phát hiện. Không dùng demo làm hệ thống báo cháy duy nhất.
 
 ## Kiểm thử nhẹ

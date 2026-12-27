@@ -23,14 +23,14 @@ Nhánh Beta dùng trọng số KL, bằng chứng và nền bằng 1, tăng dầ
 ## Chạy trên máy nhóm
 
 ```powershell
-python src/run_edl.py --mini
-python src/run_edl.py --device 0
-python src/run_edl.py --status
+python -m src.training.run_edl --mini
+python -m src.training.run_edl --device 0
+python -m src.training.run_edl --status
 ```
 
 Lệnh đầu kiểm tra một epoch với 1% dữ liệu train trong thư mục riêng. Lệnh thứ hai chạy Beta hoặc tiếp tục từ checkpoint khả dụng. Lệnh cuối đọc tiến độ từ `runs/training_state_edl_beta.json` và cập nhật `BAO_CAO_TIEN_DO_EDL_BETA.md`. Dùng Ctrl+C để tạm dừng, sau đó gọi lại lệnh thứ hai. Tránh ghi đè lượt đã chốt.
 
-Có thể chạy trực tiếp `python src/train_edl.py --device 0` khi cần một lượt mới độc lập với trình quản lý tiến độ. Muốn huấn luyện đối chứng, dùng `python src/train_baseline.py` hoặc trình tiếp tục `python src/run_training.py`.
+Có thể chạy trực tiếp `python -m src.training.train_edl --device 0` khi cần một lượt mới độc lập với trình quản lý tiến độ. Muốn huấn luyện đối chứng, dùng `python -m src.training.train_baseline` hoặc trình tiếp tục `python -m src.training.run_baseline`.
 
 ## Bàn giao và kiểm chứng
 

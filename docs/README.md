@@ -28,10 +28,19 @@ Lệnh đầu dùng [thư viện phân tích và số liệu có sẵn](evaluati
 
 ## Tra cứu lệnh cũ
 
-Chạy `python -m` trước tên mô-đun, ví dụ `python -m src.deployment.local_server`. Các lệnh cũ vẫn nhận cùng tham số và dùng cùng thư mục đầu ra trong `runs/` hoặc `reports/`.
+Chạy `python -m` trước tên mô-đun từ thư mục gốc. Cả hai cột đều dùng được với `python -m` và giữ nguyên tham số, thư mục đầu ra. Nếu từng chạy trực tiếp tệp đã di chuyển, hãy đổi sang lệnh mới, ví dụ `python src/run_edl.py --status` chuyển thành `python -m src.training.run_edl --status`.
 
 | Tên cũ | Tên dùng trong mã và tài liệu mới |
 |---|---|
+| `src.alert_risk` | `src.risk.alert_risk` |
+| `src.evaluate_risk` | `src.risk.evaluate_risk` |
+| `src.analyze_uncertainty` | `src.evaluation.analyze_uncertainty` |
+| `src.evaluate_test` | `src.evaluation.evaluate_test` |
+| `src.run_edl` | `src.training.run_edl` |
+| `src.run_training` | `src.training.run_baseline` |
+| `src.train_baseline` | `src.training.train_baseline` |
+| `src.train_edl` | `src.training.train_edl` |
+| `src.setup_telegram` | `src.deployment.setup_telegram` |
 | `src.run_e9` | `src.deployment.local_server` |
 | `src.run_e10` | `src.video.benchmark` |
 | `src.run_e11a` | `src.video.compare_policies` |
@@ -54,7 +63,7 @@ Từ 27/12/2026, thư mục làm việc và các tệp lưu trữ được tách
 | `e10/ready20/`, `e11a/`, `e13/` | Video đã rà nhãn, kết quả phát lại và phiên đo thiết bị |
 | `e11c/`, `e11d/site/` | Đầu vào ONNX và trang web đã dựng |
 | `archive/` | Kết quả E8b–E8e, E11e, E12b, E14 và nhật ký E15 |
-| `backups/` | Bốn bản ZIP trước khi dọn dự án, gồm `pre_src.zip` trước khi đổi cấu trúc mã, cùng bản kiểm kê cục bộ |
+| `backups/` | Các bản sao lưu và bản kiểm kê cục bộ. `pre_src.zip` và `pre_src_layout.zip` lưu hai mốc trước khi sắp xếp lại mã nguồn |
 
 Dùng `python -m src.video.benchmark --check --device cpu` để kiểm tra bộ 20 clip. Xem [cách giải nén và dùng bộ video khác](evaluation/video.md).
 

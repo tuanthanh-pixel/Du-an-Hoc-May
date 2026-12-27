@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 
 from src.risk.alert_data import sha256
-from src.alert_risk import ROOT, decide, image_features
+from src.risk.alert_risk import ROOT, decide, image_features
 from src.risk.calibrate_alerts import POLICIES, calibrate, cross_validate, freeze, quantiles, train_policy
 from src.data_tools.clean_manifest import independent_groups
 from src.risk.final_alerts import evaluate_locked

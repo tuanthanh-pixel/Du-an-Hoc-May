@@ -1,7 +1,7 @@
 """Bước E0: độ bất định có thêm thông tin ngoài confidence không? Chỉ dùng tập VALIDATION.
 
-    python src/analyze_uncertainty.py
-    python src/analyze_uncertainty.py --baseline runs/baseline/baseline_yolo11n_ket_qua/best.pt --out runs/e1_recheck
+    python -m src.evaluation.analyze_uncertainty
+    python -m src.evaluation.analyze_uncertainty --baseline runs/baseline/baseline_yolo11n_ket_qua/best.pt --out runs/e1_recheck
 
 Với mỗi checkpoint, chạy validation một lần, ghép detection với ground truth (IoU >= 0,5, cùng lớp) và đo:
   1. Tương quan của từng điểm bất định với 1 - confidence.
@@ -26,19 +26,13 @@ import os
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-if not __package__:
-    sys.path.insert(0, str(ROOT))
-os.environ.setdefault("YOLO_CONFIG_DIR", str(ROOT / "runs" / ".ultralytics"))
+import cv2
+import numpy as np
+import torch
+import yaml
 
-import cv2  # noqa: E402
-import numpy as np  # noqa: E402
-import torch  # noqa: E402
-import yaml  # noqa: E402
-
-import src.edl_model  # noqa: E402,F401  (cần để đọc checkpoint EDL)
-from src.paths import baseline_checkpoint, beta_checkpoint  # noqa: E402
-from ultralytics.utils.nms import non_max_suppression  # noqa: E402
+from src.inference import filter_detections, iou_matrix, letterbox, load_model
+from src.paths import ROOT, baseline_checkpoint, beta_checkpoint
 
 SUFFIXES = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}
 CONF_BINS = 10
@@ -59,34 +53,6 @@ def val_items(data_yaml: Path) -> list[tuple[Path, np.ndarray]]:
         rows = [r.split() for r in lab.read_text(encoding="utf-8").splitlines() if r.strip()] if lab.is_file() else []
         items.append((img, np.array([[float(v) for v in r[:5]] for r in rows], dtype=np.float32).reshape(-1, 5)))
     return items
-
-
-def letterbox(img: np.ndarray, size: int) -> tuple[np.ndarray, float, float, float]:
-    h, w = img.shape[:2]
-    r = size / max(h, w)
-    nh, nw = round(h * r), round(w * r)
-    out = np.full((size, size, 3), 114, dtype=np.uint8)
-    top, left = (size - nh) // 2, (size - nw) // 2
-    out[top:top + nh, left:left + nw] = cv2.resize(img, (nw, nh), interpolation=cv2.INTER_LINEAR)
-    return out, r, left, top
-
-
-# ---------------------------------------------------------------- mô hình
-def load_model(weights: Path, device: torch.device):
-    ckpt = torch.load(weights, map_location="cpu", weights_only=False)
-    model = (ckpt.get("ema") or ckpt["model"]).float().eval().to(device)
-    head = model.model[-1]
-    if getattr(head, "reg_max", 1) <= 1:
-        raise SystemExit(f"{weights}: mô hình không có DFL, không đo được dfl_entropy.")
-    return model, {"EDLDetect": "dirichlet", "BetaEDLDetect": "beta"}.get(type(head).__name__)
-
-
-def iou_matrix(a: np.ndarray, b: np.ndarray) -> np.ndarray:
-    tl = np.maximum(a[:, None, :2], b[None, :, :2])
-    br = np.minimum(a[:, None, 2:], b[None, :, 2:])
-    inter = np.prod(np.clip(br - tl, 0, None), axis=2)
-    area = lambda x: np.prod(x[:, 2:] - x[:, :2], axis=1)  # noqa: E731
-    return inter / (area(a)[:, None] + area(b)[None, :] - inter + 1e-9)
 
 
 def match(det_xyxy, det_cls, det_conf, gt_xyxy, gt_cls) -> np.ndarray:
@@ -120,7 +86,7 @@ def collect(weights: Path, items, imgsz: int, device: torch.device, batch: int) 
             metas.append((img.shape[1], img.shape[0], r, left, top))
         x = torch.stack(tensors).to(device).float() / 255
         y, preds = model(x)
-        dets, keep = non_max_suppression(y, conf_thres=0.001, iou_thres=0.7, max_det=300, nc=nc, return_idxs=True)
+        dets, keep = filter_detections(y, nc=nc)
         b, _, a = preds["boxes"].shape
         dist = preds["boxes"].float().view(b, 4, -1, a).softmax(2)
         entropy = (-(dist * dist.clamp_min(1e-12).log()).sum(2) / math.log(dist.shape[2])).mean(1)  # (B, A)
@@ -262,6 +228,9 @@ def fmt(v):
 
 def main() -> None:
     os.chdir(ROOT)
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--baseline", default="auto", help="Checkpoint YOLO11n đối chứng")
     ap.add_argument("--edl", default="runs/proposed/yolo11n_edl-3/weights/best.pt")
@@ -354,6 +323,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    for s in (sys.stdout, sys.stderr):
-        s.reconfigure(encoding="utf-8", errors="replace")
     main()

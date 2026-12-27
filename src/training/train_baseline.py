@@ -1,7 +1,7 @@
 """Train the YOLO11n baseline and record its reproducibility metadata.
 
 Run from the repository root after installing Ultralytics:
-    python src/train_baseline.py
+    python -m src.training.train_baseline
 
 The script never evaluates on the official test split. Ultralytics writes
 checkpoints, plots, and metrics under runs/baseline/yolo11n/.
@@ -12,26 +12,16 @@ import argparse
 import json
 import os
 import platform
-import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 
 import torch
-import yaml
 
+from src.paths import ROOT
+from src.training.config import git_revision, load_config
 
-ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "configs" / "baseline_train.yaml"
 os.environ.setdefault("YOLO_CONFIG_DIR", str(ROOT / "runs" / ".ultralytics"))
-
-
-def git_revision() -> str | None:
-    try:
-        return subprocess.check_output(
-            ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True, stderr=subprocess.DEVNULL
-        ).strip()
-    except (OSError, subprocess.CalledProcessError):
-        return None
 
 
 def main() -> None:
@@ -50,13 +40,11 @@ def main() -> None:
             "then rerun this script."
         ) from exc
 
-    settings = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
+    settings = load_config(CONFIG)
     overrides = {key: value for key, value in vars(args).items() if value is not None}
     for key, value in overrides.items():
         settings[key] = value
     model_name = settings.pop("model")
-    settings["data"] = str((ROOT / settings["data"]).resolve())
-    settings["project"] = str((ROOT / settings["project"]).resolve())
 
     model = YOLO(model_name)
     started_utc = datetime.now(timezone.utc).isoformat()

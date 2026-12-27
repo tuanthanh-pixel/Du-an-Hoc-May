@@ -19,7 +19,7 @@ from PIL import Image, JpegImagePlugin, PngImagePlugin, WebPImagePlugin
 from starlette.concurrency import run_in_threadpool
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from src.alert_risk import ROOT, WEIGHTS, load_detector, predict_frame
+from src.risk.alert_risk import ROOT, WEIGHTS, load_detector, predict_frame
 from src import runtime
 from src.runtime import open_video, read_sample
 

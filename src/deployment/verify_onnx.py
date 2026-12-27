@@ -11,7 +11,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from src.alert_risk import load_detector, predict_frame
+from src.risk.alert_risk import load_detector, predict_frame
 from src.runtime import CONFIG_HASHES, WEIGHTS_HASH, load_config
 from src.deployment.export_onnx import CATEGORIES, CHANNELS, COUNT, INPUTS, MODEL, RUN, SEED, sha256
 

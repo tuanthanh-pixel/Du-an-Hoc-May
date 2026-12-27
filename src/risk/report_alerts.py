@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 
 from src.risk.alert_data import sha256
-from src.alert_risk import CANDIDATE, ROOT
+from src.risk.alert_risk import CANDIDATE, ROOT
 from src.risk.calibrate_alerts import POLICIES, TARGET, save_json
 
 LABELS = ("YOLO11n gốc", "E1 · Confidence", "E1 · Ngữ cảnh", "E6 · Ngữ cảnh + u", "E8 · Ngưỡng theo nhóm")

@@ -1,15 +1,9 @@
 """Unit tests for formatting evaluation results, without running inference."""
 
-import sys
 import unittest
-from pathlib import Path
 from types import SimpleNamespace
 
-
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-
-from evaluate_test import metric_report  # noqa: E402
+from src.evaluation.evaluate_test import metric_report
 
 
 class MetricReportTests(unittest.TestCase):

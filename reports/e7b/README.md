@@ -53,8 +53,8 @@ Từ thư mục gốc, dùng cache `runs/e7/boxes.npz`, CSV E1 `runs/uncertainty
 
 ```powershell
 python -m src.risk.evaluate_context --out runs/e7b
-python -m src.alert_risk --image data/val/images/AoF04430.jpg --model reports/model/e6/demo.json
-python -m src.alert_risk --image data/val/images/AoF04430.jpg --model reports/model/e6/demo.json --box-model reports/model/e7/demo.json
+python -m src.risk.alert_risk --image data/val/images/AoF04430.jpg --model reports/model/e6/demo.json
+python -m src.risk.alert_risk --image data/val/images/AoF04430.jpg --model reports/model/e6/demo.json --box-model reports/model/e7/demo.json
 ```
 
 Demo E7b dùng mô hình giữ lại phần 0. Ảnh AoF04430.jpg có fp_risk khoảng 0,1118 cho lửa và 0,1919 cho khói. Ảnh nền AoF02898.jpg vẫn bị báo giả dù fp_risk của hộp khói là 0,4646. Demo chỉ in JSON.

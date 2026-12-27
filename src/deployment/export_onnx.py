@@ -8,7 +8,7 @@ import random
 from pathlib import Path
 from zipfile import ZipFile
 
-from src.alert_risk import ROOT, WEIGHTS, load_detector
+from src.risk.alert_risk import ROOT, WEIGHTS, load_detector
 from src.runtime import check_weights, load_config
 
 RUN = ROOT / "runs/e11c"

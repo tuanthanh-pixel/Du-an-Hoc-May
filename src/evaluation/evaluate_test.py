@@ -1,7 +1,7 @@
 """Evaluate a trained detector on the held-out test split.
 
 Run from the repository root, for example:
-    python src/evaluate_test.py --weights runs/baseline/yolo11n/weights/best.pt --device 0
+    python -m src.evaluation.evaluate_test --weights runs/baseline/yolo11n/weights/best.pt --device 0
 
 This script only evaluates. It does not train, tune thresholds, or change weights.
 """
@@ -11,7 +11,6 @@ import argparse
 import json
 import os
 import platform
-import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -19,8 +18,8 @@ from typing import Any
 import torch
 import yaml
 
+from src.paths import ROOT
 
-ROOT = Path(__file__).resolve().parents[1]
 os.environ.setdefault("YOLO_CONFIG_DIR", str(ROOT / "runs" / ".ultralytics"))
 
 
@@ -70,7 +69,7 @@ def metric_report(metrics: Any, names: dict[int, str] | list[str]) -> dict[str, 
     }
 
 
-def main() -> None:
+def main(argv=None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--weights",
@@ -92,7 +91,7 @@ def main() -> None:
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--project", default="runs/test_evaluation")
     parser.add_argument("--name", default="test")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     weights = resolve_path(args.weights)
     data_yaml = resolve_path(args.data)
@@ -113,7 +112,6 @@ def main() -> None:
 
     try:
         from ultralytics import __version__ as ultralytics_version
-        sys.path.insert(0, str(ROOT))
         from src.edl_beta import BetaEDLYOLO, is_beta_checkpoint
         from src.edl_model import EDLYOLO
     except ImportError as exc:

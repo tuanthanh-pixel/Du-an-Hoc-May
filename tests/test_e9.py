@@ -11,7 +11,7 @@ import numpy as np
 from fastapi.testclient import TestClient
 
 from src.deployment import local_server
-from src.alert_risk import decide
+from src.risk.alert_risk import decide
 
 ORIGIN = {"Origin": "http://127.0.0.1"}
 

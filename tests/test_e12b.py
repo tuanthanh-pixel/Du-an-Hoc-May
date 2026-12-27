@@ -3,7 +3,7 @@ import subprocess
 import unittest
 from unittest.mock import patch
 
-from src import setup_telegram as setup
+from src.deployment import setup_telegram as setup
 
 
 class SetupTests(unittest.TestCase):
@@ -16,16 +16,16 @@ class SetupTests(unittest.TestCase):
                 setup.find_chat(updates, message["text"])
         self.assertEqual(setup.find_chat([{"message": other}], message["text"])["id"], -2)
 
-    @patch("src.setup_telegram.build")
-    @patch("src.setup_telegram.shutil.which", return_value="wrangler")
-    @patch("src.setup_telegram.sys.stdin.isatty", return_value=True)
-    @patch("src.setup_telegram.sys.stdout.isatty", return_value=True)
-    @patch("src.setup_telegram.secrets.token_hex", return_value="nonce")
-    @patch("src.setup_telegram.telegram")
-    @patch("src.setup_telegram.getpass.getpass")
+    @patch("src.deployment.setup_telegram.build")
+    @patch("src.deployment.setup_telegram.shutil.which", return_value="wrangler")
+    @patch("src.deployment.setup_telegram.sys.stdin.isatty", return_value=True)
+    @patch("src.deployment.setup_telegram.sys.stdout.isatty", return_value=True)
+    @patch("src.deployment.setup_telegram.secrets.token_hex", return_value="nonce")
+    @patch("src.deployment.setup_telegram.telegram")
+    @patch("src.deployment.setup_telegram.getpass.getpass")
     @patch("builtins.input", side_effect=["", "OK"])
     @patch("builtins.print")
-    @patch("src.setup_telegram.subprocess.run")
+    @patch("src.deployment.setup_telegram.subprocess.run")
     def test_token_only_in_pipe(self, run, output, user_input, token, api, *mocks):
         token.return_value = "123456:" + "z" * 32
         api.side_effect = [{"username": "bot"}, {}, [{"message": {

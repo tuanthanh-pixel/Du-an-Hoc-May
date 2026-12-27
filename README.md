@@ -16,7 +16,7 @@ Bản Python cần checkpoint `runs/proposed/yolo11n_edl_beta/weights/best.pt` c
 
 ```powershell
 python -m src.deployment.local_server
-python -m src.alert_risk --image data/val/images/AoF04430.jpg
+python -m src.risk.alert_risk --image data/val/images/AoF04430.jpg
 ```
 
 Mở [localhost:8765](http://127.0.0.1:8765) sau lệnh đầu. Chạy lệnh thứ hai trong terminal khác để kiểm tra một ảnh.
@@ -33,9 +33,11 @@ python -m src.deployment.build_site --build-only
 | Đường dẫn | Chức năng |
 |---|---|
 | `src/edl_beta.py`, `src/edl_model.py` | Nhánh Beta và các lớp dùng chung khi đọc checkpoint |
-| `src/train_edl.py`, `src/run_edl.py`, `configs/` | Huấn luyện Beta mặc định, cấu hình tại `edl_beta_train.yaml` |
+| `src/training/`, `configs/` | Huấn luyện baseline và Beta, lưu tiến độ và khôi phục checkpoint |
+| `src/evaluation/` | Phân tích bất định trên validation và đánh giá detector trên test |
+| `src/inference.py` | Nạp mô hình, chuẩn hóa kích thước ảnh, lọc hộp bằng NMS và tính IoU |
 | `src/data_tools/` | Chuẩn bị D-Fire, xử lý nhãn và chia nhóm pHash |
-| `src/risk/`, `src/alert_risk.py`, `src/runtime.py` | Hiệu chỉnh, đánh giá và chạy cảnh báo |
+| `src/risk/`, `src/runtime.py` | Hiệu chỉnh, đánh giá và chạy cảnh báo |
 | `src/paths.py` | Đường dẫn dữ liệu chạy thử và trọng số mô hình |
 | `src/video/` | Đo trên video và so sánh quy tắc cảnh báo |
 | `src/deployment/` | Chạy web local, xuất và kiểm tra ONNX, đóng gói website |

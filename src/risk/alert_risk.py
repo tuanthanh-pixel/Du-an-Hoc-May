@@ -1,4 +1,4 @@
-"""E8 image-level alert with E7b box risk. Demo: python -m src.alert_risk --image PATH"""
+"""E8 image-level alert with E7b box risk. Demo: python -m src.risk.alert_risk --image PATH"""
 from __future__ import annotations
 
 import argparse
@@ -85,7 +85,7 @@ def predict_image(path, model, target, weights=WEIGHTS, device="cpu", box_model=
 
 def load_detector(weights=WEIGHTS, device="cpu"):
     import torch
-    from src.analyze_uncertainty import load_model
+    from src.inference import load_model
 
     net, variant = load_model(weights, torch.device(device))
     if variant != "beta" or net.names != {0: "smoke", 1: "fire"}:
@@ -96,15 +96,14 @@ def load_detector(weights=WEIGHTS, device="cpu"):
 def predict_frame(img, net, model, target, device="cpu", box_model=None):
     """Use the same E8 decision and E7b display logic on a BGR frame."""
     import torch
-    from src.analyze_uncertainty import letterbox, non_max_suppression
+    from src.inference import filter_detections, letterbox
 
     rgb, scale, left, top = letterbox(img, 640)
     x = torch.from_numpy(rgb[:, :, ::-1].copy()).permute(2, 0, 1)[None].to(device).float() / 255
     with torch.inference_mode():
         y, preds = net(x)
         dense = y[0, :6].T.clone().cpu().numpy()
-        boxes, indices = non_max_suppression(y, conf_thres=.001, iou_thres=.7, max_det=300,
-                                             nc=2, return_idxs=True)
+        boxes, indices = filter_detections(y, nc=2)
         det = boxes[0].cpu().numpy()
     classes = det[:, 5].astype(int)
     u = det[np.arange(len(det)), 6 + classes]
@@ -146,7 +145,7 @@ def predict_frame(img, net, model, target, device="cpu", box_model=None):
             "alert_without_visible_box": result["decision"] == "alert" and not boxes}
 
 
-if __name__ == "__main__":
+def main() -> None:
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--image", type=Path, required=True)
     cli.add_argument("--model", type=Path, default=ROOT / "reports/e8/demo.json")
@@ -157,3 +156,7 @@ if __name__ == "__main__":
     print(json.dumps(predict_image(args.image.resolve(), json.loads(args.model.read_text(encoding="utf-8")),
                                    args.target, device=args.device,
                                    box_model=json.loads(args.box_model.read_text(encoding="utf-8"))), indent=2))
+
+
+if __name__ == "__main__":
+    main()

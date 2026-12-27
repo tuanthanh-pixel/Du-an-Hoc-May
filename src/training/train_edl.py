@@ -1,7 +1,7 @@
 """Train the YOLO11n + EDL proposed model.
 
 Run from the repository root:
-    python src/train_edl.py --device 0
+    python -m src.training.train_edl --device 0
 
 The run uses train/validation only. It never evaluates the test split.
 """
@@ -11,29 +11,17 @@ import argparse
 import json
 import os
 import platform
-import subprocess
-import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 import torch
-import yaml
 
+from src.paths import ROOT
+from src.training.config import git_revision, load_config
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
 os.environ.setdefault("YOLO_CONFIG_DIR", str(ROOT / "runs" / ".ultralytics"))
 
 CONFIG = ROOT / "configs" / "edl_beta_train.yaml"
-
-
-def git_revision() -> str | None:
-    try:
-        return subprocess.check_output(
-            ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True, stderr=subprocess.DEVNULL
-        ).strip()
-    except (OSError, subprocess.CalledProcessError):
-        return None
 
 
 def main(argv=None, *, model_class=None) -> None:
@@ -47,7 +35,7 @@ def main(argv=None, *, model_class=None) -> None:
     parser.add_argument("--annealing-epochs", type=int)
     args = parser.parse_args(argv)
 
-    config = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
+    config = load_config(CONFIG)
     edl_config = config.pop("edl")
     model_name = config.pop("model")
     for key in ("epochs", "imgsz", "batch", "device"):
@@ -58,9 +46,6 @@ def main(argv=None, *, model_class=None) -> None:
         edl_config["kl_weight"] = args.kl_weight
     if args.annealing_epochs is not None:
         edl_config["annealing_epochs"] = args.annealing_epochs
-
-    config["data"] = str((ROOT / config["data"]).resolve())
-    config["project"] = str((ROOT / config["project"]).resolve())
 
     from ultralytics import __version__ as ultralytics_version
 

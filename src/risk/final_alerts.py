@@ -7,11 +7,11 @@ import numpy as np
 import pandas as pd
 
 from src.risk.alert_data import BASELINE, infer, sha256
-from src.alert_risk import CANDIDATE, DISPLAY, ROOT, WEIGHTS, score
+from src.risk.alert_risk import CANDIDATE, DISPLAY, ROOT, WEIGHTS, score
 from src.risk.calibrate_alerts import (POLICIES, REPEATS, SEED, TARGET, boot_counts, paired,
                                   save_json, summary)
 from src.data_tools.clean_manifest import build
-from src.evaluate_risk import group_weights
+from src.risk.evaluate_risk import group_weights
 from src.data_tools.split_validation import image_category
 
 

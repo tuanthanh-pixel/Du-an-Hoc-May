@@ -9,9 +9,9 @@ from scipy.special import logit
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
 
-from src.alert_risk import CANDIDATE, ROOT
+from src.risk.alert_risk import CANDIDATE, ROOT
 from src.risk.box_features import CACHE
-from src.evaluate_risk import group_weights, interval, split_folds, validation
+from src.risk.evaluate_risk import group_weights, interval, split_folds, validation
 
 
 def matched_pairs(c, cls, tp, folds):

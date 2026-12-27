@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from src.evaluate_risk import EDA, ROOT
+from src.risk.evaluate_risk import EDA, ROOT
 from src.data_tools.split_validation import make_groups
 
 

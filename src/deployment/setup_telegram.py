@@ -1,9 +1,9 @@
 """Interactive E12b setup for a dedicated Telegram bot. Run in a private terminal."""
+import argparse
 import getpass
 from http.client import HTTPSConnection, HTTPException
 import json
 import os
-from pathlib import Path
 import re
 import secrets
 import shutil
@@ -86,9 +86,14 @@ def configure():
     print("Mở https://canh-rung.pages.dev/ → Telegram → nhập mã vận hành → Gửi tin thử.")
 
 
-if __name__ == "__main__":
+def main() -> None:
+    argparse.ArgumentParser(description=__doc__).parse_args()
     try:
         configure()
     except (OSError, HTTPException, KeyError, ValueError, getpass.GetPassWarning, EOFError, KeyboardInterrupt) as exc:
         # Never include the Telegram URL, token, response body or subprocess stdin in diagnostics.
         sys.exit(str(exc) if type(exc) is ValueError else "Thiết lập bị gián đoạn. Kiểm tra mạng và terminal.")
+
+
+if __name__ == "__main__":
+    main()

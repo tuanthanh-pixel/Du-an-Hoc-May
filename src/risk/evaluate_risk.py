@@ -1,4 +1,4 @@
-"""Group-disjoint validation of E6. Run from the repository: python -m src.evaluate_risk"""
+"""Group-disjoint validation of E6. Run from the repository: python -m src.risk.evaluate_risk"""
 from __future__ import annotations
 
 import argparse
@@ -11,7 +11,7 @@ import pandas as pd
 import sklearn
 from sklearn.model_selection import StratifiedGroupKFold
 
-from src.alert_risk import (CANDIDATE, DISPLAY, METHODS, ROOT, TARGETS, fit_model,
+from src.risk.alert_risk import (CANDIDATE, DISPLAY, METHODS, ROOT, TARGETS, fit_model,
                             image_features, score)
 from src.data_tools.split_validation import image_category, make_groups
 

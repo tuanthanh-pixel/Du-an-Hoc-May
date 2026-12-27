@@ -5,7 +5,7 @@ Trang [Canh Rừng](https://canh-rung.pages.dev/) mặc định mô phỏng. Ch�
 ## Thiết lập một nơi nhận cố định
 
 1. Dùng bot riêng của nhóm. Nếu token từng xuất hiện trong chat hoặc ảnh chụp, vào [BotFather](https://t.me/BotFather), dùng `/revoke` để thu hồi, sau đó lấy token mới bằng `/token` nếu cần. Kiểm tra bot không gắn webhook của dịch vụ khác.
-2. Mở PowerShell riêng trong thư mục gốc trên máy triển khai, nơi có gói E11c, thư viện E11d và hồ sơ Wrangler `canh-rung`. Chạy `python -m src.setup_telegram`. Nhập token mới vào lời nhắc ẩn. Không đưa token vào lệnh, website hay chat.
+2. Mở PowerShell riêng trong thư mục gốc trên máy triển khai, nơi có gói E11c, thư viện E11d và hồ sơ Wrangler `canh-rung`. Chạy `python -m src.deployment.setup_telegram`. Nhập token mới vào lời nhắc ẩn. Không đưa token vào lệnh, website hay chat.
 3. Nhắn dòng lệnh ngẫu nhiên mà chương trình hiển thị cho bot hoặc thêm bot vào nhóm và gửi dòng đó trong nhóm. Bot cần quyền gửi tin và quyền gửi ảnh nếu sử dụng ảnh. Nhấn Enter trong PowerShell. Kiểm tra đúng bot, tên và ID nơi nhận trước khi gõ `OK`.
 4. Chương trình lưu bốn secret cho môi trường production qua đầu vào chuẩn của Wrangler, tạo mã vận hành bắt đầu bằng `cr_` và triển khai lại trang. Cất mã vào trình quản lý mật khẩu, đóng cửa sổ sau khi hoàn tất. Chạy lại sẽ thay mã cũ khi bản mới được phát hành. Không chia sẻ ảnh màn hình terminal.
 5. Tải lại trang, bấm **Telegram · Mô phỏng**, nhập mã vận hành và chọn **Kiểm tra kết nối**. Kiểm tra tên nơi nhận. Chọn **Gửi tin thử**, xác nhận và kiểm tra tin trên điện thoại. Nút **Thử cảnh báo** ở ngoài hộp thoại luôn mô phỏng.

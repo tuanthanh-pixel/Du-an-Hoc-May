@@ -4,14 +4,14 @@ from pathlib import Path
 
 import numpy as np
 
-from src.alert_risk import CANDIDATE, ROOT, WEIGHTS
+from src.risk.alert_risk import CANDIDATE, ROOT, WEIGHTS
 
 CACHE = ROOT / "runs/e7/boxes.npz"
 
 
 def geometry(boxes, classes, dense, shape):
     """Normalize dimensions to the original image region and count overlapping anchors."""
-    from src.analyze_uncertainty import iou_matrix
+    from src.inference import iou_matrix
 
     w, h, left, top = shape
     wh = np.maximum(boxes[:, 2:] - boxes[:, :2], .01) / [w, h]
@@ -44,7 +44,8 @@ def neck_vectors(maps, indices):
 def extract(out, device, batch):
     import cv2
     import torch
-    from src.analyze_uncertainty import letterbox, load_model, match, non_max_suppression, val_items
+    from src.evaluation.analyze_uncertainty import match, val_items
+    from src.inference import filter_detections, letterbox, load_model
 
     if out.exists():
         raise FileExistsError(out)
@@ -67,8 +68,7 @@ def extract(out, device, batch):
             x = torch.from_numpy(np.stack(tensors)).permute(0, 3, 1, 2).contiguous().to(device).float() / 255
             y, preds = model(x)
             dense_batch = y.transpose(1, 2)[:, :, :6].clone()
-            dets, indices = non_max_suppression(y, conf_thres=.001, iou_thres=.7,
-                                                max_det=300, nc=2, return_idxs=True)
+            dets, indices = filter_detections(y, nc=2)
             for i, (_, gt) in enumerate(part):
                 keep = dets[i][:, 4] >= CANDIDATE
                 if not keep.any():

@@ -7,8 +7,8 @@ import numpy as np
 import pandas as pd
 
 from src.risk.alert_data import BASELINE, BASELINE_CACHE, sha256
-from src.alert_risk import CANDIDATE, DISPLAY, ROOT, TARGETS, WEIGHTS, fit_model, score
-from src.evaluate_risk import (SOURCE, aggregate, group_weights, interval, metrics,
+from src.risk.alert_risk import CANDIDATE, DISPLAY, ROOT, TARGETS, WEIGHTS, fit_model, score
+from src.risk.evaluate_risk import (SOURCE, aggregate, group_weights, interval, metrics,
                                partitions, split_folds, validation)
 
 TARGET = .90

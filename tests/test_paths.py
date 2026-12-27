@@ -10,6 +10,15 @@ from src.paths import baseline_checkpoint, beta_checkpoint
 class LegacyCommandsTest(unittest.TestCase):
     def test_old_commands_forward_to_current_main(self):
         commands = {
+            "alert_risk": "risk.alert_risk",
+            "evaluate_risk": "risk.evaluate_risk",
+            "analyze_uncertainty": "evaluation.analyze_uncertainty",
+            "evaluate_test": "evaluation.evaluate_test",
+            "run_edl": "training.run_edl",
+            "run_training": "training.run_baseline",
+            "train_baseline": "training.train_baseline",
+            "train_edl": "training.train_edl",
+            "setup_telegram": "deployment.setup_telegram",
             "run_e9": "deployment.local_server",
             "run_e10": "video.benchmark",
             "run_e11a": "video.compare_policies",

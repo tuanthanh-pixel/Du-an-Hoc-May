@@ -8,10 +8,10 @@ import pandas as pd
 from sklearn.metrics import roc_auc_score
 
 from src.risk import box_context
-from src.alert_risk import CANDIDATE, DISPLAY, ROOT, TARGETS, fit_model, score
+from src.risk.alert_risk import CANDIDATE, DISPLAY, ROOT, TARGETS, fit_model, score
 from src.risk.box_features import CACHE
 from src.risk.evaluate_boxes import compare, matched_pairs
-from src.evaluate_risk import (SOURCE, aggregate, group_weights, interval, metrics, partitions,
+from src.risk.evaluate_risk import (SOURCE, aggregate, group_weights, interval, metrics, partitions,
                                split_folds, thresholds, validation)
 
 CONTRASTS = (("joint_u", "confidence"), ("joint_u", "neck"), ("joint_u", "joint"),

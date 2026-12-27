@@ -43,8 +43,8 @@ Các ô là số ảnh nền báo giả. Ở 90,01%, riêng u giảm thêm 3 ả
 Từ thư mục gốc, dùng Python với numpy, pandas, scipy, scikit-learn (đã chạy 1.7.2) và OpenCV. Cần nhãn validation, danh sách chia tập trong reports/eda và CSV E1. Nếu thiếu cache pHash, cần ảnh validation và OpenCV có img_hash.
 
 ```powershell
-python -m src.evaluate_risk --out runs/e6
-python -m src.alert_risk --image data/val/images/AoF04430.jpg --model reports/model/e6/demo.json
+python -m src.risk.evaluate_risk --out runs/e6
+python -m src.risk.alert_risk --image data/val/images/AoF04430.jpg --model reports/model/e6/demo.json
 ```
 
 Lệnh đánh giá từ chối ghi vào thư mục đã có kết quả. Đổi tham số --out cho lượt sau. Demo cần checkpoint E1 trong runs/proposed/yolo11n_edl_beta/weights/best.pt, PyTorch và Ultralytics tương thích. Demo sử dụng một mô hình thăm dò học ở phần 3 và 4, hiệu chỉnh ở phần 1 và 2, giữ phần 0 để kiểm tra. Lệnh dự đoán chỉ in JSON và không gửi thông báo. Ba trạng thái là alert, review và no_candidate. Không có ứng viên vẫn có thể là bỏ sót.
@@ -52,8 +52,8 @@ Lệnh đánh giá từ chối ghi vào thư mục đã có kết quả. Đổi 
 Nếu máy mới thiếu CSV, chạy lệnh dưới trong thư mục đầu ra mới với checkpoint E1 và ảnh validation, sau đó truyền CSV cho bộ đánh giá.
 
 ```powershell
-python src/analyze_uncertainty.py --edl-beta runs/proposed/yolo11n_edl_beta/weights/best.pt --out runs/e1_export
-python -m src.evaluate_risk --input runs/e1_export/e1_detection_details.csv --out runs/e6_replay
+python -m src.evaluation.analyze_uncertainty --edl-beta runs/proposed/yolo11n_edl_beta/weights/best.pt --out runs/e1_export
+python -m src.risk.evaluate_risk --input runs/e1_export/e1_detection_details.csv --out runs/e6_replay
 ```
 
 [Chỉ số và khoảng tin cậy](metrics.json) · [Dự đoán theo ảnh](predictions.csv) · [Hệ số và ngưỡng demo](demo.json) · [Bản thăm dò trước khi tách điểm hộp](../edl/de-xuat-uoc-luong-rui-ro.md)

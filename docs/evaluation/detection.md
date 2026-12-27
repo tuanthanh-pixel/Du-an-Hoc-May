@@ -33,4 +33,4 @@ Recall cảnh báo lấy số ảnh dương được báo và có ít nhất m�
 
 Nối các ảnh có khoảng cách Hamming giữa hai pHash 64 bit ≤ 8. Loại toàn bộ nhóm liên thông chạm train hoặc validation, kể cả qua ảnh trung gian. [Danh sách còn lại](../../reports/e8/clean.csv) gồm 1.963/4.306 ảnh thuộc 1.945 nhóm.
 
-E8 đạt 1.220/1.272 ảnh dương đúng (95,91%) và 15/691 ảnh nền báo giả (2,17%). Hai khoảng tin cậy 95% lần lượt là 94,76–96,94% và 1,12–3,40% qua 2.000 lần bootstrap theo nhóm với ngưỡng cố định. Lệnh `run_edl.py --test` đánh giá detector trên test gốc, không tái lập phép đo E8. Giữ nguyên test đã đo. Dùng tập độc lập mới khi thay đổi mô hình sau khi xem kết quả.
+E8 đạt 1.220/1.272 ảnh dương đúng (95,91%) và 15/691 ảnh nền báo giả (2,17%). Hai khoảng tin cậy 95% lần lượt là 94,76–96,94% và 1,12–3,40% qua 2.000 lần bootstrap theo nhóm với ngưỡng cố định. Lệnh `python -m src.training.run_edl --test` đánh giá detector trên test gốc, không tái lập phép đo E8. Giữ nguyên test đã đo. Dùng tập độc lập mới khi thay đổi mô hình sau khi xem kết quả.

@@ -15,7 +15,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 import cv2
 import psutil
 
-from src.alert_risk import ROOT, load_detector, predict_frame
+from src.risk.alert_risk import ROOT, load_detector, predict_frame
 from src.runtime import CONFIG_HASHES, WEIGHTS_HASH, check_weights, load_config, open_video, read_sample
 from src.video.metrics import aggregate, clip_metrics, timing
 

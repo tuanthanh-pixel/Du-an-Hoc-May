@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 
 from src.paths import BASELINE_WEIGHTS as BASELINE, ROOT
-from src.evaluate_risk import aggregate, validation
+from src.risk.evaluate_risk import aggregate, validation
 
 BASELINE_CACHE = ROOT / "runs/e8/baseline_val.npz"
 
@@ -22,7 +22,7 @@ def sha256(path):
 def infer(weights, folder, names, device, batch):
     """Apply the same E1 letterbox, NMS and TP matching to an explicit manifest."""
     import torch
-    from src.analyze_uncertainty import collect
+    from src.evaluation.analyze_uncertainty import collect
 
     items = []
     for name in names:

@@ -58,7 +58,7 @@ E8 phát hiện đúng 1.762/1.942 ảnh dương. So với E6, E8 thêm 31 ảnh
 - Hai checkpoint cục bộ là `runs/baseline/baseline_yolo11n_ket_qua/best.pt` và `runs/proposed/yolo11n_edl_beta/weights/best.pt`. Dùng CSV E1 của E6 cùng các cache pHash trong `reports/eda/`. Các lệnh tạo dữ liệu yêu cầu đường dẫn mới, dùng `--out` nếu đã có kết quả.
 
 ```powershell
-python -m src.alert_risk --image data/val/images/AoF04430.jpg
+python -m src.risk.alert_risk --image data/val/images/AoF04430.jpg
 python -m src.risk.report_alerts
 ```
 
