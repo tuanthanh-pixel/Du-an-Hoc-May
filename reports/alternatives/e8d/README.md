@@ -31,7 +31,7 @@ K phát hiện 60 ảnh dương E8 bỏ sót và bỏ lỡ 24 ảnh E8 phát hi�
 
 ## Kiểm tra nguồn dữ liệu
 
-Đã xác minh bốn tệp của `runs/e8d/E8d_results.zip` và đối chiếu mã SHA-256 đầu vào với E8b, E8c. Đã kiểm tra thứ tự ảnh, nhóm, phần đánh giá, nhãn và quyết định theo ngưỡng. Tính lại các chỉ số chính từ `validation/alerts.csv`, bảng hộp E8b, [dự đoán E8](../../e8/validation.csv) và tệp cục bộ `runs/uncertainty_analysis/e1_detection_details.csv`. Dùng khoảng bootstrap do máy nhóm tính. Không chạy lại huấn luyện hay mở tập test.
+Đã xác minh bốn tệp của `runs/archive/e8d/E8d_results.zip` và đối chiếu mã SHA-256 đầu vào với E8b, E8c. Đã kiểm tra thứ tự ảnh, nhóm, phần đánh giá, nhãn và quyết định theo ngưỡng. Tính lại các chỉ số chính từ `validation/alerts.csv`, bảng hộp E8b, [dự đoán E8](../../e8/validation.csv) và tệp cục bộ `runs/uncertainty_analysis/e1_detection_details.csv`. Dùng khoảng bootstrap do máy nhóm tính. Không chạy lại huấn luyện hay mở tập test.
 
 ## Phân tích trước khi chạy đầy đủ
 

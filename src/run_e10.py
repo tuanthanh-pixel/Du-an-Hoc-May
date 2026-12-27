@@ -188,16 +188,25 @@ def measure(folder, clips, predict, synchronize, *, box_risks=False):
     return rows, results, dict(timing(rows, elapsed), cpu_core_pct=cpu)
 
 
-def main():
+def build_parser():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--inputs", type=Path, default=RUN / "inputs")
+    parser.add_argument("--inputs", type=Path, default=RUN / "ready20",
+                        help="Video input directory (default: runs/e10/ready20)")
     parser.add_argument("--out", type=Path, default=RUN / "evaluation")
     parser.add_argument("--device", choices=["cuda:0", "cpu"], default="cuda:0")
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--box-risks", action="store_true",
                         help="Export visible E7b FP risks in E11a_results.zip for temporal replay")
+    return parser
+
+
+def main():
+    parser = build_parser()
     args = parser.parse_args()
     folder, out = args.inputs.resolve(), args.out.resolve()
+    if not folder.is_dir():
+        parser.error(f"Missing input directory: {folder}. Extract E10_inputs_20clips.zip "
+                     "or specify --inputs. See docs/evaluation/video.md.")
     weights = folder / "best.pt"
     os.environ["YOLO_OFFLINE"] = "true"
     os.environ["YOLO_AUTOINSTALL"] = "false"

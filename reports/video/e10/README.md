@@ -69,15 +69,12 @@ Rà soát thủ công các khung hình lấy mẫu từ từng video, xem kỹ k
 
 ## Chạy trên máy nhóm
 
-Gửi riêng `runs/e10/E10_inputs_20clips.zip`. Đặt tệp cạnh `data.yaml` trên máy nhóm và dùng thư mục giải nén mới, tránh trộn với gói cũ. Bản gốc trên máy chuẩn bị vẫn nằm trong `runs/e10/inputs`. Bản đã rà soát nằm trong `runs/e10/ready20`.
+Gửi riêng `runs/e10/E10_inputs_20clips.zip` nếu máy nhóm chưa có bộ video đã rà nhãn. Đặt gói trong `runs/e10/` trên máy nhận. Chỉ giải nén khi chưa có `ready20/`. Các lệnh sau dùng mã hiện tại.
 
 ```powershell
-git fetch origin
-git switch experiment/e10
-git pull --ff-only origin experiment/e10
-python -m zipfile -e E10_inputs_20clips.zip runs/e10/ready20
-python -m src.run_e10 --check --inputs runs/e10/ready20
-python -m src.run_e10 --inputs runs/e10/ready20 --out runs/e10/evaluation20
+python -m zipfile -e runs/e10/E10_inputs_20clips.zip runs/e10/ready20
+python -m src.run_e10 --check
+python -m src.run_e10 --out runs/e10/evaluation20
 ```
 
 Kỳ vọng 20 clip và 534 mẫu. Trả về `runs/e10/evaluation20/E10_results.zip`. Xem thêm [định nghĩa chỉ số](../../../docs/evaluation/video.md).

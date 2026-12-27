@@ -10,30 +10,42 @@ Giữ nguyên YOLO11n Beta EDL, E8 và E7b. Đo trên video mới, không huấn
 
 ### Chạy trên máy GPU
 
-Dùng máy nhóm có PyTorch CUDA, Ultralytics 8.4.239, OpenCV có FFmpeg, NumPy, PyYAML, pandas, SciPy, scikit-learn và psutil. Đặt gói riêng `E10_inputs.zip` ở thư mục gốc cạnh `data.yaml`. Trong PowerShell chạy các lệnh sau.
+Dùng máy nhóm có PyTorch CUDA, Ultralytics 8.4.239, OpenCV có FFmpeg, NumPy, PyYAML, pandas, SciPy, scikit-learn và psutil. Mặc định E10 đọc `runs/e10/ready20/`. Trên máy mới, nhận riêng `E10_inputs_20clips.zip`, đặt gói trong `runs/e10/` và chạy lệnh giải nén sau từ thư mục gốc. Bỏ qua lệnh này nếu đã có `ready20/`.
 
 ```powershell
-Expand-Archive -LiteralPath .\E10_inputs.zip -DestinationPath .\runs\e10\inputs
+python -m zipfile -e runs/e10/E10_inputs_20clips.zip runs/e10/ready20
+```
+
+Kiểm tra đầu vào trước khi chạy trên GPU. Bộ đã duyệt gồm 20 clip và 534 mẫu, với 5 clip nền, 12 clip đã có khói hoặc lửa và 3 clip chưa rõ nhãn.
+
+```powershell
 python -m src.run_e10 --check
 python -m src.run_e10
 ```
 
-Chỉ giải nén một lần. Nếu đã có thư mục đầu vào, giữ nguyên và kiểm tra trước khi bổ sung tệp. `--check` kiểm tra ba tệp mô hình, môi trường, thông tin video, nhãn và tệp trùng. Bước này chưa chạy suy luận. Máy không có CUDA có thể kiểm tra bằng `--check --device cpu`. Không trộn kết quả đo trên các thiết bị khác nhau.
+`--check` kiểm tra ba tệp mô hình, môi trường, thông tin video, nhãn và tệp trùng. Bước này chưa chạy suy luận. Máy không có CUDA có thể kiểm tra bằng `python -m src.run_e10 --check --device cpu`. Không trộn kết quả đo trên các thiết bị khác nhau.
 
 **Gửi lại duy nhất `runs/e10/evaluation/E10_results.zip`.** Gói gồm README, metrics.json, clips.csv và frames.csv. Không kèm khung hình, video, tên tệp gốc hay checkpoint. Mỗi clip có mã và SHA-256 để đối chiếu. Muốn chạy lại sau khi bổ sung dữ liệu, dùng thư mục mới như `--out runs/e10/evaluation_02`. Giữ các gói đầu vào, kết quả và video ngoài Git.
 
-### Bổ sung video trước khi chạy
+### Đánh giá một bộ video mới
+
+Giữ nguyên bộ 20 clip. Tạo thư mục riêng, ví dụ `runs/e10/new_clips/`, với bản sao của `best.pt`, `e8.json`, `e7b.json` từ bộ đã duyệt. Thêm `onsets.csv` và thư mục `videos/` theo mô tả dưới đây. Dùng `--inputs` khi kiểm tra và khi đánh giá.
+
+```powershell
+python -m src.run_e10 --check --inputs runs/e10/new_clips --device cpu
+python -m src.run_e10 --inputs runs/e10/new_clips --out runs/e10/evaluation_new
+```
 
 Đặt MP4 hoặc WebM có tốc độ khung hình cố định trực tiếp trong các thư mục sau. Dùng clip có quyền sử dụng, giữ lại nguồn và mốc cắt trong ghi chú cục bộ. Tránh video tổng hợp, tua nhanh, cảnh chuyển đột ngột, nhiều bản của cùng một sự kiện hoặc khung đã vẽ dự đoán. Xác định nhãn trước khi xem dự đoán.
 
-| Thư mục trong `runs/e10/inputs/videos/` | Điều kiện | Chỉ số bổ sung |
+| Thư mục trong `runs/e10/new_clips/videos/` | Điều kiện | Chỉ số bổ sung |
 |---|---|---|
 | `background/` | Suốt clip không có khói hay lửa. Có thể có mây, bụi, sương hoặc nắng đỏ | Đợt báo giả mỗi giờ |
 | `onset/` | Một sự kiện, có đoạn nền trước đó, thấy rõ khói hoặc lửa bắt đầu và còn xuất hiện đến cuối | Độ trễ và recall sự kiện |
 | `ongoing/` | Đã có khói hoặc lửa ở khung đầu | Thời điểm báo đầu trong clip |
 | `unlabeled/` | Chưa chắc nhãn hoặc chưa xác định được mốc khởi phát | Tốc độ, trạng thái và độ ổn định |
 
-Với từng tệp trong `onset/`, ghi tên tệp và thời điểm đầu tiên mắt người thấy khói hoặc lửa, tính bằng giây từ đầu clip, dấu chấm thập phân. Ví dụ nội dung `runs/e10/inputs/onsets.csv` khi đã thêm hai clip tương ứng.
+Với từng tệp trong `onset/`, ghi tên tệp và thời điểm đầu tiên mắt người thấy khói hoặc lửa, tính bằng giây từ đầu clip, dấu chấm thập phân. Ví dụ nội dung `runs/e10/new_clips/onsets.csv` khi đã thêm hai clip tương ứng.
 
 ```csv
 file,onset_s

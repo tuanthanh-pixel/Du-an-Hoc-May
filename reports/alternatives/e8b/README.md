@@ -23,7 +23,7 @@ Kết quả A–E trên RTX 3050 dùng ba checkpoint chuẩn. Hai seed 0 và 1 �
 
 ### Dữ liệu đối chiếu
 
-[Lượt A cục bộ](baseline_metrics.json) đạt Conditional AUROC 0,5531 trên GTX 1650. Lượt A cùng máy với B–E đạt 0,5554 và có 3.274 quyết định khớp cột `baseline_alert` của E8. Dùng lượt sau để so sánh A–E. Tra `image_id` trong bảng hộp ensemble (`validation/ensemble_boxes.csv`) hoặc bảng hộp A (`validation/A_boxes.csv`) theo chỉ số dòng từ 0 trong bảng cảnh báo (`validation/alerts.csv`). Checkpoint trả về vẫn nằm trong `runs/e8b/E8b_results.zip`, tách biệt với lượt cục bộ chạy dở.
+[Lượt A cục bộ](baseline_metrics.json) đạt Conditional AUROC 0,5531 trên GTX 1650. Lượt A cùng máy với B–E đạt 0,5554 và có 3.274 quyết định khớp cột `baseline_alert` của E8. Dùng lượt sau để so sánh A–E. Tra `image_id` trong bảng hộp ensemble (`validation/ensemble_boxes.csv`) hoặc bảng hộp A (`validation/A_boxes.csv`) theo chỉ số dòng từ 0 trong bảng cảnh báo (`validation/alerts.csv`). Checkpoint trả về vẫn nằm trong `runs/archive/e8b/E8b_results.zip`, tách biệt với lượt cục bộ chạy dở.
 
 ## Đối chứng
 
@@ -51,6 +51,8 @@ Mục tiêu hiệu chỉnh là recall 90% và recall có trọng số nhóm 92%.
 
 ## Cấu hình
 
-Ultralytics 8.4.239, 640 px, batch 11, tối đa 100 epoch và patience 10. Seed 3407 dùng RTX 3050. Lượt chạy thử seed 0 trên GTX 1650 đã dừng sau một epoch hoàn chỉnh và không dùng trong đánh giá. Các lượt mới khởi tạo độc lập từ `yolo11n.pt`. Khi tiếp tục, chương trình dùng `runs/e8b/seed*/weights/last.pt` và bỏ qua seed đã có `complete.json`.
+Ultralytics 8.4.239, 640 px, batch 11, tối đa 100 epoch và patience 10. Seed 3407 dùng RTX 3050. Lượt chạy thử seed 0 trên GTX 1650 đã dừng sau một epoch hoàn chỉnh và không dùng trong đánh giá. Các lượt mới khởi tạo độc lập từ `yolo11n.pt`. Ở commit `8c60360`, chương trình dùng `runs/e8b/seed*/weights/last.pt` và bỏ qua seed đã có `complete.json`.
+
+Lệnh bên dưới dùng cấu trúc cũ. Nếu cần chạy lại mã lịch sử, dùng bản sao riêng của `runs/archive/e8b/` tại `runs/e8b/` trong thư mục làm việc của commit cũ.
 
 Tính lại từ cache bằng `python -m src.evaluate_ensemble --out runs/e8b/recheck`. Thêm `--single` để chỉ chạy A. Khi thay đổi dữ liệu hoặc cách ghép hộp, tạo lại cache `runs/e8b/single.npz` và `runs/e8b/ensemble.npz` trước khi so sánh.

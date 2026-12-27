@@ -16,6 +16,12 @@ def rows(states):
 
 
 class VideoMetricsTest(unittest.TestCase):
+    def test_input_directory_defaults_to_reviewed_clips_and_allows_override(self):
+        parser = run_e10.build_parser()
+        self.assertEqual(parser.parse_args([]).inputs, run_e10.ROOT / "runs/e10/ready20")
+        custom = Path("runs/e10/new_clips")
+        self.assertEqual(parser.parse_args(["--inputs", str(custom)]).inputs, custom)
+
     def test_false_alarms_are_runs_and_exposure_is_pooled(self):
         first = clip_metrics("background", 6, rows("AAR-AA"))
         other = clip_metrics("background", 4, rows("AA--"))

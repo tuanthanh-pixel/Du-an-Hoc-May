@@ -37,12 +37,12 @@ Chạy `python -m src.run_e15` từ thư mục gốc để kiểm tra dữ liệ
 
 [Danh sách 23 tệp](archive.csv) ghi đường dẫn cũ, dung lượng và SHA-256 của từng bản trong ZIP và Git. Các tệp chủ yếu là dự đoán chi tiết từ những thí nghiệm đã dừng. Bản Windows có thể dùng CRLF trong khi Git lưu LF.
 
-- Trên máy dọn mã, `runs/e15/reports_before_cleanup.zip` lưu toàn bộ 137 tệp ban đầu, gồm cả bốn tệp EDA cục bộ. Giải nén vào thư mục riêng khi cần đối chiếu.
+- Trên máy dọn mã, `runs/backups/reports_before_cleanup.zip` lưu toàn bộ 137 tệp ban đầu, gồm cả bốn tệp EDA cục bộ. Giải nén vào thư mục riêng khi cần đối chiếu.
 - Trên máy khác có lịch sử Git đầy đủ, lấy tệp theo cột `original_path` từ commit `ef7769e`. Ví dụ dưới đây xuất bảng dự đoán MC-Dropout vào một ZIP riêng. Dùng tên đầu ra mới để giữ các lần xuất trước.
 
 ```powershell
-New-Item -ItemType Directory -Force -Path runs/e15 | Out-Null
-git archive --format=zip --output=runs/e15/mc10_original.zip ef7769e -- reports/e8e/validation/mc10_boxes.csv
+New-Item -ItemType Directory -Force -Path runs/backups | Out-Null
+git archive --format=zip --output=runs/backups/mc10_original.zip ef7769e -- reports/e8e/validation/mc10_boxes.csv
 ```
 
 Giữ các tệp dữ liệu gốc và checkpoint của nhóm trong `runs/` và `data/`. Tệp ZIP báo cáo chỉ chứa nội dung của `reports/` trước khi sắp xếp.

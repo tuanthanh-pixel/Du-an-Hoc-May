@@ -39,6 +39,7 @@ python -m src.run_e11d --build-only
 | `src/web/ui/`, `src/web/browser/`, `functions/` | Giao diện, ONNX Runtime Web và API Pages |
 | `tests/`, `docs/`, `reports/` | Kiểm thử, quyết định kỹ thuật và kết quả từng giai đoạn |
 | `data/`, `runs/` | Dữ liệu, trọng số, các gói chuyển máy và đầu ra cục bộ |
+| `runs/archive/`, `runs/backups/` | Thử nghiệm đã dừng và bản sao lưu riêng trên máy nhóm |
 
 ## Kiểm tra và tái lập
 

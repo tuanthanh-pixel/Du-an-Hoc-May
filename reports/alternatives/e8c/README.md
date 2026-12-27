@@ -31,11 +31,11 @@ H thiếu 3 ảnh dương để đạt mốc 1.748. So với F, H phát hiện t
 
 ## Kiểm tra dữ liệu
 
-Đã xác minh bốn tệp trong `runs/E8c_results.zip`, mã SHA-256 của ba đầu vào và đối chiếu định danh checkpoint với E8b. Toàn bộ 28.584 hộp khớp bảng E8b. Tính lại từ CSV cho kết quả trùng về số báo giả, recall, lựa chọn kiểm tra và Conditional AUROC từng vùng. Khoảng bootstrap lấy từ báo cáo máy nhóm. Kết quả mang tính thăm dò vì E8c được đề xuất sau khi xem E8b trên cùng validation. Không mở lại tập test.
+Đã xác minh bốn tệp trong `runs/archive/e8c/E8c_results.zip`, mã SHA-256 của ba đầu vào và đối chiếu định danh checkpoint với E8b. Toàn bộ 28.584 hộp khớp bảng E8b. Tính lại từ CSV cho kết quả trùng về số báo giả, recall, lựa chọn kiểm tra và Conditional AUROC từng vùng. Khoảng bootstrap lấy từ báo cáo máy nhóm. Kết quả mang tính thăm dò vì E8c được đề xuất sau khi xem E8b trên cùng validation. Không mở lại tập test.
 
 ## Phân tích ban đầu từ E8b
 
-Tái hiện phần thống kê D và E bằng `python -m src.evaluate_e8c --audit`. Phân tích này dùng `runs/e8b/E8b_results.zip`.
+Tái hiện phần thống kê D và E bằng `python -m src.evaluate_e8c --audit`. Gói hiện ở `runs/archive/e8b/E8b_results.zip`. Khi chạy lại mã cũ, sao chép gói vào `runs/e8b/` trong thư mục làm việc của commit đó.
 
 Phân nhóm theo lớp dự đoán có confidence cao nhất trên từng ảnh có ứng viên. Ảnh nền không có ứng viên không thuộc bảng này.
 

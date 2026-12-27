@@ -34,10 +34,10 @@ Lệnh đầu ghi `runs/e13/replay.json`. So sánh với [báo cáo E13](../../r
 
 ## Tải trước và hàng đợi khi đổi nguồn
 
-Mở [chế độ đo](https://canh-rung.pages.dev/?e13=1#video), chọn **Tải trước AI**, sau đó phát video. Đợi hết tin chờ rồi tải `E13_results.json`. Lưu tên mới, ví dụ `runs/e14/E13_results_webgpu.json`, để giữ nguyên dữ liệu E13.
+Mở [chế độ đo](https://canh-rung.pages.dev/?e13=1#video), chọn **Tải trước AI**, sau đó phát video. Đợi hết tin chờ rồi tải `E13_results.json`. Lưu tên mới, ví dụ `runs/e13/E13_results_webgpu_new.json`, để giữ nguyên dữ liệu E13.
 
 ```powershell
-python -m src.run_e13 --session runs/e14/E13_results_webgpu.json
+python -m src.run_e13 --session runs/e13/E13_results_webgpu_new.json
 node --test tests/test_e11b.js tests/test_e11d.mjs tests/test_e12.js tests/test_e12b.mjs tests/test_e13.js tests/test_e14.js
 python -m unittest discover -s tests -v
 python -m src.run_e11d --build-only

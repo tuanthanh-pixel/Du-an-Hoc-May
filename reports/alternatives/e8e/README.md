@@ -41,4 +41,4 @@ Trong cùng quy trình đánh giá, baseline đạt mAP50–95 0,3960 và 72,71 
 
 - [Chỉ số và khoảng tin cậy](metrics.json), [cấu hình](train/args.yaml), [lịch sử huấn luyện](train/results.csv).
 - [Cảnh báo E8](../../e8/validation.csv), cảnh báo E8e (`validation/alerts.csv`), [206 ảnh thay đổi kết quả](mc10_vs_E8.csv), hộp khi tắt Dropout (`validation/off_boxes.csv`), hộp 10 mẫu (`validation/mc10_boxes.csv`). Cột image_id đánh số từ 0 theo thứ tự dòng dữ liệu trong alerts.csv.
-- Đã kiểm tra CRC gói, SHA-256 của hai checkpoint, nhóm ảnh, ngưỡng, số ảnh đúng và báo giả. Tính lại Conditional AUROC toàn bộ và nhóm hiển thị từ CSV cho kết quả khớp JSON. Khoảng tin cậy lấy từ lần chạy của nhóm. Giữ checkpoint trong `runs/E8e_results.zip`.
+- Đã kiểm tra CRC gói, SHA-256 của hai checkpoint, nhóm ảnh, ngưỡng, số ảnh đúng và báo giả. Tính lại Conditional AUROC toàn bộ và nhóm hiển thị từ CSV cho kết quả khớp JSON. Khoảng tin cậy lấy từ lần chạy của nhóm. Giữ checkpoint trong `runs/archive/e8e/E8e_results.zip`.
