@@ -26,8 +26,8 @@ Từ thư mục gốc, dùng Python 3.10+, Node 24 và các thư viện trong [h
 
 ```powershell
 python -m src.reporting.system_metrics
-python -m unittest discover -s tests -p test_e13.py -v
-node --test tests/test_e11b.js tests/test_e11d.mjs tests/test_e12.js tests/test_e12b.mjs tests/test_e13.js
+python -m unittest discover -s tests/reporting -p test_system_metrics.py -v
+node --test tests/web/test_temporal.js tests/web/test_detector.mjs tests/web/test_alert_events.js tests/web/test_telegram_api.mjs tests/web/test_system_metrics.js
 ```
 
 Lệnh đầu ghi `runs/e13/replay.json`. So sánh với [báo cáo E13](../../reports/web/e13/README.md). Độ trễ gửi thật phải lấy từ phiên trình duyệt. Không trộn số đo cũ với đồng hồ máy đang phát lại.
@@ -38,7 +38,7 @@ Mở [chế độ đo](https://canh-rung.pages.dev/?e13=1#video), chọn **Tải
 
 ```powershell
 python -m src.reporting.system_metrics --session runs/e13/E13_results_webgpu_new.json
-node --test tests/test_e11b.js tests/test_e11d.mjs tests/test_e12.js tests/test_e12b.mjs tests/test_e13.js tests/test_e14.js
+node --test "tests/web/test_*.*js"
 python -m unittest discover -s tests -v
 python -m src.deployment.build_site --build-only
 ```

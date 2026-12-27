@@ -1,8 +1,8 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import {decide, letterbox, nms} from "../src/web/browser/detector.mjs";
-import {compare, summary} from "../src/web/browser/compare.mjs";
+import {decide, letterbox, nms} from "../../src/web/browser/detector.mjs";
+import {compare, summary} from "../../src/web/browser/compare.mjs";
 import vm from "node:vm";
 
 const read = name=>fs.readFileSync(name,"utf8");

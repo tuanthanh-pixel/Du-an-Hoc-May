@@ -29,9 +29,9 @@ Trang [Canh Rừng](https://canh-rung.pages.dev/) mặc định mô phỏng. Ch�
 `functions/api/telegram.js` chỉ hoạt động trên tên miền chính, với D1 `ALERTS` đã tạo bảng bằng `src/web/schema.sql`. Không đưa thư mục functions vào thư mục tĩnh. Giữ các secret `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `TELEGRAM_LABEL` và `OPERATOR_KEY` trên Cloudflare. Khi đã tải secret thành công nhưng phát hành lỗi, chạy lại lệnh deploy cuối từ thư mục gốc.
 
 ```powershell
-node --test tests/test_e11b.js tests/test_e11d.mjs tests/test_e12.js tests/test_e12b.mjs
-python -m unittest discover -s tests -p test_e11d.py -v
-python -m unittest discover -s tests -p test_e12b.py -v
+node --test tests/web/test_temporal.js tests/web/test_detector.mjs tests/web/test_alert_events.js tests/web/test_telegram_api.mjs
+python -m unittest discover -s tests/deployment -p test_build_site.py -v
+python -m unittest discover -s tests/deployment -p test_setup_telegram.py -v
 python -m src.deployment.build_site --build-only
 wrangler.cmd pages deploy runs/e11d/site --project-name canh-rung --branch main --profile canh-rung
 ```

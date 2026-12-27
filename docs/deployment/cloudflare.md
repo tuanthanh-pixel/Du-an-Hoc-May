@@ -25,8 +25,8 @@ Tại thư mục gốc, dùng gói E11c đã kiểm tra và môi trường theo 
 ```powershell
 npm.cmd ci --prefix src/web/browser --ignore-scripts --no-audit --no-fund
 python -m src.deployment.build_site --build-only
-node --test tests/test_e11b.js tests/test_e11d.mjs tests/test_e12.js tests/test_e12b.mjs tests/test_e13.js tests/test_e14.js
-python -m unittest discover -s tests -p test_e11d.py -v
+node --test "tests/web/test_*.*js"
+python -m unittest discover -s tests/deployment -p test_build_site.py -v
 wrangler.cmd pages project list --profile canh-rung
 ```
 

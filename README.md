@@ -44,15 +44,20 @@ python -m src.deployment.build_site --build-only
 | `src/reporting/` | Tổng hợp hiệu năng E13 và tạo bảng, biểu đồ E15 |
 | `src/legacy_cli/` | Giữ các lệnh cũ như `python -m src.run_e9`. Xem [bảng tra lệnh](docs/README.md#tra-cứu-lệnh-cũ) |
 | `src/web/ui/`, `src/web/browser/`, `functions/` | Giao diện, ONNX Runtime Web và API Pages |
-| `tests/`, `docs/`, `reports/` | Kiểm thử, quyết định kỹ thuật và kết quả từng giai đoạn |
+| `tests/` | Kiểm thử mô hình, rủi ro, video, triển khai, báo cáo và web theo [nhóm chức năng](docs/README.md#kiểm-tra-nhanh) |
+| `docs/`, `reports/` | Quyết định kỹ thuật và kết quả từng giai đoạn |
 | `data/`, `runs/` | Dữ liệu, trọng số, các gói chuyển máy và đầu ra cục bộ |
 | `runs/archive/`, `runs/backups/` | Thử nghiệm đã dừng và bản sao lưu riêng trên máy nhóm |
+| `data.yaml`, `yolo11n.pt` | Cấu hình D-Fire và trọng số khởi tạo cục bộ khi huấn luyện |
+| `wrangler.toml`, `functions/` | Cấu hình Pages, liên kết D1 và API Telegram |
 
 ## Kiểm tra và tái lập
 
+Chạy từ thư mục gốc với [môi trường Python](docs/deployment/local.md) và Node.js 24. Bộ kiểm thử web dùng các thư viện đã cài bằng `npm.cmd ci` ở bước dựng web.
+
 ```powershell
 python -m unittest discover -s tests -v
-node --test tests/test_e11b.js tests/test_e11d.mjs tests/test_e12.js tests/test_e12b.mjs tests/test_e13.js tests/test_e14.js
+node --test "tests/web/test_*.*js"
 python -m src.reporting.generate_report
 ```
 

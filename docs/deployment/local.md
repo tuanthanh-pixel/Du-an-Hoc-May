@@ -75,8 +75,8 @@ Xem [cách gộp sự kiện và đo số đợt báo](../evaluation/video.md) v
 ## Kiểm thử nhẹ
 
 ```powershell
-node --test tests/test_e11b.js
-python -m unittest discover -s tests -p test_e9.py -v
+node --test tests/web/test_temporal.js
+python -m unittest discover -s tests/deployment -p test_local_server.py -v
 python -m unittest discover -s tests -v
 ```
 

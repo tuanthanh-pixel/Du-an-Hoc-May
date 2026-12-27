@@ -19,12 +19,28 @@ Mô hình đang dùng là YOLO11n + Beta EDL. E8 quyết định cảnh báo the
 
 ## Kiểm tra nhanh
 
+Chạy từ thư mục gốc với [môi trường Python](deployment/local.md) và Node.js 24. Cài thư viện web theo [hướng dẫn ONNX](deployment/onnx.md) trước khi chạy bộ kiểm thử JavaScript.
+
 ```powershell
 python -m src.reporting.generate_report
 python -m unittest discover -s tests -v
+node --test "tests/web/test_*.*js"
 ```
 
-Lệnh đầu dùng [thư viện phân tích và số liệu có sẵn](evaluation/detection.md), không chạy suy luận. Bộ kiểm thử tự bỏ qua các ca thiếu tệp cục bộ hoặc chưa bật tích hợp mô hình. Xem [kiểm thử web](deployment/cloudflare.md) cho phần JavaScript.
+Lệnh đầu dùng [thư viện phân tích và số liệu có sẵn](evaluation/detection.md), không chạy suy luận. Hai lệnh sau kiểm tra các nhóm sau.
+
+| Thư mục | Nội dung |
+|---|---|
+| `tests/model/` | Beta EDL, các lớp EDL dùng chung, suy luận, chỉ số detector và khôi phục huấn luyện |
+| `tests/risk/` | Rủi ro theo hộp và ảnh, hiệu chỉnh và ngưỡng cảnh báo |
+| `tests/video/` | Chỉ số theo clip và chính sách cảnh báo theo thời gian |
+| `tests/deployment/` | Web local, ONNX, đóng gói website và thiết lập Telegram giả lập |
+| `tests/reporting/` | Baseline, số liệu hệ thống E13 và báo cáo E15 |
+| `tests/web/` | Xử lý trong trình duyệt, lịch sử, hàng đợi và API Telegram giả lập |
+
+Để chạy riêng một nhóm, dùng `python -m unittest discover -s tests/risk -v` hoặc `node --test tests/web/test_detector.mjs`. Tệp `tests/test_paths.py` kiểm tra đường dẫn checkpoint và lệnh tương thích.
+
+Các phép đối chiếu báo cáo baseline dùng `reports/model/baseline/` trong Git. Một số bài cần checkpoint, gói ONNX, bản dựng web hoặc phiên đo cục bộ nên tự bỏ qua nếu thiếu tệp. Chỉ bật `$env:RUN_EDL_INTEGRATION = "1"` trên máy huấn luyện khi cần kiểm tra tích hợp mô hình.
 
 ## Tra cứu lệnh cũ
 
@@ -63,7 +79,7 @@ Từ 27/12/2026, thư mục làm việc và các tệp lưu trữ được tách
 | `e10/ready20/`, `e11a/`, `e13/` | Video đã rà nhãn, kết quả phát lại và phiên đo thiết bị |
 | `e11c/`, `e11d/site/` | Đầu vào ONNX và trang web đã dựng |
 | `archive/` | Kết quả E8b–E8e, E11e, E12b, E14 và nhật ký E15 |
-| `backups/` | Các bản sao lưu và bản kiểm kê cục bộ. `pre_src.zip` và `pre_src_layout.zip` lưu hai mốc trước khi sắp xếp lại mã nguồn |
+| `backups/` | Bản kiểm kê và các bản sao lưu cục bộ. `pre_src.zip`, `pre_src_layout.zip` và `pre_tests_root.zip` ghi lại các mốc trước khi dọn mã nguồn, kiểm thử và thư mục gốc |
 
 Dùng `python -m src.video.benchmark --check --device cpu` để kiểm tra bộ 20 clip. Xem [cách giải nén và dùng bộ video khác](evaluation/video.md).
 

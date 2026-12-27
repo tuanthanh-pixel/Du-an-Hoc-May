@@ -23,7 +23,9 @@ Use four spaces, `snake_case` for modules and functions, `PascalCase` for classe
 
 ## Testing Guidelines
 
-Run `python -m unittest discover -s tests -v`. Name files `test_*.py` and methods `test_*` on `unittest.TestCase` subclasses. In PowerShell, set `$env:RUN_EDL_INTEGRATION = "1"` before running the suite to include model integration tests. No numeric coverage minimum is configured.
+Run `python -m unittest discover -s tests -v`. Put `test_*.py` files in the matching package under `tests/`. Use `test_*` methods on `unittest.TestCase` subclasses. In PowerShell, set `$env:RUN_EDL_INTEGRATION = "1"` to include model integration tests. No numeric coverage minimum is configured.
+
+Run `node --test "tests/web/test_*.*js"` with Node 24 after installing `src/web/browser/` dependencies. Use simulated Telegram responses.
 
 Keep near-duplicate pHash groups together. Select thresholds on calibration data and reserve the official test split for final evaluation. Report achieved recall alongside false alarm rates.
 

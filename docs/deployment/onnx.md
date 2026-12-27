@@ -43,7 +43,7 @@ Cần checkpoint E1 Beta đã khóa, `reports/{e8,e7b}/demo.json`, `reports/e8/v
 python -m pip install onnx==1.22.0 onnxruntime==1.23.2
 python -m src.deployment.export_onnx --out runs/e11c_new
 python -m src.deployment.verify_onnx --inputs runs/e11c_new/E11c_inputs.zip --out runs/e11c_new --smoke
-python -m unittest discover -s tests -p test_e11c.py -v
+python -m unittest discover -s tests/deployment -p test_onnx.py -v
 ```
 
 Bản ONNX gốc opset 17 có 10.913.933 byte. SHA-256 là `308a7d591c636132fe0c6172f847b86297aa316f06c595ac2894e8d63cdcedea`. Chỉ chia sẻ gói đầu vào trong nhóm. Không đưa ZIP, ảnh validation hoặc checkpoint PyTorch lên website.
@@ -83,8 +83,8 @@ Chỉ thư mục `site/` dành cho bước triển khai tiếp theo. Tệp ONNX 
 ### Kiểm thử
 
 ```powershell
-node --test tests/test_e11b.js tests/test_e11d.mjs
-python -m unittest discover -s tests -p test_e11d.py -v
+node --test tests/web/test_temporal.js tests/web/test_detector.mjs
+python -m unittest discover -s tests/deployment -p test_build_site.py -v
 ```
 
 Ca so sánh đặc trưng E7b cần bản tĩnh đã tạo. Kiểm thử đóng gói riêng tư cần hai ZIP gốc và bộ thư viện npm. Các ca mô phỏng webcam và WebGPU không thay thế kiểm tra trên thiết bị thật.

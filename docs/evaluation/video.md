@@ -75,7 +75,7 @@ Mục tiêu là giảm số đợt báo giả và số lần đổi trạng thá
 
 ```powershell
 python -m src.video.compare_policies --source runs/e10/E10_results.zip --out runs/e11a/replay
-python -m unittest discover -s tests -p test_e11a.py -v
+python -m unittest discover -s tests/video -p test_compare_policies.py -v
 ```
 
 Chương trình đối chiếu mốc lấy mẫu, điểm số, quyết định và thống kê với báo cáo kèm theo ZIP. Kết quả gồm `metrics.json`, `clips.csv` và `frames.csv`. Gói E10 gốc chỉ có số hộp hiển thị. Khi thiếu cột `box_risks`, chương trình bỏ qua hai quy tắc cần điểm E7b và ghi rõ trạng thái này.

@@ -19,6 +19,6 @@ Phát lại quyết định E8 của [534 mẫu E11a](../e11a/with_risks/frames.
 
 ## Tái lập
 
-Từ thư mục gốc chạy `node --test tests/test_e11b.js`. Kiểm thử dùng [cùng mã với giao diện](../../../src/web/ui/temporal.js), đối chiếu cột `vote_2of3` và kiểm tra mọi quyết định E8. Cần CSV nêu trên để chạy phần đối chiếu. Không huấn luyện hoặc chọn lại ngưỡng.
+Từ thư mục gốc chạy `node --test tests/web/test_temporal.js`. Kiểm thử dùng [cùng mã với giao diện](../../../src/web/ui/temporal.js), đối chiếu cột `vote_2of3` và kiểm tra mọi quyết định E8. Cần CSV nêu trên để chạy phần đối chiếu. Không huấn luyện hoặc chọn lại ngưỡng.
 
 Phát liên tục có thể bỏ mẫu khi máy bận. Trình duyệt và OpenCV có thể giải mã, thu nhỏ ảnh khác nhau. Bảng trên không đo tốc độ phát, độ trễ đầu cuối hay độ chính xác của một lượt chạy mới trên trình duyệt.

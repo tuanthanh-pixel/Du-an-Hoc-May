@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {DatabaseSync} from "node:sqlite";
 import {test} from "node:test";
-import {onRequest} from "../functions/api/telegram.js";
+import {onRequest} from "../../functions/api/telegram.js";
 
 const origin="https://canh-rung.pages.dev";
 const code="cr_"+"a".repeat(43);

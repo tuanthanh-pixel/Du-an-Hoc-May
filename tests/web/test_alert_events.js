@@ -7,8 +7,8 @@ const vm=require("node:vm");
 const {createRequire}=require("node:module");
 const path=require("node:path");
 const {IDBFactory}=createRequire(path.resolve("src/web/browser/package.json"))("fake-indexeddb");
-const AlertWindow=require("../src/web/ui/temporal.js");
-const {AlertEpisodes,eventCaption}=require("../src/web/ui/events.js");
+const AlertWindow=require("../../src/web/ui/temporal.js");
+const {AlertEpisodes,eventCaption}=require("../../src/web/ui/events.js");
 
 function decision(seconds,level="initial") {
     return {sample_s:seconds, alert_level:level, decision:"alert", time:String(seconds),
@@ -238,7 +238,7 @@ test("E13 times the actual send path without exporting credentials or images",as
         now+=200;
         return Response.json({code:kind==="test"?"limited":"sent_photo"},{status:kind==="test"?429:200});
     });
-    const bench=v.window.e13=require("../src/web/browser/e13.js").createBench(()=>now,()=>{});
+    const bench=v.window.e13=require("../../src/web/browser/e13.js").createBench(()=>now,()=>{});
     v.nodes.operatorKey.value="cr_"+"a".repeat(43);
     await v.nodes.connectBot.onclick();
     assert.equal(bench.snapshot().requests.length,0);

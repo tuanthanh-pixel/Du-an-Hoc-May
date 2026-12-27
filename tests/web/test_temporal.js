@@ -4,7 +4,7 @@ const assert = require("node:assert/strict");
 const {readFileSync, existsSync} = require("node:fs");
 const {test} = require("node:test");
 const vm = require("node:vm");
-const AlertWindow = require("../src/web/ui/temporal.js");
+const AlertWindow = require("../../src/web/ui/temporal.js");
 
 test("a repeated alert needs current evidence, including after a negative sample", ()=>{
     const window = new AlertWindow();
@@ -123,7 +123,7 @@ test("E13 records browser captures and isolates samples after seeking",async()=>
     const {context,elements,tick}=await demo({predict:async ()=>({
         decision:"review",boxes:[],background_risk:.9,alert_score_threshold:.69,device:"wasm",elapsed_ms:2
     })});
-    const bench=context.window.e13=require("../src/web/browser/e13.js").createBench(()=>performance.now(),()=>{});
+    const bench=context.window.e13=require("../../src/web/browser/e13.js").createBench(()=>performance.now(),()=>{});
     const {player}=elements;
     player.onloadeddata();
     await new Promise(resolve=>setImmediate(resolve));

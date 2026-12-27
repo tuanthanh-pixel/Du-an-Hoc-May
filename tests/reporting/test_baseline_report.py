@@ -1,28 +1,21 @@
 """Consistency checks for the recorded first YOLO11n baseline run."""
 
 import csv
+import hashlib
 import json
 import unittest
-from pathlib import Path
+
+from src.paths import BASELINE_WEIGHTS, ROOT
+
+REPORT_DIR = ROOT / "reports/model/baseline"
 
 
-ROOT = Path(__file__).resolve().parents[1]
-RUN_DIR = ROOT / "runs" / "baseline" / "baseline_yolo11n_ket_qua"
-TEST_REPORT = ROOT / "runs" / "test_evaluation" / "baseline_yolo11n_test" / "test_metrics.json"
-
-
-@unittest.skipUnless(
-    (RUN_DIR / "experiment_metadata.json").is_file()
-    and (RUN_DIR / "results.csv").is_file()
-    and (RUN_DIR / "best.pt").is_file(),
-    "Local training artifacts are not present (they are not committed to Git).",
-)
 class BaselineTrainingReportTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        with (RUN_DIR / "experiment_metadata.json").open(encoding="utf-8") as f:
+        with (REPORT_DIR / "experiment_metadata.json").open(encoding="utf-8") as f:
             cls.metadata = json.load(f)
-        with (RUN_DIR / "results.csv").open(encoding="utf-8", newline="") as f:
+        with (REPORT_DIR / "results.csv").open(encoding="utf-8", newline="") as f:
             cls.rows = list(csv.DictReader(f))
 
     def test_best_epoch_and_validation_metrics_match_csv(self):
@@ -43,12 +36,16 @@ class BaselineTrainingReportTests(unittest.TestCase):
                     places=5,
                 )
 
-    def test_recorded_run_has_expected_completion_and_checkpoint(self):
+    def test_recorded_run_has_expected_completion(self):
         self.assertEqual(self.metadata["epochs_completed"], len(self.rows))
         self.assertEqual(self.metadata["epochs_completed"], 86)
         self.assertEqual(self.metadata["best_epoch"], 76)
         self.assertEqual(self.metadata["stopped_by"], "EarlyStopping (patience=10)")
-        self.assertTrue((RUN_DIR / "best.pt").is_file())
+
+    @unittest.skipUnless(BASELINE_WEIGHTS.is_file(), "Requires the local baseline checkpoint")
+    def test_local_checkpoint_matches_locked_baseline(self):
+        lock = json.loads((ROOT / "reports/e8/locked.json").read_text(encoding="utf-8"))
+        self.assertEqual(hashlib.sha256(BASELINE_WEIGHTS.read_bytes()).hexdigest(), lock["checkpoints"]["baseline"])
 
     def test_run_is_baseline_validation_not_official_test(self):
         self.assertEqual(
@@ -58,9 +55,7 @@ class BaselineTrainingReportTests(unittest.TestCase):
         self.assertFalse(self.metadata["official_test_evaluated"])
 
     def test_separate_test_evaluation_report_is_present_and_sane(self):
-        if not TEST_REPORT.is_file():
-            self.skipTest("Local test evaluation artifacts are not present.")
-        with TEST_REPORT.open(encoding="utf-8") as f:
+        with (REPORT_DIR / "test_metrics.json").open(encoding="utf-8") as f:
             report = json.load(f)
 
         self.assertEqual(report["split"], "test")
