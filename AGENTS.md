@@ -10,7 +10,7 @@
 
 ## Development Commands
 
-Run Python from the repository root. No build step is required. Use an environment with PyTorch, Ultralytics, OpenCV, PyYAML, NumPy, pandas, SciPy, scikit-learn, and Matplotlib.
+Run Python from the repository root. Follow `docs/setup.md` for `requirements.txt`, the report-only environment, or separate OpenCV Contrib dependencies for pHash.
 
 - `python -m src.reporting.generate_report` (alias `python -m src.run_e15`) checks frozen results and generates report tables and plots.
 - `python -m src.training.train_baseline` trains the baseline using `configs/baseline_train.yaml` and local D-Fire data.

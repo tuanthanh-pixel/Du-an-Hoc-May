@@ -1,0 +1,3 @@
+# Separate environment for validation grouping when the pHash cache is absent.
+-r report.txt
+opencv-contrib-python==4.13.0.92

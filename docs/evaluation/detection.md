@@ -4,7 +4,7 @@
 
 ## Tạo lại báo cáo từ kết quả có sẵn
 
-Cài NumPy, pandas, SciPy, scikit-learn và Matplotlib. Từ thư mục gốc chạy lệnh sau.
+Cài [môi trường báo cáo](../setup.md#chỉ-tạo-báo-cáo-e15) từ `requirements/report.txt`. Từ thư mục gốc chạy lệnh sau.
 
 ```powershell
 python -m src.reporting.generate_report

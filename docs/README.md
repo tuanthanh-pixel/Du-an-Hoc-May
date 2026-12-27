@@ -8,6 +8,7 @@ Mô hình đang dùng là YOLO11n + Beta EDL. E8 quyết định cảnh báo the
 
 | Công việc | Hướng dẫn |
 |---|---|
+| Cài trên máy mới | [Chọn môi trường cho báo cáo, demo, huấn luyện hoặc pHash](setup.md) |
 | Hiểu mô hình | [Kiến trúc và đường đi của dữ liệu](model/architecture.md) · [Ý nghĩa độ bất định](model/uncertainty.md) |
 | Chuẩn bị dữ liệu, train lại trên GPU | [Huấn luyện Beta và baseline](model/training.md) |
 | Giải thích lựa chọn phương pháp | [Dirichlet, Deep Ensemble và MC-Dropout](model/alternative-methods.md) |

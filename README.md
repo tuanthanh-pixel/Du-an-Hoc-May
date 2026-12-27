@@ -10,9 +10,19 @@ Dự án nghiên cứu phát hiện khói/lửa rừng từ ảnh hoặc video, 
 
 YOLO11n + Beta EDL phát hiện khói và lửa. E8 quyết định cảnh báo theo ảnh. E7b tính rủi ro từng hộp. Trên tập test D-Fire đã lọc, recall cảnh báo đạt 95,91% và tỷ lệ báo giả trên ảnh nền là 2,17%. Website xử lý tại trình duyệt khi mở thẻ và cấp nguồn video.
 
+## Cài trên máy mới
+
+Xem [hướng dẫn cài đặt](docs/setup.md) để chọn môi trường báo cáo, CPU, GPU hoặc pHash. Nếu chỉ cần tái lập E15, dùng Python 3.10 trong PowerShell tại thư mục gốc. Dữ liệu tổng hợp đã có trong Git.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements/report.txt
+.\.venv\Scripts\python.exe -m src.reporting.generate_report
+```
+
 ## Chạy từ thư mục gốc
 
-Bản Python cần checkpoint `runs/proposed/yolo11n_edl_beta/weights/best.pt` của nhóm. Cấu hình đã khóa ở `reports/e8/demo.json` và `reports/e7b/demo.json`. Xem [hướng dẫn local](docs/deployment/local.md).
+Bản Python cần [môi trường đầy đủ](docs/setup.md#demo-python-và-kiểm-thử) và checkpoint `runs/proposed/yolo11n_edl_beta/weights/best.pt` của nhóm. Cấu hình đã khóa ở `reports/e8/demo.json` và `reports/e7b/demo.json`. Xem [hướng dẫn local](docs/deployment/local.md).
 
 ```powershell
 python -m src.deployment.local_server

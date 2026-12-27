@@ -1,12 +1,31 @@
 import json
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 import numpy as np
 import pandas as pd
 
+from src.data_tools import split_validation
 from src.risk.alert_risk import decide, fit_model, image_features, score
 from src.risk.evaluate_risk import (aggregate, evaluate, group_weights, metrics, partitions,
                                split_folds, thresholds)
+
+
+class ValidationHashTests(unittest.TestCase):
+    def test_cached_hashes_need_no_opencv_and_follow_input_order(self):
+        with TemporaryDirectory() as folder:
+            cache = Path(folder) / "hashes.json"
+            cache.write_text('{"a.jpg": "a1", "b.jpg": "b2"}', encoding="utf-8")
+            with patch.object(split_validation, "CACHE", cache), patch.dict("sys.modules", {"cv2": None}):
+                values = split_validation.load_hashes([Path("b.jpg"), Path("a.jpg")])
+            self.assertEqual(values, [0xB2, 0xA1])
+
+    def test_missing_contrib_points_to_separate_environment(self):
+        with patch.dict("sys.modules", {"cv2": object()}):
+            with self.assertRaisesRegex(RuntimeError, "requirements/phash.txt"):
+                split_validation.image_phash(Path("image.jpg"))
 
 
 class AlertRiskTests(unittest.TestCase):

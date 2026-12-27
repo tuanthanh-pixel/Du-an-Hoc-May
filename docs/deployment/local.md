@@ -4,7 +4,7 @@ Bản Python dùng checkpoint của nhóm và hỗ trợ RTSP. Nếu muốn th�
 
 ## Chạy tại thư mục gốc
 
-Giữ môi trường Python của E8 với PyTorch, Ultralytics 8.4.239, OpenCV, Pillow, NumPy, pandas, SciPy, scikit-learn và PyYAML. Giao diện dùng FastAPI, Uvicorn và websockets đã có trên máy phát triển. Nếu máy khác thiếu phần web, chạy `python -m pip install fastapi uvicorn websockets`. Các kiểm thử API dùng TestClient của Starlette, cần phiên bản httpx hoặc httpx2 tương thích.
+Dùng [môi trường Python đầy đủ](../setup.md#demo-python-và-kiểm-thử). Tệp `requirements.txt` đã gồm FastAPI, Uvicorn, websockets và httpx2 để kiểm thử API bằng TestClient.
 
 ```powershell
 python -m src.deployment.local_server --check

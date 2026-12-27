@@ -1,0 +1,7 @@
+# Regenerate E15 from the tracked reports without a model or dataset.
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.15.3
+scikit-learn==1.7.2
+matplotlib==3.10.9
+Pillow==12.3.0

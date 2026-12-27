@@ -14,7 +14,6 @@ import shutil
 from collections import defaultdict
 from pathlib import Path
 
-import cv2
 import numpy as np
 from sklearn.model_selection import StratifiedGroupKFold
 
@@ -49,6 +48,18 @@ class UnionFind:
             self.rank[ra] += 1
 
 
+def image_phash(path: Path) -> int:
+    """Load OpenCV only when the cached image hashes are unavailable."""
+    import cv2
+
+    if not hasattr(cv2, "img_hash"):
+        raise RuntimeError("pHash needs the separate environment in requirements/phash.txt")
+    image = cv2.imread(str(path), cv2.IMREAD_COLOR)
+    if image is None:
+        raise ValueError(f"Unreadable image: {path}")
+    return int.from_bytes(cv2.img_hash.pHash(image).tobytes(), "big")
+
+
 def load_hashes(paths: list[Path]) -> list[int]:
     if CACHE.exists():
         try:
@@ -57,13 +68,7 @@ def load_hashes(paths: list[Path]) -> list[int]:
                 return [int(cached[p.name], 16) for p in paths]
         except (OSError, ValueError, TypeError):
             pass
-    result = []
-    for path in paths:
-        image = cv2.imread(str(path), cv2.IMREAD_COLOR)
-        if image is None:
-            raise ValueError(f"Unreadable image: {path}")
-        phash = cv2.img_hash.pHash(image).reshape(-1)
-        result.append(int.from_bytes(bytes(int(x) for x in phash), "big"))
+    result = [image_phash(path) for path in paths]
     CACHE.parent.mkdir(parents=True, exist_ok=True)
     CACHE.write_text(json.dumps({p.name: f"{h:016x}" for p, h in zip(paths, result)}, indent=2), encoding="utf-8")
     return result

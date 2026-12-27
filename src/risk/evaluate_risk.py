@@ -13,7 +13,7 @@ from sklearn.model_selection import StratifiedGroupKFold
 
 from src.risk.alert_risk import (CANDIDATE, DISPLAY, METHODS, ROOT, TARGETS, fit_model,
                             image_features, score)
-from src.data_tools.split_validation import image_category, make_groups
+from src.data_tools.split_validation import image_category, image_phash, make_groups
 
 SOURCE = ROOT / "runs/uncertainty_analysis/e1_detection_details.csv"
 EDA = ROOT / "reports/eda"
@@ -32,13 +32,7 @@ def validation():
     if all(name in hashes for name in names):
         values = [int(hashes[s], 16) for s in names]
     else:
-        import cv2
-        values = []
-        for name in names:
-            img = cv2.imread(str(ROOT / "data/val/images" / name))
-            if img is None:
-                raise ValueError(f"Missing validation image {name}")
-            values.append(int.from_bytes(cv2.img_hash.pHash(img).tobytes(), "big"))
+        values = [image_phash(ROOT / "data/val/images" / name) for name in names]
     groups, _ = make_groups(values)
     return names, categories, np.asarray(groups)
 

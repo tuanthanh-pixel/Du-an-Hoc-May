@@ -125,6 +125,8 @@ activemq-data/
 .dev.vars.*
 .envrc
 .venv
+.venv-gpu/
+.venv-phash/
 env/
 venv/
 ENV/

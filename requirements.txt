@@ -1,0 +1,19 @@
+# Windows x64, Python 3.10. Install the CPU or CUDA PyTorch wheels first.
+-r requirements/report.txt
+torch==2.6.0
+torchvision==0.21.0
+ultralytics==8.4.239
+opencv-python==4.13.0.92
+PyYAML==6.0.3
+psutil==7.2.2
+
+# Local viewer and API tests
+fastapi==0.141.1
+starlette==1.6.0
+httpx2==2.10.0
+uvicorn==0.52.1
+websockets==16.1.1
+
+# ONNX export and CPU comparison
+onnx==1.22.0
+onnxruntime==1.23.2
